@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "ef333ba25f4fb60d",
+  "revision": "333d9f12b1d0e1d3",
   "id": "CutScene065193:cutscene:prototype",
   "variant": "cutscene-prototype",
   "layout": {
@@ -1100,7 +1100,7 @@
         "JP": {
           "state": "ready",
           "file": {
-            "url": "065193/Yuri_Forever_Mascot/cutscene/audio/voice-02-JP-0cde27bc.wav",
+            "url": "065193/Yuri_Forever_Mascot/cutscene/audio/voice-01-JP-0cde27bc.wav",
             "bytes": 186924,
             "sha256": "0cde27bc9a24eb848c4b0ee33ce9be578bc6506c380a63a951fb7920793d8c60"
           },
@@ -1109,7 +1109,7 @@
         "JP_R18": {
           "state": "ready",
           "file": {
-            "url": "065193/Yuri_Forever_Mascot/cutscene/audio/voice-02-JP_R18-43b730b8.wav",
+            "url": "065193/Yuri_Forever_Mascot/cutscene/audio/voice-01-JP_R18-43b730b8.wav",
             "bytes": 185900,
             "sha256": "43b730b890459a28b4afbd65ad6f4448bf4c4908a7099be95cb6abcc53e309a9"
           },
@@ -1118,7 +1118,7 @@
         "KR": {
           "state": "ready",
           "file": {
-            "url": "065193/Yuri_Forever_Mascot/cutscene/audio/voice-02-KR-84146876.wav",
+            "url": "065193/Yuri_Forever_Mascot/cutscene/audio/voice-01-KR-84146876.wav",
             "bytes": 326700,
             "sha256": "8414687669dba6fe16cb30c1a54134aa0dd507556ff5149c42389b0959f81c7d"
           },
@@ -1133,7 +1133,7 @@
         "default": {
           "state": "ready",
           "file": {
-            "url": "065193/Yuri_Forever_Mascot/cutscene/audio/effect-01-0ea2c8f5.wav",
+            "url": "065193/Yuri_Forever_Mascot/cutscene/audio/effect-02-default-0ea2c8f5.wav",
             "bytes": 2073432,
             "sha256": "0ea2c8f51e6c29c23d510fdd5d197f5e7752d7994a75d2bbf5840883d4e13a48"
           },

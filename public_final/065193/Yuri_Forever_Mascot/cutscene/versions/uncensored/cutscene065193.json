@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "4d18a812d2335ae2",
+  "revision": "11f2371f33bc4bdf",
   "id": "CutScene065193:cutscene:prototype",
   "variant": "cutscene-prototype",
   "layout": {
@@ -1100,7 +1100,7 @@
         "default": {
           "state": "ready",
           "file": {
-            "url": "065193/Yuri_Forever_Mascot/cutscene/audio/effect-01-0ea2c8f5.wav",
+            "url": "065193/Yuri_Forever_Mascot/cutscene/audio/effect-01-default-0ea2c8f5.wav",
             "bytes": 2073432,
             "sha256": "0ea2c8f51e6c29c23d510fdd5d197f5e7752d7994a75d2bbf5840883d4e13a48"
           },

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "revision": "d15ac85f1bce30cf",
+  "schemaVersion": 2,
+  "revision": "f399a4a920951593",
   "id": "FG1061492_complete:cutscene:prototype",
   "variant": "cutscene-prototype",
   "layout": {
@@ -125,20 +125,20 @@
         "JP": {
           "state": "ready",
           "file": {
-            "url": "061492/Zenith_Stranger_Bunny/dating/versions/assets/audio/shared/8b75300233bb7e0317fac6d20c63123177887a441a06ccb3220029aa5440ac7d.wav",
-            "sha256": "8b75300233bb7e0317fac6d20c63123177887a441a06ccb3220029aa5440ac7d",
-            "bytes": 384044
+            "url": "061492/Zenith_Stranger_Bunny/dating/versions/assets/audio/shared/dd005a3f7c29d3fb442796e6d74094e0f52924e2dd20ace8a44a688cdf557d50.wav",
+            "sha256": "dd005a3f7c29d3fb442796e6d74094e0f52924e2dd20ace8a44a688cdf557d50",
+            "bytes": 1536044
           },
-          "durationSeconds": 2
+          "durationSeconds": 8
         },
         "JP_R18": {
           "state": "ready",
           "file": {
-            "url": "061492/Zenith_Stranger_Bunny/dating/versions/assets/audio/shared/8b75300233bb7e0317fac6d20c63123177887a441a06ccb3220029aa5440ac7d.wav",
-            "sha256": "8b75300233bb7e0317fac6d20c63123177887a441a06ccb3220029aa5440ac7d",
-            "bytes": 384044
+            "url": "061492/Zenith_Stranger_Bunny/dating/versions/assets/audio/shared/dd005a3f7c29d3fb442796e6d74094e0f52924e2dd20ace8a44a688cdf557d50.wav",
+            "sha256": "dd005a3f7c29d3fb442796e6d74094e0f52924e2dd20ace8a44a688cdf557d50",
+            "bytes": 1536044
           },
-          "durationSeconds": 2
+          "durationSeconds": 8
         },
         "KR": {
           "state": "unavailable",
@@ -199,11 +199,11 @@
         "KR": {
           "state": "ready",
           "file": {
-            "url": "061492/Zenith_Stranger_Bunny/dating/versions/assets/audio/shared/1c75aa5a2946c8e560712765c7d0e26b993601c36054e8d8acbe66633ef2d7e6.wav",
-            "sha256": "1c75aa5a2946c8e560712765c7d0e26b993601c36054e8d8acbe66633ef2d7e6",
-            "bytes": 384044
+            "url": "061492/Zenith_Stranger_Bunny/dating/versions/assets/audio/shared/db93c2a05c4ba737e39fcf534b0de6e8c3b68c0ce628b6c4d0db76c6777c2cae.wav",
+            "sha256": "db93c2a05c4ba737e39fcf534b0de6e8c3b68c0ce628b6c4d0db76c6777c2cae",
+            "bytes": 1536044
           },
-          "durationSeconds": 2
+          "durationSeconds": 8
         }
       }
     },
@@ -547,7 +547,25 @@
         "gain": 1,
         "clipEndPolicy": {
           "mode": "let-finish"
-        }
+        },
+        "choices": [
+          {
+            "offsetSeconds": 0,
+            "durationSeconds": 2
+          },
+          {
+            "offsetSeconds": 2,
+            "durationSeconds": 2
+          },
+          {
+            "offsetSeconds": 4,
+            "durationSeconds": 2
+          },
+          {
+            "offsetSeconds": 6,
+            "durationSeconds": 2
+          }
+        ]
       },
       {
         "id": "fg-cue:KR:4",
@@ -558,7 +576,25 @@
         "gain": 1,
         "clipEndPolicy": {
           "mode": "let-finish"
-        }
+        },
+        "choices": [
+          {
+            "offsetSeconds": 0,
+            "durationSeconds": 2
+          },
+          {
+            "offsetSeconds": 2,
+            "durationSeconds": 2
+          },
+          {
+            "offsetSeconds": 4,
+            "durationSeconds": 2
+          },
+          {
+            "offsetSeconds": 6,
+            "durationSeconds": 2
+          }
+        ]
       },
       {
         "id": "fg-cue:KR:5",

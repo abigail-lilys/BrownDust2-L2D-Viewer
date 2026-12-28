@@ -108,6 +108,7 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
 
   const nodes = new Map()
   const componentMap = new Map()
+  const skinOverrides = new Map()
   const mediaMap = scene.media || {}
   const progressMediaIds = new Set((scene.nodes || []).flatMap(node => (node.components || []).map(component => component.mediaId).filter(id => id && mediaMap[id])))
   const completedProgressMedia = new Set()
@@ -123,7 +124,7 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
   const audioBuffers = new Map()
   const audioSources = new Set()
   let currentTime = 0, playing = false, disposed = false, speed = 1, volume = 1, looping = false
-  let frame = 0, last = 0, zoom = 1, panX = 0, panY = 0, observer
+  let frame = 0, last = 0, zoom = 1, panX = 0, panY = 0, observer, exportCaptureActive = false
   const activeClip = new Map()
   const activeClipData = new Map()
   const activeLayouts = new Map()
@@ -159,6 +160,12 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
       if (slot.color) slot.color.a = 0
       if (slot.darkColor) slot.darkColor.a = 0
     }
+  }
+  function applySelectedSkin(item, fallback = '') {
+    const skeleton = item?.display?.skeleton
+    if (!skeleton) return
+    const name = skinOverrides.get(item.component.id) || fallback || item.component.skin || ''
+    if (name && (skeleton.data?.skins || []).some(skin => skin?.name === name)) skeleton.setSkinByName(name)
   }
   function restoreSpinePose(item) {
     const skeleton = item.display?.skeleton
@@ -391,7 +398,13 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
 
   const getFitScale = () => {
     const w = app.renderer.width, h = app.renderer.height
-    const design = w >= h ? (layout.landscapeReferenceSize || reference) : reference
+    // Square screenshot exports must retain the scene's selected layout
+    // orientation. Treating every square render as landscape can apply the
+    // wrong reference dimensions and move portrait-scene content out of frame.
+    const orientation = w === h && activeLayoutOrientation
+      ? activeLayoutOrientation
+      : w > h ? 'landscape' : 'portrait'
+    const design = orientation === 'landscape' ? (layout.landscapeReferenceSize || reference) : reference
     if (layout.scaleMode !== 'scale-with-screen-size') return 1
     const x = w / Math.max(1, design.x)
     const y = h / Math.max(1, design.y)
@@ -538,13 +551,15 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
     )
     const audioCues = options.audioEnabled === false ? [] :
       (completeAudioRecord?.audioCues || scene.timeline?.audioCues || [])
-    // The index stores paths relative to its own directory (versions/assets/audio).
-    // Prefix that directory before resolving against the Public public_final asset root.
+    // Audio-index paths are resolved from the checked-out local public_final assets.
     const indexedAudioBasePath = String(options.audioIndexBaseUrl || '').replace(/^\/+|\/+$/g, '')
     const audioBufferLoads = new Map()
     let activeAudioRecord = completeAudioRecord
     let activeAudioCues = audioCues
     let audioSelectionToken = 0
+    // Keep one selected take per cue for the whole playback pass. Seeking and
+    // pause/resume reuse it; only replay and loop boundaries request a reroll.
+    const audioChoiceSelections = new Map()
     let audioLanguageResumePlayback = false
     const indexedAudioBufferKey = (record, file) => `${record.id}:${file.language}:${file.mediaId}`
 
@@ -612,7 +627,7 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
         spine.state.clearTracks()
         spine.skeleton.setToSetupPose()
         const c = item.component
-        if (c.skin) spine.skeleton.setSkinByName(c.skin)
+        applySelectedSkin(item, c.skin)
         spine.skeleton.setSlotsToSetupPose()
         if (c.initialAnimation) spine.state.setAnimation(0, c.initialAnimation, !!c.initialLoop)
         for (const entry of c.initialTracks || []) spine.state.setAnimation(entry.trackIndex, entry.animation, !!entry.loop)
@@ -700,6 +715,64 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
       updateCamera()
     }
 
+
+    async function createExportAudioBuffer(startTime = 0, endTime = duration) {
+      if (!audio || options.audioEnabled === false) return null
+      if (animationOverride?.audioLoad) await animationOverride.audioLoad
+      if (activeAudioRecord) await loadIndexedAudioRecord(activeAudioRecord)
+      const OfflineContext = window.OfflineAudioContext || window.webkitOfflineAudioContext
+      if (!OfflineContext) throw new Error('This browser does not support audio rendering for WebM export.')
+      const totalDuration = Math.max(0, Number(duration) || 0)
+      const start = clamp(Number(startTime) || 0, 0, totalDuration)
+      const requestedEnd = Number(endTime)
+      const end = clamp(Number.isFinite(requestedEnd) ? requestedEnd : totalDuration, start, totalDuration)
+      const sampleRate = audio.sampleRate || 48000
+      const frameCount = Math.max(1, Math.ceil((end - start) * sampleRate))
+      const offline = new OfflineContext(2, frameCount, sampleRate)
+      const cues = selectAudioChoices(animationOverride ? animationOverride.audioCues : activeAudioCues)
+      for (const cue of cues) {
+        const language = cue.mediaId.split(':')[1] === 'KR' ? 'KR'
+          : cue.mediaId.split(':')[1] === 'JP' ? (options.audioLanguage || 'JP') : 'default'
+        const bufferKey = activeAudioRecord
+          ? `${activeAudioRecord.id}:${language}:${cue.mediaId}`
+          : cue.mediaId
+        const buffer = audioBuffers.get(bufferKey)
+        if (!buffer) continue
+        const period = Number(cue.repeatEverySeconds) > 0 ? Number(cue.repeatEverySeconds) : 0
+        const first = period ? Math.max(0, Math.floor((start - cue.start) / period)) : 0
+        for (let occurrence = first; occurrence < 512; occurrence++) {
+          const cueStart = cue.start + occurrence * period
+          if (cueStart >= end) break
+          const windowSeconds = cue.sourceWindowSeconds || buffer.duration
+          const cueEnd = cueStart + windowSeconds
+          if (cueEnd <= start) { if (!period) break; continue }
+          const elapsed = Math.max(0, start - cueStart)
+          const offset = Math.max(0, cue.offsetSeconds || 0) + elapsed
+          if (offset >= buffer.duration) { if (!period) break; continue }
+          const startAt = Math.max(0, cueStart - start)
+          const windowRemaining = Math.min(buffer.duration - offset, cueEnd - Math.max(start, cueStart))
+          const endMode = cue.clipEndPolicy?.mode || 'stop'
+          const remaining = endMode === 'let-finish' ? buffer.duration - offset : windowRemaining
+          if (remaining <= 0) { if (!period) break; continue }
+          const source = offline.createBufferSource()
+          const gain = offline.createGain()
+          source.buffer = buffer
+          source.playbackRate.value = 1
+          const baseGain = clamp((cue.gain ?? 1) * volume, 0, 2)
+          gain.gain.setValueAtTime(baseGain, startAt)
+          const fade = endMode === 'fade' ? Math.min(Number(cue.clipEndPolicy.seconds) || 0, windowRemaining) : 0
+          if (fade > 0) {
+            gain.gain.setValueAtTime(baseGain, Math.max(startAt, startAt + (remaining - fade)))
+            gain.gain.linearRampToValueAtTime(0, startAt + remaining)
+          }
+          source.connect(gain).connect(offline.destination)
+          source.start(startAt, offset, remaining)
+          if (!period) break
+        }
+      }
+      return await offline.startRendering()
+    }
+
     function stopAudio() {
       for (const voice of audioSources) {
         audioSources.delete(voice)
@@ -708,10 +781,37 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
         try { voice.gain.disconnect() } catch {}
       }
     }
-    function playAudioFrom(time, cues = audioCues) {
+    function selectAudioChoices(cues, reroll = false) {
+      return cues.map(cue => {
+        const choices = cue.choices
+        if (!Array.isArray(choices) || choices.length < 2) return cue
+        const key = `${cue.id || cue.mediaId}:${cue.mediaId}`
+        let selectedIndex = audioChoiceSelections.get(key)
+        const previousIndex = selectedIndex
+        if (reroll || !Number.isInteger(selectedIndex) || selectedIndex < 0 || selectedIndex >= choices.length) {
+          if (reroll && Number.isInteger(previousIndex) && previousIndex >= 0 && previousIndex < choices.length) {
+            // Pick uniformly from every choice except the one used last time.
+            selectedIndex = Math.floor(Math.random() * (choices.length - 1))
+            if (selectedIndex >= previousIndex) selectedIndex++
+          } else {
+            selectedIndex = Math.floor(Math.random() * choices.length)
+          }
+          audioChoiceSelections.set(key, selectedIndex)
+        }
+        const { choices: _choices, ...baseCue } = cue
+        const choice = choices[selectedIndex]
+        return {
+          ...baseCue,
+          offsetSeconds: choice.offsetSeconds,
+          sourceWindowSeconds: choice.durationSeconds
+        }
+      })
+    }
+
+    function playAudioFrom(time, cues = audioCues, rerollChoices = false) {
       stopAudio()
       if (!audio || audio.state === 'closed') return
-      for (const cue of cues) {
+      for (const cue of selectAudioChoices(cues, rerollChoices)) {
         const cueLanguage = cue.mediaId.split(':')[1] === 'KR'
           ? 'KR'
           : cue.mediaId.split(':')[1] === 'JP'
@@ -800,15 +900,12 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
       if (!override) return false
       applyProperties(override.sceneTime)
       evaluateActivation(override.sceneTime)
-      for (const candidate of rendered) {
-        if (candidate.component.kind !== 'spine') continue
-        candidate.component.enabled = candidate === override.item
-        candidate.node.active = candidate === override.item
+      for (const entry of override.entries) {
+        entry.animationEntry.trackTime = currentTime
+        if (entry.baseEntry) entry.baseEntry.trackTime = currentTime
+        entry.item.display.update(0)
+        applyHiddenLayers(entry.item)
       }
-      override.entry.trackTime = currentTime
-      if (override.baseEntry) override.baseEntry.trackTime = currentTime
-      override.item.display.update(0)
-      applyHiddenLayers(override.item)
       return true
     }
 
@@ -842,11 +939,13 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
             spine.state.clearTrack(track.trackIndex)
             // Reset the skeleton when no clip-to-clip blend was requested.
             spine.skeleton.setToSetupPose()
-            const baseSkin = item.component.skin
-            if (baseSkin) spine.skeleton.setSkinByName(baseSkin)
+            applySelectedSkin(item, item.component.skin)
             spine.skeleton.setSlotsToSetupPose()
           }
-          if (selected?.skin) spine.skeleton.setSkinByName(selected.skin)
+          if (selected?.skin || skinOverrides.has(item.component.id)) {
+            applySelectedSkin(item, selected?.skin || item.component.skin)
+            spine.skeleton.setSlotsToSetupPose()
+          }
           if (selected) {
             const entry = spine.state.setAnimation(track.trackIndex, selected.animation, !!selected.loop)
             entry.trackTime = Math.max(0, Math.min(selected.duration, time - selected.start) * (selected.speed || 1) + (selected.clipIn || 0))
@@ -880,10 +979,12 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
             }
           })
         }
-        animationOverride.entry.trackTime = currentTime
-        if (animationOverride.baseEntry) animationOverride.baseEntry.trackTime = currentTime
-        animationOverride.item.display.update(0)
-        applyHiddenLayers(animationOverride.item)
+        for (const entry of animationOverride.entries) {
+          entry.animationEntry.trackTime = currentTime
+          if (entry.baseEntry) entry.baseEntry.trackTime = currentTime
+          entry.item.display.update(0)
+          applyHiddenLayers(entry.item)
+        }
         updateLayout()
         app.render()
         options.onTime?.(currentTime)
@@ -907,6 +1008,7 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
 
     function tick() {
       if (disposed) return
+      if (exportCaptureActive) { frame = requestAnimationFrame(tick); return }
       const now = performance.now()
       const delta = last ? Math.min(.1, (now - last) / 1000) * speed : 0
       last = now
@@ -918,12 +1020,14 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
           else { currentTime = duration; playing = false; stopAudio() }
         }
         if (currentTime < previous) {
-          if (animationOverride) playAudioFrom(0, animationOverride.audioCues)
-          else { resetSpines(); playAudioFrom(0) }
+          if (animationOverride) playAudioFrom(0, animationOverride.audioCues, true)
+          else { resetSpines(); playAudioFrom(0, audioCues, true) }
         }
         if (animationOverride) {
-          animationOverride.item.display.update(delta)
-          applyHiddenLayers(animationOverride.item)
+          for (const entry of animationOverride.entries) {
+            entry.item.display.update(delta)
+            applyHiddenLayers(entry.item)
+          }
         } else {
           applyProperties(currentTime)
           evaluateActivation(currentTime)
@@ -979,10 +1083,87 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
         observer?.observe(runtimeHost)
         resize()
       },
+      beginExportCapture({ width, height, useCurrentCamera = false } = {}) {
+        if (disposed) throw new Error('The scene renderer has been disposed.')
+        if (exportCaptureActive) throw new Error('An export capture is already active.')
+        const renderer = app.renderer
+        const outputWidth = Math.round(Number(width) || renderer.width)
+        const outputHeight = Math.round(Number(height) || renderer.height)
+        if (!Number.isInteger(outputWidth) || !Number.isInteger(outputHeight) ||
+            outputWidth < 1 || outputHeight < 1 || outputWidth > 12000 || outputHeight > 12000 ||
+            outputWidth * outputHeight > 40000000) {
+          throw new Error('Animation resolution must not exceed 12000 px per side or 40 megapixels.')
+        }
+        const gl = renderer.gl
+        const viewportLimit = gl.getParameter(gl.MAX_VIEWPORT_DIMS)
+        const limit = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), gl.getParameter(gl.MAX_RENDERBUFFER_SIZE), viewportLimit[0], viewportLimit[1])
+        if (outputWidth > limit || outputHeight > limit) throw new Error(`This device supports exports up to ${limit} pixels per side.`)
+        const previousOrientation = activeLayoutOrientation ||
+          (renderer.width >= renderer.height ? 'landscape' : 'portrait')
+        const captureOrientation = outputWidth === outputHeight ? previousOrientation :
+          outputWidth > outputHeight ? 'landscape' : 'portrait'
+        const previous = { width: renderer.width, height: renderer.height, resolution: renderer.resolution, zoom, panX, panY, orientation: previousOrientation, visibility: app.view.style.visibility }
+        exportCaptureActive = true
+        try {
+          app.view.style.visibility = 'hidden'
+          renderer.resolution = 1
+          renderer.resize(outputWidth, outputHeight)
+          refreshActiveLayouts(captureOrientation)
+          if (animationOverride) applyAnimationOverrideSceneState()
+          else {
+            applyProperties(currentTime)
+            evaluateActivation(currentTime)
+            evaluateSpine(currentTime)
+            for (const item of rendered) if (item.component.kind === 'spine') {
+              item.display.update(0)
+              applyHiddenLayers(item)
+            }
+          }
+          updateLayout()
+          if (!useCurrentCamera) { zoom = 1; panX = 0; panY = 0 }
+          updateCamera()
+          app.render()
+        } catch (error) {
+          renderer.resolution = previous.resolution
+          renderer.resize(previous.width, previous.height)
+          zoom = previous.zoom; panX = previous.panX; panY = previous.panY
+          refreshActiveLayouts(previous.orientation)
+          if (animationOverride) applyAnimationOverrideSceneState()
+          else applyProperties(currentTime)
+          updateLayout(); updateCamera(); app.render()
+          app.view.style.visibility = previous.visibility
+          exportCaptureActive = false
+          throw error
+        }
+        let ended = false
+        return {
+          canvas: app.view,
+          render(time) {
+            if (ended || disposed) throw new Error('The export capture session is no longer active.')
+            seek(time)
+            return app.view
+          },
+          dispose() {
+            if (ended) return
+            ended = true
+            if (!disposed) {
+              renderer.resolution = previous.resolution
+              renderer.resize(previous.width, previous.height)
+              zoom = previous.zoom; panX = previous.panX; panY = previous.panY
+              refreshActiveLayouts(previous.orientation)
+              if (animationOverride) applyAnimationOverrideSceneState()
+              else applyProperties(currentTime)
+              updateLayout(); updateCamera(); app.render()
+              app.view.style.visibility = previous.visibility
+            }
+            exportCaptureActive = false
+          }
+        }
+      },
       captureCanvas({ width, height, useCurrentCamera = false } = {}) {
         if (disposed) throw new Error('The scene renderer has been disposed.')
         const renderer = app.renderer
-        const extract = renderer.plugins?.extract
+        const extract = renderer.extract
         if (!extract?.canvas) throw new Error('PixiJS canvas extraction is unavailable.')
         const outputWidth = Math.round(Number(width) || renderer.width)
         const outputHeight = Math.round(Number(height) || renderer.height)
@@ -1017,6 +1198,16 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
           updateCamera()
           target = PIXI.RenderTexture.create({ width: outputWidth, height: outputHeight, resolution: 1 })
           renderer.render(app.stage, { renderTexture: target, clear: true })
+          const pixels = extract.pixels?.(target)
+          if (pixels) {
+            let hasVisiblePixel = false
+            for (let i = 3; i < pixels.length; i += 4) {
+              if (pixels[i] > 0) { hasVisiblePixel = true; break }
+            }
+            if (!hasVisiblePixel) {
+              throw new Error('Screenshot capture produced an empty frame. The selected Fated Guest scene or animation has no visible rendered content.')
+            }
+          }
           const canvas = extract.canvas(target)
           if (!(canvas instanceof HTMLCanvasElement) || !canvas.width || !canvas.height) {
             throw new Error('PixiJS could not create the screenshot image.')
@@ -1034,6 +1225,7 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
           app.render()
         }
       },
+      createExportAudioBuffer,
       get time() { return currentTime },
       get duration() { return duration ?? 0 },
       get playing() { return playing },
@@ -1047,33 +1239,44 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
           }))
         )
       },
-      playAnimation(name, componentId, idleName = '', stageIdleName = '') {
+      playAnimation(name, componentIds, idleNames = {}, stageIdleNames = {}, animationNames = {}) {
         if (disposed) throw new Error('Fated Guest player has been disposed.')
-        const item = componentMap.get(componentId)
-        if (!item || item.component.kind !== 'spine') throw new Error(`Unknown Fated Guest Spine model: ${componentId}`)
-        const skeleton = item.display.skeleton
-        const animation = skeleton.data.findAnimation(name)
-        if (!animation) throw new Error(`Fated Guest animation is missing: ${name} (${componentId})`)
+        const targets = (Array.isArray(componentIds) ? componentIds : [componentIds])
+          .map(componentId => ({ componentId, item: componentMap.get(componentId), animationName: animationNames?.[componentId] || name }))
+          .filter(target => target.item?.component.kind === 'spine' && target.item.display.skeleton.data.findAnimation(target.animationName))
+        if (!targets.length) throw new Error(`Fated Guest animation is missing: ${name}`)
         stopAudio()
         resetSpines()
-        const targetClips = (scene.timeline?.spineTracks || [])
-          .filter(track => track.targetComponentId === componentId)
-          .flatMap(track => track.clips || [])
-        const stageClip = targetClips.find(clip => clip.animation === name) ||
-          (stageIdleName ? targetClips.find(clip => clip.animation === stageIdleName) : null)
-        const stageTime = Number(stageClip?.start) || 0
+
+        const stageClips = targets.flatMap(({ componentId, animationName }) => {
+          const stageIdleName = stageIdleNames?.[componentId] || ''
+          const clips = (scene.timeline?.spineTracks || [])
+            .filter(track => track.targetComponentId === componentId)
+            .flatMap(track => track.clips || [])
+          return clips.filter(clip => clip.animation === animationName || (stageIdleName && clip.animation === stageIdleName))
+        })
+        const stageTime = Number(stageClips[0]?.start) || 0
         applyProperties(stageTime)
         evaluateActivation(stageTime)
-        for (const candidate of rendered) {
-          if (candidate.component.kind !== 'spine') continue
-          candidate.component.enabled = candidate === item
-          candidate.node.active = candidate === item
-          candidate.display.state.clearTracks()
-          candidate.display.skeleton.setToSetupPose()
-          if (candidate.component.skin) candidate.display.skeleton.setSkinByName(candidate.component.skin)
-          candidate.display.skeleton.setSlotsToSetupPose()
-        }
-        const idle = idleName ? skeleton.data.findAnimation(idleName) : null
+        evaluateSpine(stageTime)
+
+        const entries = targets.map(({ componentId, item, animationName }) => {
+          const skeleton = item.display.skeleton
+          const idleName = idleNames?.[componentId] || ''
+          const idle = idleName ? skeleton.data.findAnimation(idleName) : null
+          item.display.state.clearTracks()
+          skeleton.setToSetupPose()
+          applySelectedSkin(item, item.component.skin)
+          skeleton.setSlotsToSetupPose()
+          if (idle) {
+            item.display.state.setAnimation(0, idleName, true)
+            const baseEntry = item.display.state.getCurrent(0)
+            const animationEntry = item.display.state.setAnimation(1, animationName, true)
+            return { item, animationEntry, baseEntry, animation: skeleton.data.findAnimation(animationName) }
+          }
+          const animationEntry = item.display.state.setAnimation(0, animationName, true)
+          return { item, animationEntry, baseEntry: null, animation: skeleton.data.findAnimation(animationName) }
+        })
         const normalizedAnimationName = String(name).replace(/_v[23]$/i, '')
         const indexedAudioRecord = indexedAudioByAnimation.get(normalizedAnimationName)
         // Older Fated Guest indexes keep the audio files on the Complete record,
@@ -1081,9 +1284,14 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
         const audioSourceRecord = indexedAudioRecord?.audio?.length ? indexedAudioRecord : completeAudioRecord
         const layerAudioCues = indexedAudioRecord?.audioCues?.length
           ? indexedAudioRecord.audioCues
-          : animationAudioCues.get(`${componentId}:${name}`) || []
+          : [...new Map(targets.flatMap(({ componentId, animationName }) =>
+              animationAudioCues.get(`${componentId}:${animationName}`) || []
+            ).map(cue => [`${cue.mediaId}:${cue.start}`, cue])).values()]
         activeAudioRecord = audioSourceRecord || null
         activeAudioCues = layerAudioCues
+        // Choose at animation-source creation, then keep the take stable while
+        // seeking or pausing. A later source selection rerolls against this one.
+        selectAudioChoices(layerAudioCues, true)
         audioBuffers.clear()
         audioLanguageResumePlayback = false
         const selectionToken = ++audioSelectionToken
@@ -1091,20 +1299,14 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
         audioLoad.then(() => {
           if (!disposed && playing && selectionToken === audioSelectionToken) playAudioFrom(currentTime, layerAudioCues)
         })
-        if (idle) {
-          item.display.state.setAnimation(0, idleName, true)
-          const baseEntry = item.display.state.getCurrent(0)
-          const entry = item.display.state.setAnimation(1, name, true)
-          animationOverride = { item, entry, baseEntry, name, componentId, audioCues: layerAudioCues, audioLoad, sceneTime: stageTime }
-        } else {
-          const entry = item.display.state.setAnimation(0, name, true)
-          animationOverride = { item, entry, name, componentId, audioCues: layerAudioCues, audioLoad, sceneTime: stageTime }
-        }
-        duration = Math.max(0.001, Number(animation.duration) || 0.001)
+        animationOverride = { entries, name, componentIds: targets.map(target => target.componentId), audioCues: layerAudioCues, audioLoad, sceneTime: stageTime }
+        duration = Math.max(0.001, ...entries.map(entry => Number(entry.animation.duration) || 0.001))
         currentTime = 0
         playing = false
-        item.display.update(0)
-        applyHiddenLayers(item)
+        for (const entry of entries) {
+          entry.item.display.update(0)
+          applyHiddenLayers(entry.item)
+        }
         updateLayout()
         app.render()
         options.onTime?.(0)
@@ -1120,12 +1322,13 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
         animationOverride = null
         activeAudioRecord = completeAudioRecord
         activeAudioCues = audioCues
+        selectAudioChoices(audioCues, true)
         audioBuffers.clear()
         duration = timelineDuration
         seek(0)
         options.onState?.({ time: currentTime, playing })
       },
-      async play() {
+      async play(rerollChoices = false) {
         if (disposed) return
         const selectionToken = ++audioSelectionToken
         stopAudio()
@@ -1141,11 +1344,14 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
         const loadAudio = record ? loadIndexedAudioRecord(record) : Promise.resolve()
         await Promise.all([resumeAudio, loadAudio])
         if (disposed || selectionToken !== audioSelectionToken) return
-        if (duration != null && currentTime >= duration) seek(0)
+        if (duration != null && currentTime >= duration) {
+          seek(0)
+          rerollChoices = true
+        }
         audioLanguageResumePlayback = false
         playing = true
         last = performance.now()
-        playAudioFrom(currentTime, cues)
+        playAudioFrom(currentTime, cues, rerollChoices)
         options.onState?.({ time: currentTime, playing })
       },
       async setAudioLanguage(language) {
@@ -1171,14 +1377,51 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
         }
       },
       pause() { playing = false; audioLanguageResumePlayback = false; ++audioSelectionToken; stopAudio(); options.onState?.({ time: currentTime, playing }) },
-      replay() { seek(0); return api.play() },
+      replay() { api.pause(); seek(0); return api.play(true) },
       seek,
       setSpeed(v) { speed = clamp(Number(v) || 1, .25, 2); for (const voice of audioSources) voice.source.playbackRate.value = speed },
       setLoop(v) { looping = !!v },
       setVolume(v) { volume = clamp(Number(v) || 0, 0, 1); for (const voice of audioSources) voice.gain.gain.value = clamp(voice.baseGain * volume, 0, 2) },
       zoomBy(v) { zoom = clamp(zoom * v, .25, 4); updateCamera() },
       resetView() { zoom = 1; panX = 0; panY = 0; updateCamera() },
+      getExportCameraTransform() {
+        const width = app.renderer.width
+        const height = app.renderer.height
+        const scale = 1 / zoom
+        return {
+          scale,
+          pixelRatio: app.renderer.resolution || 1,
+          translateX: (1 - scale) * width / 2 - panX * scale,
+          translateY: (1 - scale) * height / 2 - panY * scale,
+        }
+      },
       get layers() { return getLayerNames() },
+      get skins() {
+        return rendered.filter(item => item.component.kind === 'spine').map(item => {
+          const names = (item.display.skeleton?.data?.skins || []).map(skin => skin?.name).filter(Boolean)
+          return {
+            componentId: item.component.id,
+            label: item.component.name || item.node?.raw?.name || item.component.id,
+            skins: names,
+            selected: skinOverrides.get(item.component.id) || item.display.skeleton?.skin?.name || item.component.skin || names[0] || ''
+          }
+        })
+      },
+      setSkin(componentId, skinName) {
+        if (disposed) return false
+        const item = componentMap.get(componentId)
+        const skeleton = item?.display?.skeleton
+        const name = String(skinName || '')
+        if (!skeleton || !(skeleton.data?.skins || []).some(skin => skin?.name === name)) return false
+        skinOverrides.set(componentId, name)
+        skeleton.setSkinByName(name)
+        skeleton.setSlotsToSetupPose()
+        item.display.state?.apply?.(skeleton)
+        item.display.update(0)
+        applyHiddenLayers(item)
+        app.render()
+        return true
+      },
       setLayerPickMode(enabled) { layerPickMode = !!enabled; layerPickPointer = null; drag = null; app.view.style.cursor = layerPickMode ? 'default' : ''; if (!layerPickMode) { hoverPointer = null; clearLayerHover() } },
       setLayerVisible(name, visible) {
         if (visible) hiddenLayers.delete(name)

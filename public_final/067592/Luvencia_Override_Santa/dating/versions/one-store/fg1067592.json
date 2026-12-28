@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "revision": "54f8942725815d73",
+  "schemaVersion": 2,
+  "revision": "237e0b569594b1d4",
   "id": "FG1067592_complete:cutscene:prototype",
   "variant": "cutscene-prototype",
   "layout": {
@@ -35,28 +35,28 @@
       "kind": "spine",
       "version": "4.2.43",
       "skeleton": {
-        "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/scene-phase-01/scene-phase-01-skeleton.skel",
+        "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/spine-0/skeleton.skel",
         "sha256": "776d6bf40f14969f865066b5a467de4dda7213cf2b08f05a7ef4bb3e89b288dc",
         "bytes": 1950485
       },
       "atlas": {
-        "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/scene-phase-01/scene-phase-01-atlas.atlas.txt",
+        "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/spine-0/atlas.txt",
         "sha256": "4c4b624c30e4e18515ff165535dce8ff351c07003551bc53dbe20546cf4ca535",
         "bytes": 24548
       },
       "pages": {
         "illust_dating23_1.png": {
-          "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/scene-phase-01/scene-phase-01-texture-01.png",
+          "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/spine-0/illust_dating23_1.png",
           "sha256": "02cc3bd1157bae7656ae9d5eb4b5a565502d4f046add2c0407f1379692afa029",
           "bytes": 5498598
         },
         "illust_dating23_1_2.png": {
-          "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/scene-phase-01/scene-phase-01-texture-02.png",
+          "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/spine-0/illust_dating23_1_2.png",
           "sha256": "eb30655d84e7733c819423622385485b0fe8c8f0c72b5aa788a68d4404d39ced",
           "bytes": 5648543
         },
         "illust_dating23_1_3.png": {
-          "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/scene-phase-01/scene-phase-01-texture-03.png",
+          "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/spine-0/illust_dating23_1_3.png",
           "sha256": "a61bb8c6c51251f765840ad85ba48b1726208845c727a5ac5c42e2dd8e43377b",
           "bytes": 5019873
         }
@@ -69,43 +69,43 @@
       "kind": "spine",
       "version": "4.2.43",
       "skeleton": {
-        "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/scene-phase-02/scene-phase-02-skeleton.skel",
+        "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/spine-1/skeleton.skel",
         "sha256": "40f8e29333f42c6ca84ab55d4353b23562b3301f60a35554a8b816b475223da9",
         "bytes": 9340407
       },
       "atlas": {
-        "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/scene-phase-02/scene-phase-02-atlas.atlas.txt",
+        "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/spine-1/atlas.txt",
         "sha256": "0cd0da473bbcec869397a245841015f20699d9cfcb683623d6c0927fa1c355df",
         "bytes": 54791
       },
       "pages": {
         "illust_dating23_2.png": {
-          "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/scene-phase-02/scene-phase-02-texture-01.png",
+          "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/spine-1/illust_dating23_2.png",
           "sha256": "576fa91254e5570bdcfa25b6869bc94428f70d31963371461e39fa85b615282f",
           "bytes": 5286974
         },
         "illust_dating23_2_2.png": {
-          "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/scene-phase-02/scene-phase-02-texture-02.png",
+          "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/spine-1/illust_dating23_2_2.png",
           "sha256": "f692b23ce0b1d526d55d7e5be9a0da6d099b1a2372971e5910fdf55ae09be889",
           "bytes": 6560812
         },
         "illust_dating23_2_3.png": {
-          "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/scene-phase-02/scene-phase-02-texture-03.png",
+          "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/spine-1/illust_dating23_2_3.png",
           "sha256": "f3fc8098e4ef719f8199da3ee04334f1e0bc86fc17c0a6afd5e1648d2820953a",
           "bytes": 5947490
         },
         "illust_dating23_2_4.png": {
-          "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/scene-phase-02/scene-phase-02-texture-04.png",
+          "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/spine-1/illust_dating23_2_4.png",
           "sha256": "3ef9205f7fdb3a58fda14a090eb047dc1e0f872e5aa40c777fc577f47cd5b5ab",
           "bytes": 5523874
         },
         "illust_dating23_2_5.png": {
-          "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/scene-phase-02/scene-phase-02-texture-05.png",
+          "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/spine-1/illust_dating23_2_5.png",
           "sha256": "a0f8a342ce6a1de4c76a3169c3af399101cacf2138386aa7748107f14f938203",
           "bytes": 5097734
         },
         "illust_dating23_2_6.png": {
-          "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/scene-phase-02/scene-phase-02-texture-06.png",
+          "url": "067592/Luvencia_Override_Santa/dating/versions/assets/spine/spine-1/illust_dating23_2_6.png",
           "sha256": "da441c9b7bf875a3153eaf76ebddab15a4810ded3d4d8b559a1906e2f3db7cd4",
           "bytes": 4478314
         }
@@ -121,20 +121,20 @@
         "JP": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/voice-jp-01.wav",
-            "sha256": "ef98e6906ede1567ca737af04395bb546e870c2fc20fe791731fa99fc019bc71",
-            "bytes": 259820
+            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/shared/9e6eead66ca33055e92251e48791e55345488f50c0393d4c9cacfcf6e4b0533a.wav",
+            "sha256": "9e6eead66ca33055e92251e48791e55345488f50c0393d4c9cacfcf6e4b0533a",
+            "bytes": 1039148
           },
-          "durationSeconds": 1.353
+          "durationSeconds": 5.412
         },
         "JP_R18": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/voice-jp-01.wav",
-            "sha256": "ef98e6906ede1567ca737af04395bb546e870c2fc20fe791731fa99fc019bc71",
-            "bytes": 259820
+            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/shared/9e6eead66ca33055e92251e48791e55345488f50c0393d4c9cacfcf6e4b0533a.wav",
+            "sha256": "9e6eead66ca33055e92251e48791e55345488f50c0393d4c9cacfcf6e4b0533a",
+            "bytes": 1039148
           },
-          "durationSeconds": 1.353
+          "durationSeconds": 5.412
         },
         "KR": {
           "state": "unavailable",
@@ -149,7 +149,7 @@
         "JP": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/voice-jp-02.wav",
+            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/shared/b3aa02c82663b268760819f4acdbbd0bbc194a089552534d46ac3bfd81ababbb.wav",
             "sha256": "b3aa02c82663b268760819f4acdbbd0bbc194a089552534d46ac3bfd81ababbb",
             "bytes": 1025596
           },
@@ -158,7 +158,7 @@
         "JP_R18": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/voice-jp-02.wav",
+            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/shared/b3aa02c82663b268760819f4acdbbd0bbc194a089552534d46ac3bfd81ababbb.wav",
             "sha256": "b3aa02c82663b268760819f4acdbbd0bbc194a089552534d46ac3bfd81ababbb",
             "bytes": 1025596
           },
@@ -177,20 +177,20 @@
         "JP": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/voice-jp-03.wav",
-            "sha256": "597bde807a0ee96b31082347d51610f30be7c387723c74cbbd3aec2d50226dcb",
-            "bytes": 322412
+            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/shared/dff0c63fdbe53e195a720d67ffad8cdf3f38a7840b35bfb8cd2613725089eac1.wav",
+            "sha256": "dff0c63fdbe53e195a720d67ffad8cdf3f38a7840b35bfb8cd2613725089eac1",
+            "bytes": 1331688
           },
-          "durationSeconds": 1.679
+          "durationSeconds": 6.935645833333333
         },
         "JP_R18": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/voice-jp-03.wav",
-            "sha256": "597bde807a0ee96b31082347d51610f30be7c387723c74cbbd3aec2d50226dcb",
-            "bytes": 322412
+            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/shared/dff0c63fdbe53e195a720d67ffad8cdf3f38a7840b35bfb8cd2613725089eac1.wav",
+            "sha256": "dff0c63fdbe53e195a720d67ffad8cdf3f38a7840b35bfb8cd2613725089eac1",
+            "bytes": 1331688
           },
-          "durationSeconds": 1.679
+          "durationSeconds": 6.935645833333333
         },
         "KR": {
           "state": "unavailable",
@@ -205,20 +205,20 @@
         "JP": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/voice-jp-04.wav",
-            "sha256": "e68616755db552f6b5c56c39354275ba57b0e6cd27bc549290a5173bb6936632",
-            "bytes": 267884
+            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/shared/db6ee9a1ccb45f9e53481c9aef3f6463f6ea8f18dd337d72bd04763fcbb7fad8.wav",
+            "sha256": "db6ee9a1ccb45f9e53481c9aef3f6463f6ea8f18dd337d72bd04763fcbb7fad8",
+            "bytes": 1071404
           },
-          "durationSeconds": 1.395
+          "durationSeconds": 5.58
         },
         "JP_R18": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/voice-jp-04.wav",
-            "sha256": "e68616755db552f6b5c56c39354275ba57b0e6cd27bc549290a5173bb6936632",
-            "bytes": 267884
+            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/shared/db6ee9a1ccb45f9e53481c9aef3f6463f6ea8f18dd337d72bd04763fcbb7fad8.wav",
+            "sha256": "db6ee9a1ccb45f9e53481c9aef3f6463f6ea8f18dd337d72bd04763fcbb7fad8",
+            "bytes": 1071404
           },
-          "durationSeconds": 1.395
+          "durationSeconds": 5.58
         },
         "KR": {
           "state": "unavailable",
@@ -241,11 +241,11 @@
         "KR": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/voice-kr-01.wav",
-            "sha256": "08f23f8a8533600422f2d437231aa05585b8cc0713446fe28a5c35f673c7b11f",
-            "bytes": 198956
+            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/shared/817644b875b3fd1547138497b6e0d166aed43723914edbee5e979abaa5c19ae8.wav",
+            "sha256": "817644b875b3fd1547138497b6e0d166aed43723914edbee5e979abaa5c19ae8",
+            "bytes": 796460
           },
-          "durationSeconds": 1.036
+          "durationSeconds": 4.148
         }
       }
     },
@@ -256,7 +256,7 @@
         "default": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/sound-effect-01.wav",
+            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/shared/98b8428b28f836c52c275d7f60ebe1b344d5a4f7d25d476be9f208ea882e055b.wav",
             "sha256": "98b8428b28f836c52c275d7f60ebe1b344d5a4f7d25d476be9f208ea882e055b",
             "bytes": 149768
           },
@@ -271,7 +271,7 @@
         "default": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/sound-effect-02.wav",
+            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/shared/523bb2af3a92b7601500f4984763b7154e9a119699e8147075f84dfbacfb6887.wav",
             "sha256": "523bb2af3a92b7601500f4984763b7154e9a119699e8147075f84dfbacfb6887",
             "bytes": 125340
           },
@@ -294,7 +294,7 @@
         "KR": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/voice-kr-02.wav",
+            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/shared/5ed4358b63af28d0c63b65510e96815b2c2aad5b7a71fda5a7096a66e5f3a00d.wav",
             "sha256": "5ed4358b63af28d0c63b65510e96815b2c2aad5b7a71fda5a7096a66e5f3a00d",
             "bytes": 1029144
           },
@@ -309,7 +309,7 @@
         "default": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/sound-effect-03.wav",
+            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/shared/5631204739b9d12dc6bbf8228ef3714d311110dec3abb8b97aa826d06432f765.wav",
             "sha256": "5631204739b9d12dc6bbf8228ef3714d311110dec3abb8b97aa826d06432f765",
             "bytes": 916844
           },
@@ -332,11 +332,11 @@
         "KR": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/voice-kr-03.wav",
-            "sha256": "d06baba9830ebddd142743242617024e9d7c13162f6449cc6c746dda3dd02cb0",
-            "bytes": 322412
+            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/shared/3fc80612e08a93639fe80bc4188bdace89ecb91625f134418d54edeeb10f5f1f.wav",
+            "sha256": "3fc80612e08a93639fe80bc4188bdace89ecb91625f134418d54edeeb10f5f1f",
+            "bytes": 1290204
           },
-          "durationSeconds": 1.679
+          "durationSeconds": 6.7195833333333335
         }
       }
     },
@@ -347,7 +347,7 @@
         "default": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/sound-effect-04.wav",
+            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/shared/dba6db7bc7155ac49f2f2a0f28577a85dee09ec59dad6d9b0b1028e0b9bc786f.wav",
             "sha256": "dba6db7bc7155ac49f2f2a0f28577a85dee09ec59dad6d9b0b1028e0b9bc786f",
             "bytes": 251636
           },
@@ -370,11 +370,11 @@
         "KR": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/voice-kr-04.wav",
-            "sha256": "11c71ec90f0654aed25cf940d707a9878a13cdd5660076162bd8fb62822a1aee",
-            "bytes": 207212
+            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/shared/129b1153b347c5949b8b5ab80be210fa94ecc5bfd838d564ab0bfbc95b43ac13.wav",
+            "sha256": "129b1153b347c5949b8b5ab80be210fa94ecc5bfd838d564ab0bfbc95b43ac13",
+            "bytes": 829404
           },
-          "durationSeconds": 1.079
+          "durationSeconds": 4.319583333333333
         }
       }
     },
@@ -385,7 +385,7 @@
         "default": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/sound-effect-05.wav",
+            "url": "067592/Luvencia_Override_Santa/dating/versions/assets/audio/shared/2e19b4b8ffde1c515f677137c7533d660bd0e84b129d0b6a917939190dcae9cb.wav",
             "sha256": "2e19b4b8ffde1c515f677137c7533d660bd0e84b129d0b6a917939190dcae9cb",
             "bytes": 169276
           },
@@ -925,7 +925,25 @@
         "gain": 1,
         "clipEndPolicy": {
           "mode": "stop"
-        }
+        },
+        "choices": [
+          {
+            "offsetSeconds": 0,
+            "durationSeconds": 1.353
+          },
+          {
+            "offsetSeconds": 1.353,
+            "durationSeconds": 1.353
+          },
+          {
+            "offsetSeconds": 2.706,
+            "durationSeconds": 1.353
+          },
+          {
+            "offsetSeconds": 4.059,
+            "durationSeconds": 1.353
+          }
+        ]
       },
       {
         "id": "fg-cue:KR:4",
@@ -936,7 +954,25 @@
         "gain": 1,
         "clipEndPolicy": {
           "mode": "stop"
-        }
+        },
+        "choices": [
+          {
+            "offsetSeconds": 0,
+            "durationSeconds": 1.04
+          },
+          {
+            "offsetSeconds": 1.04,
+            "durationSeconds": 1.036
+          },
+          {
+            "offsetSeconds": 2.076,
+            "durationSeconds": 1.036
+          },
+          {
+            "offsetSeconds": 3.112,
+            "durationSeconds": 1.036
+          }
+        ]
       },
       {
         "id": "fg-cue:KR:5",
@@ -997,12 +1033,30 @@
         "id": "fg-cue:JP:2",
         "mediaId": "fg-audio:JP:4c3a6e44-ed39-433d-bd6f-8c95ff05e161",
         "start": 21.36666715145111,
-        "sourceWindowSeconds": 1.6789999999999985,
+        "sourceWindowSeconds": 1.8716666666666661,
         "offsetSeconds": 0,
         "gain": 1,
         "clipEndPolicy": {
           "mode": "let-finish"
-        }
+        },
+        "choices": [
+          {
+            "offsetSeconds": 0,
+            "durationSeconds": 1.8716666666666666
+          },
+          {
+            "offsetSeconds": 1.8716666666666666,
+            "durationSeconds": 1.679
+          },
+          {
+            "offsetSeconds": 3.550666666666667,
+            "durationSeconds": 1.7059791666666666
+          },
+          {
+            "offsetSeconds": 5.256645833333334,
+            "durationSeconds": 1.679
+          }
+        ]
       },
       {
         "id": "fg-cue:KR:10",
@@ -1019,12 +1073,30 @@
         "id": "fg-cue:KR:9",
         "mediaId": "fg-audio:KR:03aeee03-c4f8-4fea-9a34-b5e384a77f02",
         "start": 21.36666715145111,
-        "sourceWindowSeconds": 1.6789999999999985,
+        "sourceWindowSeconds": 1.6825833333333335,
         "offsetSeconds": 0,
         "gain": 1,
         "clipEndPolicy": {
           "mode": "let-finish"
-        }
+        },
+        "choices": [
+          {
+            "offsetSeconds": 0,
+            "durationSeconds": 1.6825833333333333
+          },
+          {
+            "offsetSeconds": 1.6825833333333333,
+            "durationSeconds": 1.679
+          },
+          {
+            "offsetSeconds": 3.3615833333333334,
+            "durationSeconds": 1.679
+          },
+          {
+            "offsetSeconds": 5.040583333333333,
+            "durationSeconds": 1.679
+          }
+        ]
       },
       {
         "id": "fg-cue:JP:3",
@@ -1035,18 +1107,54 @@
         "gain": 1,
         "clipEndPolicy": {
           "mode": "let-finish"
-        }
+        },
+        "choices": [
+          {
+            "offsetSeconds": 0,
+            "durationSeconds": 1.395
+          },
+          {
+            "offsetSeconds": 1.395,
+            "durationSeconds": 1.395
+          },
+          {
+            "offsetSeconds": 2.79,
+            "durationSeconds": 1.395
+          },
+          {
+            "offsetSeconds": 4.185,
+            "durationSeconds": 1.395
+          }
+        ]
       },
       {
         "id": "fg-cue:KR:11",
         "mediaId": "fg-audio:KR:3495cc25-d6e7-4eb7-bd72-b2720dfefe33",
         "start": 27.033333897590637,
-        "sourceWindowSeconds": 1.0790000000000006,
+        "sourceWindowSeconds": 1.0825833333333321,
         "offsetSeconds": 0,
         "gain": 1,
         "clipEndPolicy": {
           "mode": "let-finish"
-        }
+        },
+        "choices": [
+          {
+            "offsetSeconds": 0,
+            "durationSeconds": 1.0825833333333332
+          },
+          {
+            "offsetSeconds": 1.0825833333333332,
+            "durationSeconds": 1.079
+          },
+          {
+            "offsetSeconds": 2.161583333333333,
+            "durationSeconds": 1.079
+          },
+          {
+            "offsetSeconds": 3.2405833333333334,
+            "durationSeconds": 1.079
+          }
+        ]
       },
       {
         "id": "fg-cue:KR:12",

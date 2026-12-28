@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "8bbfbce7c6be236f",
+  "revision": "26dc9ee1631bb3e0",
   "id": "CutScene067592:cutscene:prototype",
   "variant": "cutscene-prototype",
   "layout": {
@@ -1388,7 +1388,7 @@
         "JP": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/cutscene/audio/voice-02-JP-eccd367b.wav",
+            "url": "067592/Luvencia_Override_Santa/cutscene/audio/voice-01-JP-eccd367b.wav",
             "bytes": 227372,
             "sha256": "eccd367b4288aa4ea0e7aaccb78fdffcd7f494beb75f229fbd958196db60404b"
           },
@@ -1397,7 +1397,7 @@
         "JP_R18": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/cutscene/audio/voice-02-JP_R18-51152d39.wav",
+            "url": "067592/Luvencia_Override_Santa/cutscene/audio/voice-01-JP_R18-51152d39.wav",
             "bytes": 256044,
             "sha256": "51152d3959cdd0ec4615ed72d49ce648f5c64a793124141182b5d911af7a77f9"
           },
@@ -1406,7 +1406,7 @@
         "KR": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/cutscene/audio/voice-02-KR-96bda1a9.wav",
+            "url": "067592/Luvencia_Override_Santa/cutscene/audio/voice-01-KR-96bda1a9.wav",
             "bytes": 228908,
             "sha256": "96bda1a96a8399d18d88e638dc2082746a866db9759fb273bec078a25e2f6771"
           },
@@ -1421,7 +1421,7 @@
         "default": {
           "state": "ready",
           "file": {
-            "url": "067592/Luvencia_Override_Santa/cutscene/audio/effect-01-98e55a8d.wav",
+            "url": "067592/Luvencia_Override_Santa/cutscene/audio/effect-02-default-98e55a8d.wav",
             "bytes": 1512836,
             "sha256": "98e55a8d46f8861545e91de7bd1bba274d6461b80e319a2ff538ec59a24ff93f"
           },

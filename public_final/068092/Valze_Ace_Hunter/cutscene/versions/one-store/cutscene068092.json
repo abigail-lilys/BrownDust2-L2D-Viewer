@@ -1,0 +1,4672 @@
+{
+  "schemaVersion": 1,
+  "revision": "afb0c39ebd969935",
+  "id": "CutScene068092:cutscene:prototype",
+  "variant": "cutscene-prototype",
+  "layout": {
+    "rootMode": "stretch-to-host",
+    "referenceSize": {
+      "x": 720,
+      "y": 1600
+    },
+    "landscapeReferenceSize": {
+      "x": 1600,
+      "y": 720
+    },
+    "referencePixelsPerUnit": 100,
+    "scaleMode": "scale-with-screen-size",
+    "screenMatch": {
+      "mode": "expand"
+    }
+  },
+  "nodes": [
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7611357988908225527",
+      "parentId": null,
+      "order": 0,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0,
+          "y": 0
+        },
+        "anchorMax": {
+          "x": 1,
+          "y": 1
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": 0,
+          "y": 0
+        },
+        "sizeDelta": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-32020090661426167",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7611357988908225527",
+      "order": 2,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": 0,
+          "y": 0
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-32020090661426167",
+      "order": 0,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 1.055044412612915,
+          "y": 1.055044412612915
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": 239,
+          "y": 9
+        },
+        "sizeDelta": {
+          "x": 100,
+          "y": 100
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7806234772918883319",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 0,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 1.5090404748916626,
+          "y": 1.5090404748916626
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -439,
+          "y": 112
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-58566850550420471",
+          "enabled": true,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "kind": "image",
+          "mediaId": "repeat-image:CAB-6501f773605086422d692530db588521:8817639457559342862",
+          "blendMode": "normal",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-8725959082486453239",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 1,
+      "active": false,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 1.2038538455963135,
+          "y": 1.2038538455963135
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -143,
+          "y": -24
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 800
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:106919918555376649",
+          "enabled": true,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "kind": "image",
+          "mediaId": "repeat-image:CAB-6501f773605086422d692530db588521:5884213473347024511",
+          "blendMode": "normal",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:9169077983955201033",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 2,
+      "active": false,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 2.1700644493103027,
+          "y": 2.1700644493103027
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -127,
+          "y": -170
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-6429218556550960119",
+          "enabled": true,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "kind": "image",
+          "mediaId": "repeat-image:CAB-6501f773605086422d692530db588521:-575947980491906775",
+          "blendMode": "normal",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7806297878134903799",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 3,
+      "active": false,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 1.0974332094192505,
+          "y": 1.0974332094192505
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -147,
+          "y": -376
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 800
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:7456471521976855561",
+          "enabled": true,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "kind": "image",
+          "mediaId": "repeat-image:CAB-6501f773605086422d692530db588521:-7268013478886552477",
+          "blendMode": "additive",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:5925190126770334729",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7806297878134903799",
+      "order": 0,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 1.903128981590271,
+          "y": 0.18378238379955292
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": 0,
+          "y": 0
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7962148214545634295",
+          "enabled": true,
+          "color": {
+            "r": 0.4559747576713562,
+            "g": 0.814152717590332,
+            "b": 1,
+            "a": 1
+          },
+          "kind": "image",
+          "mediaId": "image:CAB-4273d2627dd7dcb43aba79a5f8f8d833:-1401540349523053234",
+          "blendMode": "additive",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:7600257079402572809",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7806297878134903799",
+      "order": 1,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 1.903128981590271,
+          "y": 0.18378238379955292
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": 0,
+          "y": 0
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:6881400841476779017",
+          "enabled": true,
+          "color": {
+            "r": 0.4559747576713562,
+            "g": 0.814152717590332,
+            "b": 1,
+            "a": 1
+          },
+          "kind": "image",
+          "mediaId": "image:CAB-4273d2627dd7dcb43aba79a5f8f8d833:-1401540349523053234",
+          "blendMode": "additive",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3001028355732155401",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 4,
+      "active": false,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 2.3959550857543945,
+          "y": 2.3959550857543945
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -135,
+          "y": -171
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7073376200913900535",
+          "enabled": true,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "kind": "image",
+          "mediaId": "repeat-image:CAB-6501f773605086422d692530db588521:-7130861980467047927",
+          "blendMode": "normal",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7340448570913117175",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 5,
+      "active": false,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 1.0771938562393188,
+          "y": 1.0771938562393188
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -171,
+          "y": -229.8000030517578
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:1611343494928083977",
+          "enabled": true,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "kind": "image",
+          "mediaId": "repeat-image:CAB-6501f773605086422d692530db588521:-1300719572526757302",
+          "blendMode": "normal",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-3971093033426932727",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 8,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": 0,
+          "y": 0
+        },
+        "sizeDelta": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:4041158474797820937",
+          "enabled": true,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "kind": "spine",
+          "mediaId": "spine:CAB-79407759728a06902edc2626730fb0b3:-7345858893650118841",
+          "skin": "default",
+          "flipX": false,
+          "flipY": false,
+          "renderScale": 1,
+          "initialAnimation": null,
+          "initialLoop": true
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-6644542139172312055",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 9,
+      "active": false,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": 0,
+          "y": -13
+        },
+        "sizeDelta": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-3724028234349794295",
+          "enabled": true,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "kind": "spine",
+          "mediaId": "spine:CAB-79407759728a06902edc2626730fb0b3:-7345858893650118841",
+          "skin": "default",
+          "flipX": false,
+          "flipY": false,
+          "renderScale": 1,
+          "initialAnimation": null,
+          "initialLoop": true
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3290465622587354121",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 13,
+      "active": true,
+      "opacity": 0.3799999952316284,
+      "layout": {
+        "scale": {
+          "x": -0.600387454032898,
+          "y": 0.600387454032898
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -178,
+          "y": 26
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:7740774199813942281",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3290465622587354121",
+      "order": 0,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 0.7105650901794434,
+          "y": 0.705461859703064
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -1458,
+          "y": -45
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-570892651551118327",
+          "enabled": true,
+          "color": {
+            "r": 0.7767294645309448,
+            "g": 0.9906189441680908,
+            "b": 1,
+            "a": 0.3333333432674408
+          },
+          "kind": "image",
+          "mediaId": "repeat-image:CAB-edb44130bd953aaac59c711f56b11477:6834438883795418234",
+          "blendMode": "additive",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-2624481741530911735",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3290465622587354121",
+      "order": 1,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 0.869148313999176,
+          "y": 1.0130001306533813
+        },
+        "rotationDegrees": 25.73005835964546,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -671,
+          "y": 22
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "planeRotation": {
+        "x": 3.171823640704399,
+        "y": -6.549679885309204
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-9116899641707451383",
+          "enabled": true,
+          "color": {
+            "r": 0.48235297203063965,
+            "g": 0.8924116492271423,
+            "b": 1,
+            "a": 0.24705882370471954
+          },
+          "kind": "image",
+          "mediaId": "repeat-image:CAB-edb44130bd953aaac59c711f56b11477:7510693339926199563",
+          "blendMode": "additive",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:6673364111679826953",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 14,
+      "active": false,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 0.58733731508255,
+          "y": 0.58733731508255
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -116,
+          "y": -398
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 400
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-3444072267701539831",
+          "enabled": true,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "kind": "image",
+          "mediaId": "repeat-image:CAB-6501f773605086422d692530db588521:-4635629343235264438",
+          "blendMode": "normal",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:1272477711315577865",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 15,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 0.1143152043223381,
+          "y": 0.20168890058994293
+        },
+        "rotationDegrees": -61.05532064933818,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -384,
+          "y": -190
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:8877572623725702153",
+          "enabled": true,
+          "color": {
+            "r": 0.4559747576713562,
+            "g": 0.814152717590332,
+            "b": 1,
+            "a": 0
+          },
+          "kind": "image",
+          "mediaId": "image:CAB-4273d2627dd7dcb43aba79a5f8f8d833:-1401540349523053234",
+          "blendMode": "additive",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:7408232338022542345",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 16,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 0.1143152043223381,
+          "y": -0.20168890058994293
+        },
+        "rotationDegrees": 241.05499616313296,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -384,
+          "y": -190
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:2399476605456296969",
+          "enabled": true,
+          "color": {
+            "r": 0.4559747576713562,
+            "g": 0.814152717590332,
+            "b": 1,
+            "a": 0
+          },
+          "kind": "image",
+          "mediaId": "image:CAB-4273d2627dd7dcb43aba79a5f8f8d833:-1401540349523053234",
+          "blendMode": "additive",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3336493998104521737",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 17,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 0.08859200030565262,
+          "y": 0.20168890058994293
+        },
+        "rotationDegrees": -24.085585012099504,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -384,
+          "y": -190
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-5438221297212249079",
+          "enabled": true,
+          "color": {
+            "r": 0.4559747576713562,
+            "g": 0.814152717590332,
+            "b": 1,
+            "a": 0
+          },
+          "kind": "image",
+          "mediaId": "image:CAB-4273d2627dd7dcb43aba79a5f8f8d833:-1401540349523053234",
+          "blendMode": "additive",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:1443463287590693897",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 18,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 0.08859200030565262,
+          "y": 0.20168890058994293
+        },
+        "rotationDegrees": -24.085585012099504,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -384,
+          "y": -190
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-8878578584999547895",
+          "enabled": true,
+          "color": {
+            "r": 0.4559747576713562,
+            "g": 0.814152717590332,
+            "b": 1,
+            "a": 0
+          },
+          "kind": "image",
+          "mediaId": "image:CAB-4273d2627dd7dcb43aba79a5f8f8d833:-1401540349523053234",
+          "blendMode": "additive",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:7864414384936266761",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 19,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 0.09746892750263214,
+          "y": 0.15641820430755615
+        },
+        "rotationDegrees": 9.560980568091457,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -384,
+          "y": -190
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:7781146786214521865",
+          "enabled": true,
+          "color": {
+            "r": 0.4559747576713562,
+            "g": 0.814152717590332,
+            "b": 1,
+            "a": 0
+          },
+          "kind": "image",
+          "mediaId": "image:CAB-4273d2627dd7dcb43aba79a5f8f8d833:-1401540349523053234",
+          "blendMode": "additive",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-6432011196732986359",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 20,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 0.09746892750263214,
+          "y": 0.15641820430755615
+        },
+        "rotationDegrees": 9.560980568091457,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -384,
+          "y": -190
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-6208743596190323703",
+          "enabled": true,
+          "color": {
+            "r": 0.4559747576713562,
+            "g": 0.814152717590332,
+            "b": 1,
+            "a": 0
+          },
+          "kind": "image",
+          "mediaId": "image:CAB-4273d2627dd7dcb43aba79a5f8f8d833:-1401540349523053234",
+          "blendMode": "additive",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-1727552308668978167",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 21,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 0.09746892750263214,
+          "y": 0.15641820430755615
+        },
+        "rotationDegrees": 9.560980568091457,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -384,
+          "y": -190
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-4196334501871997943",
+          "enabled": true,
+          "color": {
+            "r": 0.4559747576713562,
+            "g": 0.814152717590332,
+            "b": 1,
+            "a": 0
+          },
+          "kind": "image",
+          "mediaId": "image:CAB-4273d2627dd7dcb43aba79a5f8f8d833:-1401540349523053234",
+          "blendMode": "additive",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:7182130337807084553",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 22,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 0.09746892750263214,
+          "y": 0.15641820430755615
+        },
+        "rotationDegrees": 9.560980568091457,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -384,
+          "y": -190
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:1432651795043920905",
+          "enabled": true,
+          "color": {
+            "r": 0.4559747576713562,
+            "g": 0.814152717590332,
+            "b": 1,
+            "a": 0
+          },
+          "kind": "image",
+          "mediaId": "image:CAB-4273d2627dd7dcb43aba79a5f8f8d833:-1401540349523053234",
+          "blendMode": "additive",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7888484123267421175",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 23,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 1.037001371383667,
+          "y": 1.0370010137557983
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -1139,
+          "y": -228
+        },
+        "sizeDelta": {
+          "x": 800,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-596170977768952823",
+          "enabled": true,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "kind": "image",
+          "mediaId": "repeat-image:CAB-6501f773605086422d692530db588521:870691877677029427",
+          "blendMode": "normal",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:8269921697401154569",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 24,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 4.439558506011963,
+          "y": 4.445196628570557
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -441,
+          "y": 115
+        },
+        "sizeDelta": {
+          "x": 1500,
+          "y": 1500
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3888201605689388041",
+          "enabled": true,
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 1
+          },
+          "kind": "image",
+          "mediaId": "image:CAB-028c23ff22a956aba85c2dc215d5e9dc:7442965017153456862",
+          "blendMode": "normal",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          },
+          "slicing": {
+            "border": {
+              "left": 510,
+              "bottom": 510,
+              "right": 510,
+              "top": 510
+            },
+            "pixelsPerUnit": 100,
+            "fillCenter": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3048188528626904073",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+      "order": 25,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 5.1108832359313965,
+          "y": 7.162787437438965
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -153,
+          "y": -170
+        },
+        "sizeDelta": {
+          "x": 1500,
+          "y": 1500
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:192002166245436425",
+          "enabled": true,
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 1
+          },
+          "kind": "image",
+          "mediaId": "image:CAB-028c23ff22a956aba85c2dc215d5e9dc:7442965017153456862",
+          "blendMode": "normal",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          },
+          "slicing": {
+            "border": {
+              "left": 510,
+              "bottom": 510,
+              "right": 510,
+              "top": 510
+            },
+            "pixelsPerUnit": 100,
+            "fillCenter": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:8546365798538095625",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-32020090661426167",
+      "order": 1,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 5,
+          "y": 5
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": 237,
+          "y": 228
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-3087101296669545463",
+          "enabled": true,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 0
+          },
+          "kind": "image",
+          "mediaId": "image:CAB-6501f773605086422d692530db588521:-3427999873607128421",
+          "blendMode": "normal",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-4927172177746908151",
+      "parentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-32020090661426167",
+      "order": 2,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 4.5,
+          "y": 4.5
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": 237,
+          "y": 228
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:1504564342325062665",
+          "enabled": true,
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 0
+          },
+          "kind": "image",
+          "mediaId": "image:CAB-e244d5580fbb59db1c88a4d801946d2e:-7548866710011263325",
+          "blendMode": "normal",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    }
+  ],
+  "media": {
+    "repeat-image:CAB-6501f773605086422d692530db588521:8817639457559342862": {
+      "kind": "image",
+      "file": {
+        "url": "068092/Valze_Ace_Hunter/cutscene/backgrounds/background-01-d3509a47.png",
+        "sha256": "d3509a47b2d6f683cf6e8953e0bcac3a96fa3214b31b9bc3912d3dd7a9d3f492",
+        "bytes": 386838
+      },
+      "width": 1024,
+      "height": 1024,
+      "wrapMode": "repeat"
+    },
+    "repeat-image:CAB-6501f773605086422d692530db588521:5884213473347024511": {
+      "kind": "image",
+      "file": {
+        "url": "068092/Valze_Ace_Hunter/cutscene/backgrounds/background-02-df78b847.png",
+        "sha256": "df78b847e14455a653a93d6ca41f3a9eec27bc6430b798dd8eb8476428c3bc08",
+        "bytes": 21302
+      },
+      "width": 512,
+      "height": 256,
+      "wrapMode": "repeat"
+    },
+    "repeat-image:CAB-6501f773605086422d692530db588521:-575947980491906775": {
+      "kind": "image",
+      "file": {
+        "url": "068092/Valze_Ace_Hunter/cutscene/backgrounds/background-03-0b647d76.png",
+        "sha256": "0b647d76241d8c7346435195c56d1f4ddc70a13a0e4c595f3b6f3bc68ee89248",
+        "bytes": 53631
+      },
+      "width": 1024,
+      "height": 1024,
+      "wrapMode": "repeat"
+    },
+    "repeat-image:CAB-6501f773605086422d692530db588521:-7268013478886552477": {
+      "kind": "image",
+      "file": {
+        "url": "068092/Valze_Ace_Hunter/cutscene/effects/effect-01-67810ce0.png",
+        "sha256": "67810ce0c4a725c47adbaad2a800b0b67d9750e86bac5ca695dfa73562fb8d97",
+        "bytes": 14235
+      },
+      "width": 512,
+      "height": 256,
+      "wrapMode": "repeat"
+    },
+    "image:CAB-4273d2627dd7dcb43aba79a5f8f8d833:-1401540349523053234": {
+      "kind": "image",
+      "file": {
+        "url": "068092/Valze_Ace_Hunter/cutscene/effects/effect-02-fd28eb3e.png",
+        "sha256": "fd28eb3e39942abf7c4b44533e4edb05087413c92ac8adf7454acfbce2458195",
+        "bytes": 4535
+      },
+      "width": 100,
+      "height": 100
+    },
+    "repeat-image:CAB-6501f773605086422d692530db588521:-7130861980467047927": {
+      "kind": "image",
+      "file": {
+        "url": "068092/Valze_Ace_Hunter/cutscene/backgrounds/background-04-d3b493be.png",
+        "sha256": "d3b493be118edd3b11401f840f5cec8a986f51285802a9bfe3e885e123de58c6",
+        "bytes": 475423
+      },
+      "width": 1024,
+      "height": 1024,
+      "wrapMode": "repeat"
+    },
+    "repeat-image:CAB-6501f773605086422d692530db588521:-1300719572526757302": {
+      "kind": "image",
+      "file": {
+        "url": "068092/Valze_Ace_Hunter/cutscene/backgrounds/background-05-f35adc91.png",
+        "sha256": "f35adc91f997ba9089d985371deab31df6d37c057eea4ec4af57b6ff52d0bf4b",
+        "bytes": 22521
+      },
+      "width": 512,
+      "height": 512,
+      "wrapMode": "repeat"
+    },
+    "spine:CAB-79407759728a06902edc2626730fb0b3:-7345858893650118841": {
+      "kind": "spine",
+      "version": "4.2.43",
+      "skeleton": {
+        "url": "068092/Valze_Ace_Hunter/cutscene/full_ultimate_Valze_Ace_Hunter/cutscene_char068092.skel",
+        "sha256": "2ff7f2c2bdb9433ee522f29a97f5d260ddcf69268ac50bef0836b383e21df2b3",
+        "bytes": 1740123
+      },
+      "atlas": {
+        "url": "068092/Valze_Ace_Hunter/cutscene/full_ultimate_Valze_Ace_Hunter/cutscene_char068092.atlas",
+        "sha256": "c701699948631661830f61bbd2df7c34f3d4a24c0868a9f3b160067aaa51e810",
+        "bytes": 15719
+      },
+      "pages": {
+        "cutscene_char068092.png": {
+          "url": "068092/Valze_Ace_Hunter/cutscene/full_ultimate_Valze_Ace_Hunter/cutscene_char068092.png",
+          "sha256": "448e8a5227d0e6eca3e44900b1e6fb2d9cd1997dce549a30d0ce49ea2a18d678",
+          "bytes": 5202312
+        },
+        "cutscene_char068092_2.png": {
+          "url": "068092/Valze_Ace_Hunter/cutscene/full_ultimate_Valze_Ace_Hunter/cutscene_char068092_2.png",
+          "sha256": "f261ec0d55161d521b1fe98263f7c138474ff91a7da7183f76ecad0de2792b56",
+          "bytes": 4303039
+        }
+      },
+      "parseScale": 0.009999999776482582,
+      "defaultMixSeconds": 0,
+      "mixes": []
+    },
+    "repeat-image:CAB-edb44130bd953aaac59c711f56b11477:6834438883795418234": {
+      "kind": "image",
+      "file": {
+        "url": "068092/Valze_Ace_Hunter/cutscene/effects/effect-03-00028310.png",
+        "sha256": "00028310b7fef1079871bcc860c17972d0b9997ef7c4e4e0e5a26b443aa6ef40",
+        "bytes": 46636
+      },
+      "width": 512,
+      "height": 512,
+      "wrapMode": "repeat"
+    },
+    "repeat-image:CAB-edb44130bd953aaac59c711f56b11477:7510693339926199563": {
+      "kind": "image",
+      "file": {
+        "url": "068092/Valze_Ace_Hunter/cutscene/effects/effect-04-3adff372.png",
+        "sha256": "3adff37267529737aac39c9b7573fe4cbc0137b022bc5f7e9a387c6bd2ddbcea",
+        "bytes": 6991
+      },
+      "width": 128,
+      "height": 128,
+      "wrapMode": "repeat"
+    },
+    "repeat-image:CAB-6501f773605086422d692530db588521:-4635629343235264438": {
+      "kind": "image",
+      "file": {
+        "url": "068092/Valze_Ace_Hunter/cutscene/effects/effect-05-dfdb7343.png",
+        "sha256": "dfdb7343e2584fed1e000cd7e5065b5fbbbe87b9eab4cdf4b138e36e9abecd01",
+        "bytes": 8198
+      },
+      "width": 256,
+      "height": 64,
+      "wrapMode": "repeat"
+    },
+    "repeat-image:CAB-6501f773605086422d692530db588521:870691877677029427": {
+      "kind": "image",
+      "file": {
+        "url": "068092/Valze_Ace_Hunter/cutscene/backgrounds/background-06-e8149785.png",
+        "sha256": "e8149785400fb5614872ebd62ec152dd595aabdc94cf551f2673c98c6ea4824c",
+        "bytes": 37205
+      },
+      "width": 256,
+      "height": 512,
+      "wrapMode": "repeat"
+    },
+    "image:CAB-028c23ff22a956aba85c2dc215d5e9dc:7442965017153456862": {
+      "kind": "image",
+      "file": {
+        "url": "068092/Valze_Ace_Hunter/cutscene/backgrounds/background-07-d5732666.png",
+        "sha256": "d57326669de7cbaaff9ec7809de86dd445302a07d89d7e43cda6e5f1ad60c031",
+        "bytes": 8734
+      },
+      "width": 1024,
+      "height": 1024
+    },
+    "image:CAB-6501f773605086422d692530db588521:-3427999873607128421": {
+      "kind": "image",
+      "file": {
+        "url": "068092/Valze_Ace_Hunter/cutscene/effects/effect-06-a89a3794.png",
+        "sha256": "a89a37941154b631326d5f0dcbc51c0c5e6edf4e8c1b79a1fd510ea4e5302795",
+        "bytes": 188
+      },
+      "width": 24,
+      "height": 24
+    },
+    "image:CAB-e244d5580fbb59db1c88a4d801946d2e:-7548866710011263325": {
+      "kind": "image",
+      "file": {
+        "url": "068092/Valze_Ace_Hunter/cutscene/effects/effect-06-a89a3794.png",
+        "sha256": "a89a37941154b631326d5f0dcbc51c0c5e6edf4e8c1b79a1fd510ea4e5302795",
+        "bytes": 188
+      },
+      "width": 24,
+      "height": 24
+    },
+    "scene-audio:0": {
+      "kind": "audio",
+      "role": "effect",
+      "variants": {
+        "default": {
+          "state": "ready",
+          "file": {
+            "url": "068092/Valze_Ace_Hunter/cutscene/audio/effect-01-default-c8d4d33e.wav",
+            "bytes": 1971044,
+            "sha256": "c8d4d33ede406aec740a646594dd4afde812ce48125d2ee86caef0b79f119989"
+          },
+          "durationSeconds": 10.265625
+        }
+      }
+    },
+    "scene-audio:1": {
+      "kind": "audio",
+      "role": "voice",
+      "variants": {
+        "JP": {
+          "state": "ready",
+          "file": {
+            "url": "068092/Valze_Ace_Hunter/cutscene/audio/voice-02-JP-cc6eea6f.wav",
+            "bytes": 193068,
+            "sha256": "cc6eea6fa1d7e867807bfc399f33ecad467d4e01e0f7fb46c7ea8d486fa264b7"
+          },
+          "durationSeconds": 2.010666666666667
+        },
+        "JP_R18": {
+          "state": "ready",
+          "file": {
+            "url": "068092/Valze_Ace_Hunter/cutscene/audio/voice-02-JP_R18-420d0b7d.wav",
+            "bytes": 220716,
+            "sha256": "420d0b7df820a514dee9279fb72393fb1eda72e8be288f8fbcebb89410bce9c1"
+          },
+          "durationSeconds": 2.2986666666666666
+        },
+        "KR": {
+          "state": "ready",
+          "file": {
+            "url": "068092/Valze_Ace_Hunter/cutscene/audio/voice-02-KR-c5fe0e16.wav",
+            "bytes": 276012,
+            "sha256": "c5fe0e16a6d5595499b1ba29f2c0633259b4b67f0bf66e33060223c817440d0c"
+          },
+          "durationSeconds": 2.8746666666666667
+        }
+      }
+    },
+    "scene-audio:2": {
+      "kind": "audio",
+      "role": "voice",
+      "variants": {
+        "JP": {
+          "state": "ready",
+          "file": {
+            "url": "068092/Valze_Ace_Hunter/cutscene/audio/voice-03-JP-b6202b11.wav",
+            "bytes": 226348,
+            "sha256": "b6202b11f64e0f8c42b90b7fffe0b93585b237e769f3a2db1ab634e7cf8d3f75"
+          },
+          "durationSeconds": 2.3573333333333335
+        },
+        "JP_R18": {
+          "state": "ready",
+          "file": {
+            "url": "068092/Valze_Ace_Hunter/cutscene/audio/voice-03-JP_R18-9f8fcb56.wav",
+            "bytes": 262700,
+            "sha256": "9f8fcb56e1bb922dd39f20955926ebbc774114f31cfdd7a42cc8120361b26337"
+          },
+          "durationSeconds": 2.736
+        },
+        "KR": {
+          "state": "ready",
+          "file": {
+            "url": "068092/Valze_Ace_Hunter/cutscene/audio/voice-03-KR-d48c01f6.wav",
+            "bytes": 164396,
+            "sha256": "d48c01f6afcbb5191effdb95560f13a219feeffe756795ea4eb957bd199a832f"
+          },
+          "durationSeconds": 1.712
+        }
+      }
+    }
+  },
+  "timeline": {
+    "durationSeconds": 9.76666688919,
+    "spineTracks": [
+      {
+        "targetComponentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:4041158474797820937",
+        "trackIndex": 0,
+        "clips": [
+          {
+            "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:5434122419483842762:clip:0",
+            "animation": "A_cut_v2",
+            "start": 0,
+            "duration": 4.800000190734863,
+            "clipIn": 0,
+            "speed": 1,
+            "loop": false,
+            "mix": {
+              "mode": "explicit",
+              "seconds": 0
+            },
+            "end": {
+              "mode": "mix-out",
+              "seconds": 0
+            },
+            "alpha": 1,
+            "holdPrevious": false,
+            "pauseWithScene": true,
+            "thresholds": {
+              "attachment": 0.5,
+              "event": 0.5,
+              "drawOrder": 0.5
+            }
+          },
+          {
+            "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:5434122419483842762:clip:1",
+            "animation": "B_cut",
+            "start": 4.800000190734863,
+            "duration": 4.9666666984558105,
+            "clipIn": 0,
+            "speed": 1,
+            "loop": false,
+            "mix": {
+              "mode": "explicit",
+              "seconds": 0
+            },
+            "end": {
+              "mode": "mix-out",
+              "seconds": 0
+            },
+            "alpha": 1,
+            "holdPrevious": false,
+            "pauseWithScene": true,
+            "thresholds": {
+              "attachment": 0.5,
+              "event": 0.5,
+              "drawOrder": 0.5
+            }
+          }
+        ]
+      },
+      {
+        "targetComponentId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-3724028234349794295",
+        "trackIndex": 0,
+        "clips": [
+          {
+            "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:819773337395402954:clip:0",
+            "animation": "B_cut_2_v2",
+            "start": 4.800000190734863,
+            "duration": 4.9666666984558105,
+            "clipIn": 0,
+            "speed": 1,
+            "loop": false,
+            "mix": {
+              "mode": "explicit",
+              "seconds": 0
+            },
+            "end": {
+              "mode": "mix-out",
+              "seconds": 0.10000000149011612
+            },
+            "alpha": 1,
+            "holdPrevious": false,
+            "pauseWithScene": true,
+            "thresholds": {
+              "attachment": 0.5,
+              "event": 0.5,
+              "drawOrder": 0.5
+            }
+          }
+        ]
+      }
+    ],
+    "activationTracks": [
+      {
+        "targetNodeId": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-6644542139172312055",
+        "ranges": [
+          {
+            "start": 4.800000190734863,
+            "duration": 4.9666666984558105
+          }
+        ],
+        "postPlaybackState": "leave"
+      }
+    ],
+    "propertyTracks": [
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3336493998104521737",
+          "property": "layout.rotationDegrees"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": -24.086000442504883,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.5,
+            "value": -24.086000442504883,
+            "interpolation": "cubic",
+            "coefficients": [
+              108.19449615478516,
+              -97.37503814697266,
+              0
+            ]
+          },
+          {
+            "time": 7.099999904632568,
+            "value": -35.770999908447266,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:1443463287590693897",
+          "property": "layout.rotationDegrees"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 24.086000442504883,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.2833333015441895,
+            "value": 24.086000442504883,
+            "interpolation": "cubic",
+            "coefficients": [
+              -42.90662384033203,
+              52.560611724853516,
+              0
+            ]
+          },
+          {
+            "time": 7.099999904632568,
+            "value": 35.770999908447266,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:7864414384936266761",
+          "property": "layout.rotationDegrees"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 15.85200023651123,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.650000095367432,
+            "value": 15.85200023651123,
+            "interpolation": "cubic",
+            "coefficients": [
+              1684.1873779296875,
+              -968.407470703125,
+              0
+            ]
+          },
+          {
+            "time": 7.0333333015441895,
+            "value": -31.582000732421875,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-6432011196732986359",
+          "property": "layout.rotationDegrees"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 15.85200023651123,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.650000095367432,
+            "value": 15.85200023651123,
+            "interpolation": "cubic",
+            "coefficients": [
+              -558.5079956054688,
+              321.1419982910156,
+              0
+            ]
+          },
+          {
+            "time": 7.0333333015441895,
+            "value": 31.582000732421875,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-1727552308668978167",
+          "property": "layout.rotationDegrees"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": -3.999000072479248,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.9666666984558105,
+            "value": -3.999000072479248,
+            "interpolation": "cubic",
+            "coefficients": [
+              979.3595581054688,
+              -563.1315307617188,
+              0
+            ]
+          },
+          {
+            "time": 7.349999904632568,
+            "value": -31.582000732421875,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:7182130337807084553",
+          "property": "layout.rotationDegrees"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 3.999000072479248,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.849999904632568,
+            "value": 3.999000072479248,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.9666666984558105,
+            "value": 3.999000072479248,
+            "interpolation": "cubic",
+            "coefficients": [
+              -45997.1640625,
+              9199.423828125,
+              0
+            ]
+          },
+          {
+            "time": 7.099999904632568,
+            "value": 58.513999938964844,
+            "interpolation": "cubic",
+            "coefficients": [
+              3447.2958984375,
+              -1292.7359619140625,
+              0
+            ]
+          },
+          {
+            "time": 7.349999904632568,
+            "value": 31.582000732421875,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-32020090661426167",
+          "property": "layout.scale.x"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 1,
+            "interpolation": "step"
+          },
+          {
+            "time": 4.183333396911621,
+            "value": 1,
+            "interpolation": "cubic",
+            "coefficients": [
+              -2.0151591300964355,
+              1.763264775276184,
+              0
+            ]
+          },
+          {
+            "time": 4.766666889190674,
+            "value": 1.2000000476837158,
+            "interpolation": "cubic",
+            "coefficients": [
+              86403.9765625,
+              -2160.06640625,
+              0
+            ]
+          },
+          {
+            "time": 4.7833333015441895,
+            "value": 1,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-32020090661426167",
+          "property": "layout.scale.y"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 1,
+            "interpolation": "step"
+          },
+          {
+            "time": 4.183333396911621,
+            "value": 1,
+            "interpolation": "cubic",
+            "coefficients": [
+              -2.0151591300964355,
+              1.763264775276184,
+              0
+            ]
+          },
+          {
+            "time": 4.766666889190674,
+            "value": 1.2000000476837158,
+            "interpolation": "cubic",
+            "coefficients": [
+              86403.9765625,
+              -2160.06640625,
+              0
+            ]
+          },
+          {
+            "time": 4.7833333015441895,
+            "value": 1,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+          "property": "layout.scale.x"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 0.9514175057411194,
+            "interpolation": "cubic",
+            "coefficients": [
+              -0.9918211698532104,
+              0.6777331233024597,
+              0
+            ]
+          },
+          {
+            "time": 0.550000011920929,
+            "value": 0.9914175271987915,
+            "interpolation": "cubic",
+            "coefficients": [
+              -0.17456082999706268,
+              0.38089603185653687,
+              -0.1545712947845459
+            ]
+          },
+          {
+            "time": 1.8333333730697632,
+            "value": 1.051417589187622,
+            "interpolation": "cubic",
+            "coefficients": [
+              0.4122747480869293,
+              -0.4156970977783203,
+              -0.03941408172249794
+            ]
+          },
+          {
+            "time": 2.549999952316284,
+            "value": 0.961417555809021,
+            "interpolation": "cubic",
+            "coefficients": [
+              -0.11189405620098114,
+              0.20578168332576752,
+              0
+            ]
+          },
+          {
+            "time": 3.4000000953674316,
+            "value": 1.0413779020309448,
+            "interpolation": "cubic",
+            "coefficients": [
+              -0.5649908781051636,
+              0.33403074741363525,
+              0.10729847103357315
+            ]
+          },
+          {
+            "time": 3.9166667461395264,
+            "value": 1.1080588102340698,
+            "interpolation": "cubic",
+            "coefficients": [
+              3.7495150566101074,
+              -1.9479326009750366,
+              0
+            ]
+          },
+          {
+            "time": 4.2166666984558105,
+            "value": 1.0339818000793457,
+            "interpolation": "cubic",
+            "coefficients": [
+              0.1905038058757782,
+              -0.014992554672062397,
+              -0.15639057755470276
+            ]
+          },
+          {
+            "time": 4.733333110809326,
+            "value": 0.9754523634910583,
+            "interpolation": "cubic",
+            "coefficients": [
+              0.19093471765518188,
+              0.28026753664016724,
+              -0.019321218132972717
+            ]
+          },
+          {
+            "time": 4.766666889190674,
+            "value": 0.9751268029212952,
+            "interpolation": "cubic",
+            "coefficients": [
+              -71211.8984375,
+              1765.5068359375,
+              0
+            ]
+          },
+          {
+            "time": 4.7833333015441895,
+            "value": 1.135860800743103,
+            "interpolation": "cubic",
+            "coefficients": [
+              0.04139271378517151,
+              0.029583927243947983,
+              -0.49210384488105774
+            ]
+          },
+          {
+            "time": 6.550000190734863,
+            "value": 0.5870500206947327,
+            "interpolation": "cubic",
+            "coefficients": [
+              -0.05473584681749344,
+              0.11115583032369614,
+              0
+            ]
+          },
+          {
+            "time": 7.633333206176758,
+            "value": 0.6479119062423706,
+            "interpolation": "cubic",
+            "coefficients": [
+              0.028538359329104424,
+              -0.08544950932264328,
+              0.0481218658387661
+            ]
+          },
+          {
+            "time": 9.100000381469727,
+            "value": 0.6247166991233826,
+            "interpolation": "cubic",
+            "coefficients": [
+              -0.12797392904758453,
+              0.3385193645954132,
+              -0.018362460657954216
+            ]
+          },
+          {
+            "time": 9.766666412353516,
+            "value": 0.7250097393989563,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+          "property": "layout.scale.y"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 0.9514175057411194,
+            "interpolation": "cubic",
+            "coefficients": [
+              -0.966574490070343,
+              0.6638474464416504,
+              0
+            ]
+          },
+          {
+            "time": 0.550000011920929,
+            "value": 0.9914175271987915,
+            "interpolation": "cubic",
+            "coefficients": [
+              -0.16992369294166565,
+              0.3689940273761749,
+              -0.14693418145179749
+            ]
+          },
+          {
+            "time": 1.8333333730697632,
+            "value": 1.051417589187622,
+            "interpolation": "cubic",
+            "coefficients": [
+              0.4122747480869293,
+              -0.4156970977783203,
+              -0.03941408172249794
+            ]
+          },
+          {
+            "time": 2.549999952316284,
+            "value": 0.961417555809021,
+            "interpolation": "cubic",
+            "coefficients": [
+              -0.11189405620098114,
+              0.20578168332576752,
+              0
+            ]
+          },
+          {
+            "time": 3.4000000953674316,
+            "value": 1.0413779020309448,
+            "interpolation": "cubic",
+            "coefficients": [
+              -0.5649908781051636,
+              0.33403074741363525,
+              0.10729847103357315
+            ]
+          },
+          {
+            "time": 3.9166667461395264,
+            "value": 1.1080588102340698,
+            "interpolation": "cubic",
+            "coefficients": [
+              3.743547201156616,
+              -1.9461420774459839,
+              0
+            ]
+          },
+          {
+            "time": 4.2166666984558105,
+            "value": 1.0339818000793457,
+            "interpolation": "cubic",
+            "coefficients": [
+              0.19421647489070892,
+              -0.017567194998264313,
+              -0.15692771971225739
+            ]
+          },
+          {
+            "time": 4.733333110809326,
+            "value": 0.9749996066093445,
+            "interpolation": "cubic",
+            "coefficients": [
+              0.19497987627983093,
+              0.2834309935569763,
+              -0.019545601680874825
+            ]
+          },
+          {
+            "time": 4.766666889190674,
+            "value": 0.9746702313423157,
+            "interpolation": "cubic",
+            "coefficients": [
+              -71395.2421875,
+              1770.206298828125,
+              0
+            ]
+          },
+          {
+            "time": 4.7833333015441895,
+            "value": 1.135860800743103,
+            "interpolation": "cubic",
+            "coefficients": [
+              0.042540159076452255,
+              0.02537139318883419,
+              -0.4882430136203766
+            ]
+          },
+          {
+            "time": 6.550000190734863,
+            "value": 0.5870500206947327,
+            "interpolation": "cubic",
+            "coefficients": [
+              -0.051278453320264816,
+              0.10773003846406937,
+              -0.00027951676747761667
+            ]
+          },
+          {
+            "time": 7.633333206176758,
+            "value": 0.6479843258857727,
+            "interpolation": "cubic",
+            "coefficients": [
+              0.03023030422627926,
+              -0.09070751070976257,
+              0.052592720836400986
+            ]
+          },
+          {
+            "time": 9.100000381469727,
+            "value": 0.6253738403320312,
+            "interpolation": "cubic",
+            "coefficients": [
+              -0.09408636391162872,
+              0.31449997425079346,
+              -0.01839640736579895
+            ]
+          },
+          {
+            "time": 9.766666412353516,
+            "value": 0.7250097393989563,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-32020090661426167",
+          "property": "layout.anchoredPosition.x"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 196,
+            "interpolation": "step"
+          },
+          {
+            "time": 3.950000047683716,
+            "value": 196,
+            "interpolation": "cubic",
+            "coefficients": [
+              -21507.736328125,
+              9140.779296875,
+              0
+            ]
+          },
+          {
+            "time": 4.233333110809326,
+            "value": 440.6000061035156,
+            "interpolation": "step"
+          },
+          {
+            "time": 4.766666889190674,
+            "value": 440.6000061035156,
+            "interpolation": "cubic",
+            "coefficients": [
+              110856272,
+              -2771364.75,
+              0
+            ]
+          },
+          {
+            "time": 4.7833333015441895,
+            "value": 184,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-32020090661426167",
+          "property": "layout.anchoredPosition.y"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 293,
+            "interpolation": "step"
+          },
+          {
+            "time": 3.950000047683716,
+            "value": 293,
+            "interpolation": "step"
+          },
+          {
+            "time": 4.233333110809326,
+            "value": 293,
+            "interpolation": "step"
+          },
+          {
+            "time": 4.766666889190674,
+            "value": 293,
+            "interpolation": "cubic",
+            "coefficients": [
+              119669480,
+              -2991691.25,
+              0
+            ]
+          },
+          {
+            "time": 4.7833333015441895,
+            "value": 16,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "component",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-3087101296669545463",
+          "property": "color.a"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 0,
+            "interpolation": "step"
+          },
+          {
+            "time": 9.433333396911621,
+            "value": 0,
+            "interpolation": "cubic",
+            "coefficients": [
+              -54.00015640258789,
+              27.000051498413086,
+              0
+            ]
+          },
+          {
+            "time": 9.766666412353516,
+            "value": 1,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "component",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:1504564342325062665",
+          "property": "color.a"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 0,
+            "interpolation": "step"
+          },
+          {
+            "time": 4.349999904632568,
+            "value": 0,
+            "interpolation": "cubic",
+            "coefficients": [
+              -53.99992370605469,
+              26.99997329711914,
+              0
+            ]
+          },
+          {
+            "time": 4.683333396911621,
+            "value": 1,
+            "interpolation": "step"
+          },
+          {
+            "time": 4.816666603088379,
+            "value": 1,
+            "interpolation": "cubic",
+            "coefficients": [
+              35.50590896606445,
+              -20.415891647338867,
+              0
+            ]
+          },
+          {
+            "time": 5.199999809265137,
+            "value": 0,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+          "property": "layout.anchoredPosition.x"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 294.7959289550781,
+            "interpolation": "cubic",
+            "coefficients": [
+              -144.9795379638672,
+              189.0727996826172,
+              -21.34868812561035
+            ]
+          },
+          {
+            "time": 0.6333333253860474,
+            "value": 320.28411865234375,
+            "interpolation": "cubic",
+            "coefficients": [
+              -59.190372467041016,
+              59.62251281738281,
+              43.684810638427734
+            ]
+          },
+          {
+            "time": 2,
+            "value": 340.2572021484375,
+            "interpolation": "cubic",
+            "coefficients": [
+              313.48712158203125,
+              -589.2943725585938,
+              -125.01036834716797
+            ]
+          },
+          {
+            "time": 3.3499999046325684,
+            "value": -131.1999969482422,
+            "interpolation": "cubic",
+            "coefficients": [
+              -4537.7314453125,
+              3827.63916015625,
+              -2.1145339012145996
+            ]
+          },
+          {
+            "time": 3.9166667461395264,
+            "value": 271,
+            "interpolation": "cubic",
+            "coefficients": [
+              2550.296142578125,
+              -1235.7327880859375,
+              -35.473472595214844
+            ]
+          },
+          {
+            "time": 4.2166666984558105,
+            "value": 218,
+            "interpolation": "cubic",
+            "coefficients": [
+              -292.0108642578125,
+              321.2120666503906,
+              -88.3333511352539
+            ]
+          },
+          {
+            "time": 4.766666889190674,
+            "value": 218,
+            "interpolation": "cubic",
+            "coefficients": [
+              93787760,
+              -2347929.5,
+              0
+            ]
+          },
+          {
+            "time": 4.7833333015441895,
+            "value": 0,
+            "interpolation": "cubic",
+            "coefficients": [
+              9.618447303771973,
+              7.042017936706543,
+              -109.03640747070312
+            ]
+          },
+          {
+            "time": 6.233333110809326,
+            "value": -113.97392272949219,
+            "interpolation": "cubic",
+            "coefficients": [
+              1.8393774032592773,
+              20.248674392700195,
+              -27.94624900817871
+            ]
+          },
+          {
+            "time": 7.633333206176758,
+            "value": -108.364013671875,
+            "interpolation": "cubic",
+            "coefficients": [
+              -9.454353332519531,
+              23.50802230834961,
+              39.56558609008789
+            ]
+          },
+          {
+            "time": 9.633333206176758,
+            "value": -10.835594177246094,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3861887265258220553",
+          "property": "layout.anchoredPosition.y"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 677.7302856445312,
+            "interpolation": "cubic",
+            "coefficients": [
+              -2796.623046875,
+              1563.53466796875,
+              -18.620820999145508
+            ]
+          },
+          {
+            "time": 0.36666667461395264,
+            "value": 743.248046875,
+            "interpolation": "cubic",
+            "coefficients": [
+              195.59710693359375,
+              -249.38633728027344,
+              0
+            ]
+          },
+          {
+            "time": 1.2166666984558105,
+            "value": 683.1875,
+            "interpolation": "cubic",
+            "coefficients": [
+              -265.44244384765625,
+              243.6383056640625,
+              0
+            ]
+          },
+          {
+            "time": 2,
+            "value": 705.0985717773438,
+            "interpolation": "cubic",
+            "coefficients": [
+              -41.102046966552734,
+              23.95547103881836,
+              -106.93523406982422
+            ]
+          },
+          {
+            "time": 3.3499999046325684,
+            "value": 503.2684631347656,
+            "interpolation": "cubic",
+            "coefficients": [
+              -4660.92529296875,
+              4197.359375,
+              -266.9808349609375
+            ]
+          },
+          {
+            "time": 3.9166667461395264,
+            "value": 851.6821899414062,
+            "interpolation": "cubic",
+            "coefficients": [
+              -592.4901733398438,
+              266.6557922363281,
+              0
+            ]
+          },
+          {
+            "time": 3.9833333492279053,
+            "value": 852.6917724609375,
+            "interpolation": "cubic",
+            "coefficients": [
+              17462.32421875,
+              -6171.07177734375,
+              27.654220581054688
+            ]
+          },
+          {
+            "time": 4.2166666984558105,
+            "value": 745,
+            "interpolation": "step"
+          },
+          {
+            "time": 4.766666889190674,
+            "value": 745,
+            "interpolation": "cubic",
+            "coefficients": [
+              -55834708,
+              1365033.375,
+              0
+            ]
+          },
+          {
+            "time": 4.7833333015441895,
+            "value": 865.6821899414062,
+            "interpolation": "cubic",
+            "coefficients": [
+              1710.8038330078125,
+              -478.5597839355469,
+              -1027.083740234375
+            ]
+          },
+          {
+            "time": 5.300000190734863,
+            "value": 443.2295837402344,
+            "interpolation": "cubic",
+            "coefficients": [
+              -411.2437438964844,
+              726.14892578125,
+              -151.52603149414062
+            ]
+          },
+          {
+            "time": 6.2166666984558105,
+            "value": 597.7350463867188,
+            "interpolation": "cubic",
+            "coefficients": [
+              148.5547637939453,
+              -263.6761169433594,
+              143.0700225830078
+            ]
+          },
+          {
+            "time": 7.633333206176758,
+            "value": 693.6008911132812,
+            "interpolation": "cubic",
+            "coefficients": [
+              -1093.17724609375,
+              1096.512451171875,
+              290.4111328125
+            ]
+          },
+          {
+            "time": 8.133333206176758,
+            "value": 976.2874145507812,
+            "interpolation": "cubic",
+            "coefficients": [
+              14.550126075744629,
+              -103.74079132080078,
+              567.0406494140625
+            ]
+          },
+          {
+            "time": 9.766666412353516,
+            "value": 1689.0965576171875,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "boolean",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7806234772918883319",
+          "property": "active"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": true
+          },
+          {
+            "time": 4.7833333015441895,
+            "value": false
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7806234772918883319",
+          "property": "layout.anchoredPosition.x"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": -307,
+            "interpolation": "step"
+          },
+          {
+            "time": 3.950000047683716,
+            "value": -307,
+            "interpolation": "cubic",
+            "coefficients": [
+              22334.279296875,
+              -9492.0595703125,
+              0
+            ]
+          },
+          {
+            "time": 4.233333110809326,
+            "value": -561,
+            "interpolation": "step"
+          },
+          {
+            "time": 4.733333110809326,
+            "value": -561,
+            "interpolation": "cubic",
+            "coefficients": [
+              2414331.75,
+              -75604.1015625,
+              0
+            ]
+          },
+          {
+            "time": 4.75,
+            "value": -570.8237915039062,
+            "interpolation": "cubic",
+            "coefficients": [
+              -444906.5625,
+              29660.41015625,
+              1977.3587646484375
+            ]
+          },
+          {
+            "time": 4.816666603088379,
+            "value": -439,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "boolean",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7888484123267421175",
+          "property": "active"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": true
+          },
+          {
+            "time": 3.200000047683716,
+            "value": true
+          },
+          {
+            "time": 4.316666603088379,
+            "value": true
+          },
+          {
+            "time": 4.7833333015441895,
+            "value": false
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7888484123267421175",
+          "property": "layout.anchoredPosition.x"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": -1220.550048828125,
+            "interpolation": "step"
+          },
+          {
+            "time": 3.200000047683716,
+            "value": -1220.550048828125,
+            "interpolation": "cubic",
+            "coefficients": [
+              -139.98362731933594,
+              213.4750213623047,
+              0
+            ]
+          },
+          {
+            "time": 4.2166666984558105,
+            "value": -1147,
+            "interpolation": "step"
+          },
+          {
+            "time": 4.733333110809326,
+            "value": -1147,
+            "interpolation": "cubic",
+            "coefficients": [
+              2488198.25,
+              -165882.09375,
+              0
+            ]
+          },
+          {
+            "time": 4.766666889190674,
+            "value": -1239.1591796875,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7888484123267421175",
+          "property": "layout.anchoredPosition.y"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": -224.41392517089844,
+            "interpolation": "step"
+          },
+          {
+            "time": 3.200000047683716,
+            "value": -224.41392517089844,
+            "interpolation": "step"
+          },
+          {
+            "time": 4.2166666984558105,
+            "value": -224.41392517089844,
+            "interpolation": "step"
+          },
+          {
+            "time": 4.733333110809326,
+            "value": -224.41392517089844,
+            "interpolation": "cubic",
+            "coefficients": [
+              -605151.75,
+              40343.98828125,
+              0
+            ]
+          },
+          {
+            "time": 4.766666889190674,
+            "value": -202,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "boolean",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3001028355732155401",
+          "property": "active"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": false
+          },
+          {
+            "time": 4.7833333015441895,
+            "value": true
+          }
+        ]
+      },
+      {
+        "kind": "boolean",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-8725959082486453239",
+          "property": "active"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": false
+          },
+          {
+            "time": 4.7833333015441895,
+            "value": true
+          }
+        ]
+      },
+      {
+        "kind": "boolean",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:9169077983955201033",
+          "property": "active"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": false
+          },
+          {
+            "time": 4.7833333015441895,
+            "value": true
+          },
+          {
+            "time": 8.466666221618652,
+            "value": true
+          }
+        ]
+      },
+      {
+        "kind": "boolean",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7340448570913117175",
+          "property": "active"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": false
+          },
+          {
+            "time": 4.816666603088379,
+            "value": true
+          }
+        ]
+      },
+      {
+        "kind": "boolean",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7806297878134903799",
+          "property": "active"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": false
+          },
+          {
+            "time": 4.7833333015441895,
+            "value": true
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7806297878134903799",
+          "property": "layout.anchoredPosition.y"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": -376,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.2833333015441895,
+            "value": -376,
+            "interpolation": "cubic",
+            "coefficients": [
+              0,
+              0,
+              499.51812744140625
+            ]
+          },
+          {
+            "time": 7.666666507720947,
+            "value": 315,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "boolean",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:6673364111679826953",
+          "property": "active"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": false
+          },
+          {
+            "time": 4.7833333015441895,
+            "value": true
+          },
+          {
+            "time": 7.883333206176758,
+            "value": true
+          }
+        ]
+      },
+      {
+        "kind": "boolean",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:8269921697401154569",
+          "property": "active"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": true
+          },
+          {
+            "time": 4.7833333015441895,
+            "value": false
+          }
+        ]
+      },
+      {
+        "kind": "boolean",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3048188528626904073",
+          "property": "active"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": false
+          },
+          {
+            "time": 4.7833333015441895,
+            "value": true
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-3971093033426932727",
+          "property": "layout.anchoredPosition.x"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 0,
+            "interpolation": "step"
+          },
+          {
+            "time": 1.9833333492279053,
+            "value": 0,
+            "interpolation": "cubic",
+            "coefficients": [
+              -34.7065544128418,
+              102.38434600830078,
+              0
+            ]
+          },
+          {
+            "time": 3.950000047683716,
+            "value": 131.9999542236328,
+            "interpolation": "cubic",
+            "coefficients": [
+              22334.283203125,
+              -9492.0615234375,
+              0
+            ]
+          },
+          {
+            "time": 4.233333110809326,
+            "value": -122.00010681152344,
+            "interpolation": "step"
+          },
+          {
+            "time": 4.733333110809326,
+            "value": -122.00010681152344,
+            "interpolation": "cubic",
+            "coefficients": [
+              -210814.984375,
+              35135.89453125,
+              0
+            ]
+          },
+          {
+            "time": 4.816666603088379,
+            "value": 0,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:1272477711315577865",
+          "property": "layout.anchoredPosition.x"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": -408,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.2833333015441895,
+            "value": -408,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.5,
+            "value": -408,
+            "interpolation": "cubic",
+            "coefficients": [
+              -6694.20849609375,
+              3681.815673828125,
+              0
+            ]
+          },
+          {
+            "time": 6.866666793823242,
+            "value": -243,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:1272477711315577865",
+          "property": "layout.anchoredPosition.y"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": -195,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.2833333015441895,
+            "value": -195,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.5,
+            "value": -195,
+            "interpolation": "cubic",
+            "coefficients": [
+              -4706.23095703125,
+              2588.427978515625,
+              0
+            ]
+          },
+          {
+            "time": 6.866666793823242,
+            "value": -79,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "component",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:8877572623725702153",
+          "property": "color.a"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 0,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.2833333015441895,
+            "value": 0,
+            "interpolation": "cubic",
+            "coefficients": [
+              -31.249982833862305,
+              18.74999237060547,
+              0
+            ]
+          },
+          {
+            "time": 6.683333396911621,
+            "value": 1,
+            "interpolation": "cubic",
+            "coefficients": [
+              324.5676574707031,
+              -89.25614166259766,
+              0
+            ]
+          },
+          {
+            "time": 6.866666793823242,
+            "value": 0,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:7408232338022542345",
+          "property": "layout.anchoredPosition.x"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 111,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.2833333015441895,
+            "value": 111,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.5,
+            "value": 111,
+            "interpolation": "cubic",
+            "coefficients": [
+              5923.35986328125,
+              -3257.84912109375,
+              0
+            ]
+          },
+          {
+            "time": 6.866666793823242,
+            "value": -35,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:7408232338022542345",
+          "property": "layout.anchoredPosition.y"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": -195,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.2833333015441895,
+            "value": -195,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.5,
+            "value": -195,
+            "interpolation": "cubic",
+            "coefficients": [
+              -4706.23095703125,
+              2588.427978515625,
+              0
+            ]
+          },
+          {
+            "time": 6.866666793823242,
+            "value": -79,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "component",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:2399476605456296969",
+          "property": "color.a"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 0,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.2833333015441895,
+            "value": 0,
+            "interpolation": "cubic",
+            "coefficients": [
+              -31.249982833862305,
+              18.74999237060547,
+              0
+            ]
+          },
+          {
+            "time": 6.683333396911621,
+            "value": 1,
+            "interpolation": "cubic",
+            "coefficients": [
+              324.5676574707031,
+              -89.25614166259766,
+              0
+            ]
+          },
+          {
+            "time": 6.866666793823242,
+            "value": 0,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3336493998104521737",
+          "property": "layout.anchoredPosition.x"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": -647,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.2833333015441895,
+            "value": -647,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.5,
+            "value": -647,
+            "interpolation": "cubic",
+            "coefficients": [
+              -378.6619873046875,
+              158.67752075195312,
+              0
+            ]
+          },
+          {
+            "time": 6.683333396911621,
+            "value": -644,
+            "interpolation": "cubic",
+            "coefficients": [
+              -2621.954833984375,
+              1614.7210693359375,
+              20.000003814697266
+            ]
+          },
+          {
+            "time": 7.099999904632568,
+            "value": -545,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3336493998104521737",
+          "property": "layout.anchoredPosition.y"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": -195,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.2833333015441895,
+            "value": -195,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.5,
+            "value": -195,
+            "interpolation": "cubic",
+            "coefficients": [
+              -5301.26708984375,
+              2221.4853515625,
+              0
+            ]
+          },
+          {
+            "time": 6.683333396911621,
+            "value": -153,
+            "interpolation": "cubic",
+            "coefficients": [
+              -3502.083740234375,
+              1852.8013916015625,
+              280.00006103515625
+            ]
+          },
+          {
+            "time": 7.099999904632568,
+            "value": 32,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "component",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-5438221297212249079",
+          "property": "color.a"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 0,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.2833333015441895,
+            "value": 0,
+            "interpolation": "cubic",
+            "coefficients": [
+              -31.249982833862305,
+              18.74999237060547,
+              0
+            ]
+          },
+          {
+            "time": 6.683333396911621,
+            "value": 1,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.9666666984558105,
+            "value": 1,
+            "interpolation": "cubic",
+            "coefficients": [
+              843.7523803710938,
+              -168.7503204345703,
+              0
+            ]
+          },
+          {
+            "time": 7.099999904632568,
+            "value": 0,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:1443463287590693897",
+          "property": "layout.anchoredPosition.x"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 350,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.2833333015441895,
+            "value": 350,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.5,
+            "value": 350,
+            "interpolation": "cubic",
+            "coefficients": [
+              2271.97216796875,
+              -952.065185546875,
+              0
+            ]
+          },
+          {
+            "time": 6.683333396911621,
+            "value": 332,
+            "interpolation": "cubic",
+            "coefficients": [
+              2211.842529296875,
+              -1238.4010009765625,
+              -120.00001525878906
+            ]
+          },
+          {
+            "time": 7.099999904632568,
+            "value": 227,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:1443463287590693897",
+          "property": "layout.anchoredPosition.y"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": -195,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.2833333015441895,
+            "value": -195,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.5,
+            "value": -195,
+            "interpolation": "cubic",
+            "coefficients": [
+              -5301.26708984375,
+              2221.4853515625,
+              0
+            ]
+          },
+          {
+            "time": 6.683333396911621,
+            "value": -153,
+            "interpolation": "cubic",
+            "coefficients": [
+              -3502.083740234375,
+              1852.8013916015625,
+              280.00006103515625
+            ]
+          },
+          {
+            "time": 7.099999904632568,
+            "value": 32,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "component",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-8878578584999547895",
+          "property": "color.a"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 0,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.2833333015441895,
+            "value": 0,
+            "interpolation": "cubic",
+            "coefficients": [
+              -31.249982833862305,
+              18.74999237060547,
+              0
+            ]
+          },
+          {
+            "time": 6.683333396911621,
+            "value": 1,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.9666666984558105,
+            "value": 1,
+            "interpolation": "cubic",
+            "coefficients": [
+              843.7523803710938,
+              -168.7503204345703,
+              0
+            ]
+          },
+          {
+            "time": 7.099999904632568,
+            "value": 0,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:7864414384936266761",
+          "property": "layout.anchoredPosition.x"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": -682.4000244140625,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.650000095367432,
+            "value": -682.4000244140625,
+            "interpolation": "cubic",
+            "coefficients": [
+              -231.12136840820312,
+              81.44261932373047,
+              0
+            ]
+          },
+          {
+            "time": 6.7833333015441895,
+            "value": -681.5,
+            "interpolation": "cubic",
+            "coefficients": [
+              -14083.3359375,
+              5262.4677734375,
+              9.391562461853027
+            ]
+          },
+          {
+            "time": 7.0333333015441895,
+            "value": -570.2999877929688,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:7864414384936266761",
+          "property": "layout.anchoredPosition.y"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": -141.5,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.650000095367432,
+            "value": -141.5,
+            "interpolation": "cubic",
+            "coefficients": [
+              -32594.541015625,
+              8255.31640625,
+              0
+            ]
+          },
+          {
+            "time": 6.7833333015441895,
+            "value": -72,
+            "interpolation": "cubic",
+            "coefficients": [
+              -6415.3017578125,
+              1479.65087890625,
+              463.04364013671875
+            ]
+          },
+          {
+            "time": 7.0333333015441895,
+            "value": 36,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "component",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:7781146786214521865",
+          "property": "color.a"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 0,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.599999904632568,
+            "value": 0,
+            "interpolation": "cubic",
+            "coefficients": [
+              -1259.470947265625,
+              220.4076690673828,
+              0
+            ]
+          },
+          {
+            "time": 6.7166666984558105,
+            "value": 1,
+            "interpolation": "step"
+          },
+          {
+            "time": 7.0333333015441895,
+            "value": 1,
+            "interpolation": "cubic",
+            "coefficients": [
+              6750.01904296875,
+              -675.0012817382812,
+              0
+            ]
+          },
+          {
+            "time": 7.099999904632568,
+            "value": 0,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-6432011196732986359",
+          "property": "layout.anchoredPosition.x"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 401,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.650000095367432,
+            "value": 401,
+            "interpolation": "cubic",
+            "coefficients": [
+              30301.73046875,
+              -7527.73291015625,
+              0
+            ]
+          },
+          {
+            "time": 6.7833333015441895,
+            "value": 339,
+            "interpolation": "cubic",
+            "coefficients": [
+              5003.12841796875,
+              -1093.5643310546875,
+              -391.3044738769531
+            ]
+          },
+          {
+            "time": 7.0333333015441895,
+            "value": 251,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-6432011196732986359",
+          "property": "layout.anchoredPosition.y"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": -141.5,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.650000095367432,
+            "value": -141.5,
+            "interpolation": "cubic",
+            "coefficients": [
+              -32594.541015625,
+              8255.31640625,
+              0
+            ]
+          },
+          {
+            "time": 6.7833333015441895,
+            "value": -72,
+            "interpolation": "cubic",
+            "coefficients": [
+              -6415.3017578125,
+              1479.65087890625,
+              463.04364013671875
+            ]
+          },
+          {
+            "time": 7.0333333015441895,
+            "value": 36,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "component",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-6208743596190323703",
+          "property": "color.a"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 0,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.916666507720947,
+            "value": 0,
+            "interpolation": "cubic",
+            "coefficients": [
+              -1259.470947265625,
+              220.4076690673828,
+              0
+            ]
+          },
+          {
+            "time": 7.0333333015441895,
+            "value": 1,
+            "interpolation": "step"
+          },
+          {
+            "time": 7.233333110809326,
+            "value": 1,
+            "interpolation": "cubic",
+            "coefficients": [
+              6749.875,
+              -674.99169921875,
+              0
+            ]
+          },
+          {
+            "time": 7.300000190734863,
+            "value": 0,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-1727552308668978167",
+          "property": "layout.anchoredPosition.x"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": -709,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.849999904632568,
+            "value": -709,
+            "interpolation": "cubic",
+            "coefficients": [
+              -28002.21875,
+              5911.8212890625,
+              0
+            ]
+          },
+          {
+            "time": 6.9666666984558105,
+            "value": -673,
+            "interpolation": "cubic",
+            "coefficients": [
+              3406.7841796875,
+              -930.48681640625,
+              236
+            ]
+          },
+          {
+            "time": 7.099999904632568,
+            "value": -650,
+            "interpolation": "cubic",
+            "coefficients": [
+              -2662.95556640625,
+              659.477783203125,
+              169.56527709960938
+            ]
+          },
+          {
+            "time": 7.349999904632568,
+            "value": -608,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-1727552308668978167",
+          "property": "layout.anchoredPosition.y"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": -88,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.849999904632568,
+            "value": -88,
+            "interpolation": "cubic",
+            "coefficients": [
+              -67129.7578125,
+              13856.291015625,
+              0
+            ]
+          },
+          {
+            "time": 6.9666666984558105,
+            "value": -6,
+            "interpolation": "cubic",
+            "coefficients": [
+              16412.77734375,
+              -3572.117431640625,
+              492
+            ]
+          },
+          {
+            "time": 7.099999904632568,
+            "value": 35,
+            "interpolation": "cubic",
+            "coefficients": [
+              -8467.4765625,
+              2345.73828125,
+              414.7827453613281
+            ]
+          },
+          {
+            "time": 7.349999904632568,
+            "value": 153,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "component",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-4196334501871997943",
+          "property": "color.a"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 0,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.849999904632568,
+            "value": 0,
+            "interpolation": "cubic",
+            "coefficients": [
+              -1259.470947265625,
+              220.4076690673828,
+              0
+            ]
+          },
+          {
+            "time": 6.9666666984558105,
+            "value": 1,
+            "interpolation": "step"
+          },
+          {
+            "time": 7.349999904632568,
+            "value": 1,
+            "interpolation": "cubic",
+            "coefficients": [
+              6750.01904296875,
+              -675.0012817382812,
+              0
+            ]
+          },
+          {
+            "time": 7.416666507720947,
+            "value": 0,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:7182130337807084553",
+          "property": "layout.anchoredPosition.x"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 417,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.849999904632568,
+            "value": 417,
+            "interpolation": "cubic",
+            "coefficients": [
+              33333.98828125,
+              -6313.4541015625,
+              0
+            ]
+          },
+          {
+            "time": 6.9666666984558105,
+            "value": 384,
+            "interpolation": "cubic",
+            "coefficients": [
+              -6300.01171875,
+              1286.2508544921875,
+              -112
+            ]
+          },
+          {
+            "time": 7.099999904632568,
+            "value": 377,
+            "interpolation": "cubic",
+            "coefficients": [
+              74981.4765625,
+              -15622.53125,
+              -105.0000991821289
+            ]
+          },
+          {
+            "time": 7.233333110809326,
+            "value": 263,
+            "interpolation": "cubic",
+            "coefficients": [
+              1427.378662109375,
+              915.92138671875,
+              -272
+            ]
+          },
+          {
+            "time": 7.349999904632568,
+            "value": 246,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:7182130337807084553",
+          "property": "layout.anchoredPosition.y"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": -88,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.849999904632568,
+            "value": -88,
+            "interpolation": "cubic",
+            "coefficients": [
+              -67129.7578125,
+              13856.291015625,
+              0
+            ]
+          },
+          {
+            "time": 6.9666666984558105,
+            "value": -6,
+            "interpolation": "cubic",
+            "coefficients": [
+              16412.77734375,
+              -3572.117431640625,
+              492
+            ]
+          },
+          {
+            "time": 7.099999904632568,
+            "value": 35,
+            "interpolation": "cubic",
+            "coefficients": [
+              -8467.4765625,
+              2345.73828125,
+              414.7827453613281
+            ]
+          },
+          {
+            "time": 7.349999904632568,
+            "value": 153,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "component",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:1432651795043920905",
+          "property": "color.a"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 0,
+            "interpolation": "step"
+          },
+          {
+            "time": 6.849999904632568,
+            "value": 0,
+            "interpolation": "cubic",
+            "coefficients": [
+              -1259.470947265625,
+              220.4076690673828,
+              0
+            ]
+          },
+          {
+            "time": 6.9666666984558105,
+            "value": 1,
+            "interpolation": "step"
+          },
+          {
+            "time": 7.349999904632568,
+            "value": 1,
+            "interpolation": "cubic",
+            "coefficients": [
+              6750.01904296875,
+              -675.0012817382812,
+              0
+            ]
+          },
+          {
+            "time": 7.416666507720947,
+            "value": 0,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:3290465622587354121",
+          "property": "opacity"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 1,
+            "interpolation": "cubic",
+            "coefficients": [
+              0.01092400960624218,
+              -0.14911244809627533,
+              0
+            ]
+          },
+          {
+            "time": 0.6499999761581421,
+            "value": 0.9399999976158142,
+            "interpolation": "cubic",
+            "coefficients": [
+              3.751424789428711,
+              -3.713503360748291,
+              -0.18000000715255737
+            ]
+          },
+          {
+            "time": 1.3333333730697632,
+            "value": 0.2800000011920929,
+            "interpolation": "cubic",
+            "coefficients": [
+              -5.6288862228393555,
+              5.206719875335693,
+              0
+            ]
+          },
+          {
+            "time": 1.9500000476837158,
+            "value": 0.9399999976158142,
+            "interpolation": "cubic",
+            "coefficients": [
+              4.806558132171631,
+              -4.686392784118652,
+              0
+            ]
+          },
+          {
+            "time": 2.5999999046325684,
+            "value": 0.2800000011920929,
+            "interpolation": "cubic",
+            "coefficients": [
+              -4.806551933288574,
+              4.686388969421387,
+              0
+            ]
+          },
+          {
+            "time": 3.25,
+            "value": 0.9399999976158142,
+            "interpolation": "cubic",
+            "coefficients": [
+              9.57067584991455,
+              -7.41727352142334,
+              0
+            ]
+          },
+          {
+            "time": 3.7666666507720947,
+            "value": 0.2800000011920929,
+            "interpolation": "cubic",
+            "coefficients": [
+              -14.485593795776367,
+              9.777775764465332,
+              0
+            ]
+          },
+          {
+            "time": 4.2166666984558105,
+            "value": 0.9399999976158142,
+            "interpolation": "cubic",
+            "coefficients": [
+              12.39258098602295,
+              -9.914063453674316,
+              0
+            ]
+          },
+          {
+            "time": 4.75,
+            "value": 0,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7888484123267421175",
+          "property": "layout.scale.x"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 1.4248032569885254,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7888484123267421175",
+          "property": "layout.scale.y"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 1.4248032569885254,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-7806234772918883319",
+          "property": "layout.anchoredPosition.y"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 112,
+            "interpolation": "step"
+          }
+        ]
+      },
+      {
+        "kind": "scalar",
+        "target": {
+          "kind": "node",
+          "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:-3971093033426932727",
+          "property": "layout.anchoredPosition.y"
+        },
+        "keys": [
+          {
+            "time": 0,
+            "value": 1,
+            "interpolation": "step"
+          }
+        ]
+      }
+    ],
+    "audioCues": [
+      {
+        "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:1445302049666701514:clip:0",
+        "mediaId": "scene-audio:0",
+        "start": 0,
+        "sourceWindowSeconds": 5,
+        "offsetSeconds": 0,
+        "gain": 1,
+        "clipEndPolicy": {
+          "mode": "let-finish"
+        }
+      },
+      {
+        "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:8215359513540237514:clip:0",
+        "mediaId": "scene-audio:1",
+        "start": 0,
+        "sourceWindowSeconds": 5,
+        "offsetSeconds": 0,
+        "gain": 1,
+        "clipEndPolicy": {
+          "mode": "let-finish"
+        }
+      },
+      {
+        "id": "CAB-4273d2627dd7dcb43aba79a5f8f8d833:647318710343702730:clip:0",
+        "mediaId": "scene-audio:2",
+        "start": 4.800000190734863,
+        "sourceWindowSeconds": 3.366666475931803,
+        "offsetSeconds": 0,
+        "gain": 1,
+        "clipEndPolicy": {
+          "mode": "let-finish"
+        }
+      }
+    ]
+  },
+  "coverage": {
+    "excluded": [
+      "Unity particles and postprocessing",
+      "Spine-generated subrenderer objects",
+      "Transparent raycast-only UI images",
+      "Constant zero out-of-plane transform",
+      "Z scale does not affect the validated flat hierarchy",
+      "Serialized RectTransform position cache does not drive native layout",
+      "Control clips with no supported visual descendants"
+    ],
+    "unresolved": [
+      "Native framing visual comparison and saved user layout",
+      "Native shader/material visual comparison",
+      "Cutscene audio and game event callbacks",
+      "Native director completion and end-to-end playback comparison"
+    ]
+  }
+}

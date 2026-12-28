@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "c6d2c64a27467461",
+  "revision": "343ddf6d1011df62",
   "id": "CutScene061492:cutscene:prototype",
   "variant": "cutscene-prototype",
   "layout": {
@@ -1348,7 +1348,7 @@
         "default": {
           "state": "ready",
           "file": {
-            "url": "061492/Zenith_Stranger_Bunny/cutscene/audio/effect-01-0295e54a.wav",
+            "url": "061492/Zenith_Stranger_Bunny/cutscene/audio/effect-01-default-0295e54a.wav",
             "bytes": 2066528,
             "sha256": "0295e54a2d4c5333a18ee6454b8da64310eb49216bcced3c4cc8912478829f85"
           },

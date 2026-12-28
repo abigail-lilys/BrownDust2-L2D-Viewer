@@ -9,6 +9,7 @@ import { Output, WebMOutputFormat, BufferTarget, CanvasSource, Quality, canEncod
 import JSZip from 'jszip'
 import { GIFEncoder, quantize } from 'gifenc'
 import { resolvePublicFinalUrl } from '../src/utils/public-final-url.js'
+import { getWebMTargetBitrate } from '../src/utils/webm-export-settings.js'
 
 const locale = inject('appLocale', ref('en'))
 const uiRu = {
@@ -74,7 +75,7 @@ const props = defineProps({
   layerPickMode: { type: Boolean, default: false },
   showLoading: { type: Boolean, default: true },
 })
-const emit = defineEmits(['animations', 'skins', 'layers', 'pick-layer', 'layer-hover', 'loading', 'loading-progress', 'error', 'ready', 'progress', 'duration', 'zoom'])
+const emit = defineEmits(['animations', 'skins', 'layers', 'pick-layer', 'layer-hover', 'loading', 'loading-progress', 'error', 'ready', 'progress', 'export-progress', 'duration', 'zoom'])
 
 function resolveLocalAssetUrl(value) {
   return resolvePublicFinalUrl(value)
@@ -1291,6 +1292,81 @@ function setZoom(value) {
   emit('zoom', Math.round(defaultCameraZoom / cameraZoomValue * 100))
 }
 
+function renderExportPreview({ width = 1280, height = 720, transparent = false, useCurrentCamera = false } = {}) {
+  const instance = player
+  const source = instance?.canvas
+  const cam = camera
+  const renderer = instance?.sceneRenderer
+  if (!instance || !source?.width || !source?.height || !cam || !renderer) {
+    throw new Error('Spine renderer is not ready for export preview.')
+  }
+  const outputWidth = Math.max(1, Math.round(Number(width) || 1280))
+  const outputHeight = Math.max(1, Math.round(Number(height) || 720))
+  const previousCamera = { x: cam.position.x, y: cam.position.y, zoom: cam.zoom }
+  const previousBackground = instance.config?.backgroundColor || '#171720'
+  const previousDomBackground = instance.dom?.style.backgroundColor || ''
+  const previousCanvasBackground = source.style.backgroundColor || ''
+  const renderCamera = renderer.camera
+  try {
+    const backgroundColorValue = transparent ? '00000000' : String(previousBackground).replace(/^#/, '')
+    if (instance.config) instance.config.backgroundColor = transparent ? '00000000' : previousBackground
+    instance.bg?.setFromString?.(backgroundColorValue)
+    if (instance.dom) instance.dom.style.backgroundColor = transparent ? 'transparent' : previousDomBackground
+    source.style.backgroundColor = transparent ? 'transparent' : previousCanvasBackground
+    if (!useCurrentCamera && defaultCameraPosition) {
+      cam.position.x = defaultCameraPosition.x
+      cam.position.y = defaultCameraPosition.y
+      cam.zoom = defaultCameraZoom
+      cam.update()
+    }
+    if (renderCamera) {
+      renderCamera.position.x = cam.position.x
+      renderCamera.position.y = cam.position.y
+      renderCamera.zoom = cam.zoom
+      renderCamera.update()
+    }
+    instance.drawFrame?.(false)
+    const output = document.createElement('canvas')
+    output.width = outputWidth
+    output.height = outputHeight
+    const context = output.getContext('2d')
+    if (!context) throw new Error('Could not create the export preview canvas.')
+    drawExportFrame(context, outputWidth, outputHeight, source, transparent)
+    return output
+  } finally {
+    cam.position.x = previousCamera.x
+    cam.position.y = previousCamera.y
+    cam.zoom = previousCamera.zoom
+    cam.update()
+    if (instance.config) instance.config.backgroundColor = previousBackground
+    instance.bg?.setFromString?.(String(previousBackground).replace(/^#/, ''))
+    if (instance.dom) instance.dom.style.backgroundColor = previousDomBackground
+    source.style.backgroundColor = previousCanvasBackground
+    if (renderCamera) {
+      renderCamera.position.x = cam.position.x
+      renderCamera.position.y = cam.position.y
+      renderCamera.zoom = cam.zoom
+      renderCamera.update()
+    }
+    instance.drawFrame?.(false)
+  }
+}
+
+function getExportCameraTransform() {
+  if (!camera || !defaultCameraPosition || !camera.viewportWidth || !camera.viewportHeight) return null
+  // OrthoCamera.zoom is world-units-per-pixel, so this maps the live canvas
+  // back to the original fit without touching the renderer or animation state.
+  const scale = camera.zoom / defaultCameraZoom
+  return {
+    scale,
+    pixelRatio: player?.canvas?.width && camera.viewportWidth ? player.canvas.width / camera.viewportWidth : 1,
+    translateX: (1 - scale) * camera.viewportWidth / 2 +
+      (camera.position.x - defaultCameraPosition.x) / defaultCameraZoom,
+    translateY: (1 - scale) * camera.viewportHeight / 2 +
+      (camera.position.y - defaultCameraPosition.y) / defaultCameraZoom,
+  }
+}
+
 function resetView() {
   if (!camera || !defaultCameraPosition) return
   camera.position.x = defaultCameraPosition.x
@@ -1565,7 +1641,12 @@ function drawExportFrame(context, width, height, sourceCanvas, transparent) {
       }
     }
   }
-  context.drawImage(sourceCanvas, 0, 0, width, height)
+  if (sourceCanvas?.width && sourceCanvas?.height) {
+    const fit = Math.min(width / sourceCanvas.width, height / sourceCanvas.height)
+    const drawWidth = sourceCanvas.width * fit
+    const drawHeight = sourceCanvas.height * fit
+    context.drawImage(sourceCanvas, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight)
+  }
 }
 
 function downloadExportBlob(blob, filename) {
@@ -1612,7 +1693,14 @@ function getExportAnimationDuration(instance) {
   return animation?.duration || state.getCurrent(0)?.animation?.duration || 3
 }
 
-async function exportAnimation(format, transparent = false) {
+async function exportAnimation(options = {}, legacyTransparent = false) {
+  const settings = typeof options === 'string' ? { format: options, transparent: legacyTransparent } : options
+  const format = settings.format || 'webm'
+  const transparent = Boolean(settings.transparent)
+  const width = Math.round(Number(settings.width) || player?.canvas?.width || 1280)
+  const height = Math.round(Number(settings.height) || player?.canvas?.height || 720)
+  const fps = Math.max(1, Math.min(60, Math.round(Number(settings.fps) || (format === 'gif' ? 20 : 30))))
+  if (width < 1 || height < 1 || width > 12000 || height > 12000 || width * height > 40000000) throw new Error('Animation resolution must not exceed 12000 px per side or 40 megapixels.')
   const instance = player
   const canvas = instance?.canvas
   const cam = camera
@@ -1632,9 +1720,8 @@ async function exportAnimation(format, transparent = false) {
   const previousBackground = instance.config?.backgroundColor || '#171720'
   const previousDomBackground = instance.dom?.style.backgroundColor || ''
   const previousCanvasBackground = canvas.style.backgroundColor || ''
-  const fps = format === 'gif' ? 20 : 60
-  const speed = Math.max(0.01, Number(instance.speed) || Number(props.speed) || 1)
-  const stepDuration = (1 / fps) * speed
+  // Export cadence is defined by the selected FPS, not the viewer's playback-speed setting.
+  const stepDuration = 1 / fps
   const safeName = (value) => String(value || '').trim().replace(/[^a-z0-9_-]+/gi, '_').replace(/^_+|_+$/g, '')
   const characterId = props.assetBase.match(/\/(\d{6})\//)?.[1] || 'character'
   const animationName = safeName(props.animation) || 'animation'
@@ -1649,20 +1736,32 @@ async function exportAnimation(format, transparent = false) {
 
   let output = null
   let outputTarget = null
+  let restoreRenderSize = () => {}
   try {
-    if (!props.useCurrentCamera && defaultCameraPosition) {
+    const gl = instance.context?.gl
+    if (!gl) throw new Error('The Spine WebGL context is unavailable for animation export.')
+    const maxTextureSize = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 0
+    const maxRenderbufferSize = gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) || maxTextureSize
+    const maxViewportDims = gl.getParameter(gl.MAX_VIEWPORT_DIMS) || [maxRenderbufferSize, maxRenderbufferSize]
+    const maxSupportedWidth = Math.min(maxTextureSize, maxRenderbufferSize, maxViewportDims[0])
+    const maxSupportedHeight = Math.min(maxTextureSize, maxRenderbufferSize, maxViewportDims[1])
+    if (width > maxSupportedWidth || height > maxSupportedHeight) {
+      throw new Error(`This device supports animation exports up to ${maxSupportedWidth} × ${maxSupportedHeight} pixels.`)
+    }
+
+    if (!settings.useCurrentCamera && defaultCameraPosition) {
       cam.position.x = defaultCameraPosition.x
       cam.position.y = defaultCameraPosition.y
       cam.zoom = defaultCameraZoom
       cam.update()
     }
-    const renderCamera = renderer.camera
-    if (renderCamera) {
-      renderCamera.position.x = cam.position.x
-      renderCamera.position.y = cam.position.y
-      renderCamera.zoom = cam.zoom
-      renderCamera.update()
-    }
+    const renderScale = Math.max(width / canvas.width, height / canvas.height)
+    cam.zoom /= renderScale
+    cam.update()
+    restoreRenderSize = prepareScreenshotRenderSize(
+      instance, canvas, renderer, width, height, window.devicePixelRatio || 1
+    )
+    syncCameraToRenderer()
 
     setTransparentBackground(transparent)
     applyAnimation(instance, props.animation, false)
@@ -1673,10 +1772,34 @@ async function exportAnimation(format, transparent = false) {
     instance.pause()
 
     const duration = getExportAnimationDuration(instance)
-    const totalFrames = Math.max(1, Math.ceil(duration / stepDuration - 1e-7))
+    const rangeStart = Math.max(0, Math.min(duration, Number(settings.startTime) || 0))
+    const rangeEnd = Math.max(rangeStart, Math.min(duration, Number(settings.endTime) || duration))
+    if (rangeEnd - rangeStart < 1 / fps) throw new Error('Select an export range of at least one frame.')
+    const totalFrames = Math.max(1, Math.ceil((rangeEnd - rangeStart) / stepDuration - 1e-7))
+    const seekToRangeStart = () => {
+      applyAnimation(instance, props.animation, false)
+      restoreActiveSkin(instance)
+      applyHiddenLayers(instance)
+      state.apply(skeleton)
+      updateSkeletonWorldTransform(skeleton)
+      let elapsed = 0
+      while (elapsed + stepDuration <= rangeStart + 1e-7) {
+        state.update(stepDuration)
+        state.apply(skeleton)
+        updateSkeletonWorldTransform(skeleton, 'update')
+        elapsed += stepDuration
+      }
+      const remainder = rangeStart - elapsed
+      if (remainder > 1e-7) {
+        state.update(remainder)
+        state.apply(skeleton)
+        updateSkeletonWorldTransform(skeleton, 'update')
+      }
+    }
+    seekToRangeStart()
     const frameCanvas = document.createElement('canvas')
-    frameCanvas.width = canvas.width
-    frameCanvas.height = canvas.height
+    frameCanvas.width = width
+    frameCanvas.height = height
     const context = frameCanvas.getContext('2d')
     if (!context) throw new Error('Could not create an animation export canvas.')
 
@@ -1696,7 +1819,7 @@ async function exportAnimation(format, transparent = false) {
         if(player!==instance)throw new Error('The selected character changed during export.')
         applyHiddenLayers(instance);instance.drawFrame?.(false);drawExportFrame(context,frameCanvas.width,frameCanvas.height,canvas,transparent)
         samples.push(createGifSample(frameCanvas,sampleCanvas,sampleContext))
-        emit('progress',((frame+1)/totalFrames)*0.4)
+        emit('export-progress',((frame+1)/totalFrames)*0.4)
         if(frame<totalFrames-1){state.update(stepDuration);state.apply(skeleton);applyHiddenLayers(instance);updateSkeletonWorldTransform(skeleton, 'update')}
         if(frame%8===7)await new Promise(resolve=>requestAnimationFrame(resolve))
       }
@@ -1704,30 +1827,38 @@ async function exportAnimation(format, transparent = false) {
       const visiblePalette=transparent?gifPalette.slice(1):gifPalette
       gifLookup=createPaletteLookup(visiblePalette)
       gifEncoder=GIFEncoder({initialCapacity:Math.max(1<<20,frameCanvas.width*frameCanvas.height)})
-      applyAnimation(instance,props.animation,false);restoreActiveSkin(instance);applyHiddenLayers(instance)
-      state.apply(skeleton);updateSkeletonWorldTransform(skeleton)
+      seekToRangeStart()
     } else {
-      const quality = new Quality({ bitrate: 10000000 })
-      const encodingOptions = {
-        width: frameCanvas.width,
-        height: frameCanvas.height,
-        quality,
-        alpha: transparent ? 'keep' : 'discard',
-      }
+      const alpha = transparent ? 'keep' : 'discard'
+      const targetBitrate = getWebMTargetBitrate(frameCanvas.width, frameCanvas.height, fps)
+      const quality = new Quality({ bitrate: targetBitrate })
       let codec = null
       for (const candidate of ['vp9', 'vp8']) {
-        if (await canEncodeVideo(candidate, encodingOptions)) {
-          codec = candidate
-          break
+        try {
+          const supported = await canEncodeVideo(candidate, {
+            width: frameCanvas.width,
+            height: frameCanvas.height,
+            frameRate: fps,
+            quality,
+            alpha,
+            latencyMode: 'quality',
+          })
+          if (supported) {
+            codec = candidate
+            break
+          }
+        } catch {
+          // Try the next supported codec.
         }
       }
-      if (!codec) throw new Error('This browser cannot encode WebM at the current video size.')
+      if (!codec) throw new Error('This browser cannot encode high-quality WebM at the current video size.')
       outputTarget = new BufferTarget()
       output = new Output({ format: new WebMOutputFormat(), target: outputTarget })
       videoSource = new CanvasSource(frameCanvas, {
         codec,
         quality,
-        alpha: encodingOptions.alpha,
+        alpha,
+        latencyMode: 'quality',
       })
       output.addVideoTrack(videoSource, { frameRate: fps })
       await output.start()
@@ -1741,7 +1872,7 @@ async function exportAnimation(format, transparent = false) {
           const blob=await new Promise((resolve,reject)=>frameCanvas.toBlob(value=>value?resolve(value):reject(new Error('Could not encode animation frame.')),'image/png'))
           zip.file(`frame_${String(frame).padStart(4,'0')}.png`,blob)
         }else await videoSource.add(frame/fps,1/fps)
-        emit('progress',(frame+1)/totalFrames);emit('duration',duration)
+        emit('export-progress',(frame+1)/totalFrames);emit('duration',duration)
         if(frame<totalFrames-1){state.update(stepDuration);state.apply(skeleton);applyHiddenLayers(instance);updateSkeletonWorldTransform(skeleton, 'update')}
         if(frame%5===4)await new Promise(resolve=>requestAnimationFrame(resolve))
       }
@@ -1752,10 +1883,17 @@ async function exportAnimation(format, transparent = false) {
         applyHiddenLayers(instance);instance.drawFrame?.(false);drawExportFrame(context,frameCanvas.width,frameCanvas.height,canvas,transparent)
         const imageData=context.getImageData(0,0,frameCanvas.width,frameCanvas.height)
         const indices=ditherGifFrame(imageData,visiblePalette,gifLookup,transparent)
-        const options={delay:50}
-        if(frame===0){options.palette=gifPalette;options.repeat=0;if(transparent){options.transparent=true;options.transparentIndex=0}}
+        // GIF transparency is a per-frame Graphic Control Extension.
+        // Mark every frame transparent; setting it only on frame 0 makes the
+        // transparent palette index render as opaque black in later frames.
+        const options={
+          delay:Math.round(1000/fps),
+          dispose:transparent?2:1,
+          ...(transparent?{transparent:true,transparentIndex:0}:{})
+        }
+        if(frame===0){options.palette=gifPalette;options.repeat=0}
         gifEncoder.writeFrame(indices,frameCanvas.width,frameCanvas.height,options)
-        emit('progress',0.4+((frame+1)/totalFrames)*0.6);emit('duration',duration)
+        emit('export-progress',0.4+((frame+1)/totalFrames)*0.6);emit('duration',duration)
         if(frame<totalFrames-1){state.update(stepDuration);state.apply(skeleton);applyHiddenLayers(instance);updateSkeletonWorldTransform(skeleton, 'update')}
         if(frame%3===2)await new Promise(resolve=>requestAnimationFrame(resolve))
       }
@@ -1772,25 +1910,23 @@ downloadExportBlob(new Blob([gifEncoder.bytes()], { type: 'image/gif' }), `${bas
       if (!outputTarget.buffer) throw new Error('WebM encoding did not produce a video file.')
       downloadExportBlob(new Blob([outputTarget.buffer], { type: 'video/webm' }), `${baseName}.webm`)
     }
-    emit('progress', 1)
+    emit('export-progress', 1)
   } finally {
     exportingAnimation = false
+    if (output && output.state !== 'finalized' && output.state !== 'canceled') {
+      try { await output.cancel() } catch {}
+    }
     if (player === instance) {
       cam.position.x = previousCamera.x
       cam.position.y = previousCamera.y
       cam.zoom = previousCamera.zoom
       cam.update()
-      const renderCamera = renderer.camera
-      if (renderCamera) {
-        renderCamera.position.x = cam.position.x
-        renderCamera.position.y = cam.position.y
-        renderCamera.zoom = cam.zoom
-        renderCamera.update()
-      }
       if (instance.config) instance.config.backgroundColor = previousBackground
       instance.bg?.setFromString?.(String(previousBackground).replace(/^#/, ''))
       if (instance.dom) instance.dom.style.backgroundColor = previousDomBackground
       canvas.style.backgroundColor = previousCanvasBackground
+      restoreRenderSize()
+      syncCameraToRenderer()
       applyAnimation(instance, props.animation, props.loop)
       restoreActiveSkin(instance)
       applyHiddenLayers(instance)
@@ -1800,7 +1936,7 @@ downloadExportBlob(new Blob([gifEncoder.bytes()], { type: 'image/gif' }), `${bas
       if (wasPlaying) instance.play()
       else instance.pause()
     }
-    emit('progress', 0)
+    emit('export-progress', 0)
   }
 }
 
@@ -1996,7 +2132,16 @@ function endImageTransform() {
   window.removeEventListener('pointermove', moveImageTransform)
 }
 
-defineExpose({ seek, resetView, setLayerVisible, setAllLayersVisible, setLayerVisibilitySnapshot, setLayerPickMode, saveScreenshot, exportAnimation })
+let exportPreviewWasPlaying = false
+function beginExportPreview() {
+  exportPreviewWasPlaying = Boolean(props.playing && player)
+  if (exportPreviewWasPlaying) player.pause()
+}
+function endExportPreview() {
+  if (exportPreviewWasPlaying && player && props.playing) player.play()
+  exportPreviewWasPlaying = false
+}
+defineExpose({ seek, resetView, renderExportPreview, getExportCameraTransform, setLayerVisible, setAllLayersVisible, setLayerVisibilitySnapshot, setLayerPickMode, saveScreenshot, exportAnimation, beginExportPreview, endExportPreview })
 
 function suppressSpineAssetStatus() {
   const root = hostEl.value

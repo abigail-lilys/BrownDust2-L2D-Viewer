@@ -1,0 +1,745 @@
+{
+  "schemaVersion": 1,
+  "revision": "148789ce8a36d19d",
+  "id": "CutScene065193_loop_2:loop:prototype",
+  "variant": "cutscene-loop-prototype",
+  "layout": {
+    "rootMode": "stretch-to-host",
+    "referenceSize": {
+      "x": 720,
+      "y": 1600
+    },
+    "landscapeReferenceSize": {
+      "x": 1600,
+      "y": 720
+    },
+    "referencePixelsPerUnit": 100,
+    "scaleMode": "scale-with-screen-size",
+    "screenMatch": {
+      "mode": "expand"
+    }
+  },
+  "nodes": [
+    {
+      "id": "CAB-2e6aa5635affda7c011436ad12d00051:-5198272156508610327",
+      "parentId": null,
+      "order": 0,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0,
+          "y": 0
+        },
+        "anchorMax": {
+          "x": 1,
+          "y": 1
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": 0,
+          "y": 0
+        },
+        "sizeDelta": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "CAB-2e6aa5635affda7c011436ad12d00051:3846465272602960105",
+      "parentId": "CAB-2e6aa5635affda7c011436ad12d00051:-5198272156508610327",
+      "order": 1,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0,
+          "y": 0
+        },
+        "anchorMax": {
+          "x": 1,
+          "y": 1
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": 0,
+          "y": 0
+        },
+        "sizeDelta": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "CAB-2e6aa5635affda7c011436ad12d00051:6533779462003957993",
+      "parentId": "CAB-2e6aa5635affda7c011436ad12d00051:3846465272602960105",
+      "order": 0,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": 0,
+          "y": 0
+        },
+        "sizeDelta": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "CAB-2e6aa5635affda7c011436ad12d00051:-3156561591853571863",
+      "parentId": "CAB-2e6aa5635affda7c011436ad12d00051:6533779462003957993",
+      "order": 0,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 0.5611446499824524,
+          "y": 0.5611446499824524
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -6,
+          "y": 150
+        },
+        "sizeDelta": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "CAB-2e6aa5635affda7c011436ad12d00051:844751251245900009",
+      "parentId": "CAB-2e6aa5635affda7c011436ad12d00051:-3156561591853571863",
+      "order": 0,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 2.0643739700317383,
+          "y": 2.0643739700317383
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -22,
+          "y": -153.89999389648438
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-2e6aa5635affda7c011436ad12d00051:7587068797662273769",
+          "enabled": true,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "kind": "image",
+          "mediaId": "repeat-image:CAB-7b8dbf66901ee04cb63e8259b1a24fd3:-1592394286772296719",
+          "blendMode": "normal",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-2e6aa5635affda7c011436ad12d00051:-3919463785727450903",
+      "parentId": "CAB-2e6aa5635affda7c011436ad12d00051:-3156561591853571863",
+      "order": 2,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": 0,
+          "y": 0
+        },
+        "sizeDelta": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-2e6aa5635affda7c011436ad12d00051:-4984446706863955735",
+          "enabled": true,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "kind": "spine",
+          "mediaId": "spine:CAB-a66bd601121303c57d3b10eb9b64143c:-5327730271408658187",
+          "skin": "default",
+          "flipX": false,
+          "flipY": false,
+          "renderScale": 1,
+          "initialAnimation": "loop_2_v2",
+          "initialLoop": true
+        }
+      ]
+    },
+    {
+      "id": "CAB-2e6aa5635affda7c011436ad12d00051:-3878438535348477719",
+      "parentId": "CAB-2e6aa5635affda7c011436ad12d00051:-3156561591853571863",
+      "order": 4,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 2.0643739700317383,
+          "y": 2.0643739700317383
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -22,
+          "y": -153.89999389648438
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-2e6aa5635affda7c011436ad12d00051:-7977530286302420759",
+          "enabled": true,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "kind": "image",
+          "mediaId": "repeat-image:CAB-7b8dbf66901ee04cb63e8259b1a24fd3:-2578281387548282006",
+          "blendMode": "normal",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-2e6aa5635affda7c011436ad12d00051:6473883969628283113",
+      "parentId": "CAB-2e6aa5635affda7c011436ad12d00051:-3156561591853571863",
+      "order": 5,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 1,
+          "y": 1
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": 0,
+          "y": 0
+        },
+        "sizeDelta": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-2e6aa5635affda7c011436ad12d00051:-8644599090267938583",
+          "enabled": true,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "kind": "spine",
+          "mediaId": "spine:CAB-a66bd601121303c57d3b10eb9b64143c:-5327730271408658187",
+          "skin": "default",
+          "flipX": false,
+          "flipY": false,
+          "renderScale": 1,
+          "initialAnimation": "loop_2_Joystick",
+          "initialLoop": true
+        }
+      ]
+    },
+    {
+      "id": "CAB-2e6aa5635affda7c011436ad12d00051:599529822374076649",
+      "parentId": "CAB-2e6aa5635affda7c011436ad12d00051:-3156561591853571863",
+      "order": 6,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 2.016700029373169,
+          "y": 0.5333300232887268
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": 0,
+          "y": -1833
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-2e6aa5635affda7c011436ad12d00051:7669819290718183657",
+          "enabled": true,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "kind": "image",
+          "mediaId": "repeat-image:CAB-ba5fa926013e9b7e85597771452ca8f0:-8293039043924731456",
+          "blendMode": "normal",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-2e6aa5635affda7c011436ad12d00051:1688591980751757545",
+      "parentId": "CAB-2e6aa5635affda7c011436ad12d00051:-3156561591853571863",
+      "order": 7,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 2.016700029373169,
+          "y": 0.5333300232887268
+        },
+        "rotationDegrees": -180,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": 0,
+          "y": 1519
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1600
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-2e6aa5635affda7c011436ad12d00051:-8554173059555581719",
+          "enabled": true,
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "kind": "image",
+          "mediaId": "repeat-image:CAB-ba5fa926013e9b7e85597771452ca8f0:-8293039043924731456",
+          "blendMode": "normal",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAB-2e6aa5635affda7c011436ad12d00051:-5887524453509685015",
+      "parentId": "CAB-2e6aa5635affda7c011436ad12d00051:-3156561591853571863",
+      "order": 8,
+      "active": true,
+      "opacity": 1,
+      "layout": {
+        "scale": {
+          "x": 4.571013450622559,
+          "y": 6.038434028625488
+        },
+        "rotationDegrees": 0,
+        "kind": "rect",
+        "anchorMin": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchorMax": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchoredPosition": {
+          "x": -32,
+          "y": -149
+        },
+        "sizeDelta": {
+          "x": 1600,
+          "y": 1520
+        }
+      },
+      "components": [
+        {
+          "id": "CAB-2e6aa5635affda7c011436ad12d00051:7870325929587843305",
+          "enabled": true,
+          "color": {
+            "r": 0.14509804546833038,
+            "g": 0.14901961386203766,
+            "b": 0.16862745583057404,
+            "a": 1
+          },
+          "kind": "image",
+          "mediaId": "image:CAB-028c23ff22a956aba85c2dc215d5e9dc:7442965017153456862",
+          "blendMode": "normal",
+          "uvRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 1
+          },
+          "slicing": {
+            "border": {
+              "left": 510,
+              "bottom": 510,
+              "right": 510,
+              "top": 510
+            },
+            "pixelsPerUnit": 100,
+            "fillCenter": true
+          }
+        }
+      ]
+    }
+  ],
+  "media": {
+    "repeat-image:CAB-7b8dbf66901ee04cb63e8259b1a24fd3:-1592394286772296719": {
+      "kind": "image",
+      "file": {
+        "url": "065193/Yuri_Forever_Mascot/cutscene/backgrounds/background-01-9a528001.png",
+        "sha256": "9a5280011b7de402b34ed2c4c5ba8990ad6ae20e07b019a0c067f5849abb2e9e",
+        "bytes": 2131772
+      },
+      "width": 2048,
+      "height": 2048,
+      "wrapMode": "repeat"
+    },
+    "spine:CAB-a66bd601121303c57d3b10eb9b64143c:-5327730271408658187": {
+      "kind": "spine",
+      "version": "4.2.43",
+      "skeleton": {
+        "url": "065193/Yuri_Forever_Mascot/cutscene/full_ultimate_Yuri_Forever_Mascot/CutScene065193_loop_2/cutscene_char065193.skel",
+        "sha256": "e7b393623c8ae5404fb79f4dc3b11ede28b86f3a2e4c94993df2a2cee8bf9638",
+        "bytes": 2605211
+      },
+      "atlas": {
+        "url": "065193/Yuri_Forever_Mascot/cutscene/full_ultimate_Yuri_Forever_Mascot/CutScene065193_loop_2/cutscene_char065193.atlas",
+        "sha256": "c98f3c204d37f65b8201841bed85d6398261612d86ab77eeeae9341e267448b6",
+        "bytes": 24960
+      },
+      "pages": {
+        "cutscene_char065193.png": {
+          "url": "065193/Yuri_Forever_Mascot/cutscene/full_ultimate_Yuri_Forever_Mascot/CutScene065193_loop_2/cutscene_char065193.png",
+          "sha256": "1e9055156ffbc581a180720debc5a0a75c58dc976317045c9de7114e46d31b3e",
+          "bytes": 3455638
+        },
+        "cutscene_char065193_2.png": {
+          "url": "065193/Yuri_Forever_Mascot/cutscene/full_ultimate_Yuri_Forever_Mascot/CutScene065193_loop_2/cutscene_char065193_2.png",
+          "sha256": "ee391bc6405052834ae211d448b7b293f08ee8b7c5a40538194c9321f0637688",
+          "bytes": 3984281
+        },
+        "cutscene_char065193_3.png": {
+          "url": "065193/Yuri_Forever_Mascot/cutscene/full_ultimate_Yuri_Forever_Mascot/CutScene065193_loop_2/cutscene_char065193_3.png",
+          "sha256": "1035b6481fac215302ad55c2ee528f56ede3fdf5b910b9b17ea43b9ed5eb3cd5",
+          "bytes": 3309164
+        }
+      },
+      "parseScale": 0.009999999776482582,
+      "defaultMixSeconds": 0,
+      "mixes": []
+    },
+    "repeat-image:CAB-7b8dbf66901ee04cb63e8259b1a24fd3:-2578281387548282006": {
+      "kind": "image",
+      "file": {
+        "url": "065193/Yuri_Forever_Mascot/cutscene/backgrounds/background-02-ca3d02f4.png",
+        "sha256": "ca3d02f4ad8cb5768929ba9b7ca8535e53524db1d77fc2aa4ad0acad9968dcc4",
+        "bytes": 1364683
+      },
+      "width": 2048,
+      "height": 2048,
+      "wrapMode": "repeat"
+    },
+    "repeat-image:CAB-ba5fa926013e9b7e85597771452ca8f0:-8293039043924731456": {
+      "kind": "image",
+      "file": {
+        "url": "065193/Yuri_Forever_Mascot/cutscene/backgrounds/background-03-7cdebdb6.png",
+        "sha256": "7cdebdb6b7adde0a9b550f21e09e1bba3c4e78fb1cb0771176033d9b0e4598e1",
+        "bytes": 191
+      },
+      "width": 2,
+      "height": 425,
+      "mipmap": false,
+      "wrapMode": "repeat"
+    },
+    "image:CAB-028c23ff22a956aba85c2dc215d5e9dc:7442965017153456862": {
+      "kind": "image",
+      "file": {
+        "url": "065193/Yuri_Forever_Mascot/cutscene/backgrounds/background-04-d5732666.png",
+        "sha256": "d57326669de7cbaaff9ec7809de86dd445302a07d89d7e43cda6e5f1ad60c031",
+        "bytes": 8734
+      },
+      "width": 1024,
+      "height": 1024
+    }
+  },
+  "layoutProfiles": [
+    {
+      "id": "portrait",
+      "orientation": "portrait",
+      "referenceSize": {
+        "x": 720,
+        "y": 1600
+      },
+      "nodeLayouts": {
+        "CAB-2e6aa5635affda7c011436ad12d00051:6533779462003957993": {
+          "kind": "rect",
+          "anchorMin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "anchorMax": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 0,
+            "y": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1
+          },
+          "rotationDegrees": 0
+        }
+      }
+    },
+    {
+      "id": "landscape",
+      "orientation": "landscape",
+      "referenceSize": {
+        "x": 1600,
+        "y": 720
+      },
+      "nodeLayouts": {
+        "CAB-2e6aa5635affda7c011436ad12d00051:6533779462003957993": {
+          "kind": "rect",
+          "anchorMin": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "anchorMax": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 0,
+            "y": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1
+          },
+          "rotationDegrees": 0
+        }
+      }
+    }
+  ],
+  "timeline": {
+    "durationSeconds": null,
+    "spineTracks": [],
+    "activationTracks": [],
+    "propertyTracks": [],
+    "audioCues": []
+  },
+  "coverage": {
+    "excluded": [
+      "Unity particles and postprocessing",
+      "Spine-generated subrenderer objects",
+      "Transparent raycast-only UI images"
+    ],
+    "unresolved": [
+      "Native loop framing visual comparison and saved user layout",
+      "Native shader/material visual comparison",
+      "Loop audio and game event callbacks"
+    ]
+  }
+}

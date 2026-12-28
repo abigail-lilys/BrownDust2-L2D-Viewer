@@ -1,12 +1,13 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { Play, Pause, RotateCcw, ChevronLeft, ChevronRight, Volume2, VolumeX, Camera, Settings2, Download, Minimize2, Expand } from 'lucide-vue-next'
+import { Play, Pause, RotateCcw, ChevronLeft, ChevronRight, Volume2, VolumeX, Camera, Settings2, Download, Minimize2, Expand, Palette } from 'lucide-vue-next'
 import { createNativeFullUltimateRuntime } from '../src/animation-runtime/full-ultimate-runtime.js'
 import { createNativeFatedGuestRuntime } from '../src/animation-runtime/fated-guest-runtime.js'
 import { resolvePublicFinalUrl } from '../src/utils/public-final-url.js'
+import { exportRenderedAnimation } from '../src/utils/animation-export.js'
 
 const props = defineProps({ characterId: { type: String, default: '' }, cutsceneId: { type: String, default: '' }, sceneId: { type: String, default: '' }, scenePath: { type: String, default: '' }, sceneDocumentId: { type: String, default: '' }, sceneLabel: { type: String, default: '' }, versionScenePaths: { type: Object, default: () => ({}) }, assetBaseUrl: { type: String, default: '' }, supportsAnimationVersions: { type: Boolean, default: false }, animationVersion: { type: String, default: 'uncensored' }, initialAudioLanguage: { type: String, default: 'JP' }, volume: { type: Number, default: 1 }, fatedGuestMode: { type: Boolean, default: false }, fatedGuestAnimation: { type: Object, default: null }, animationNavigationEnabled: { type: Boolean, default: false }, previousAnimationAvailable: { type: Boolean, default: false }, nextAnimationAvailable: { type: Boolean, default: false }, layerPickMode: { type: Boolean, default: false } })
-const emit = defineEmits(['layers', 'animations', 'audio-language', 'zoom', 'pick-layer', 'screenshot-request', 'volume-change', 'mute-toggle', 'previous-animation', 'next-animation', 'loading', 'loading-progress', 'ready', 'error'])
+const emit = defineEmits(['layers', 'animations', 'audio-language', 'zoom', 'pick-layer', 'screenshot-request', 'export-request', 'export-progress', 'volume-change', 'mute-toggle', 'previous-animation', 'next-animation', 'loading', 'loading-progress', 'ready', 'error'])
 const catalog = ref([])
 const selectedId = ref('')
 const scene = ref(null)
@@ -35,6 +36,8 @@ const isFullscreen = ref(false)
 const isScreenshotting = ref(false)
 const playbackSpeeds = [0.5, 1, 1.5, 2]
 const missing = ref([])
+const availableSkins = ref([])
+const skinMenuOpen = ref(false)
 const hoveredLayer = ref(null)
 function updateHoveredLayer(value) {
   const next = value || null
@@ -93,7 +96,7 @@ function sceneFileForVersion(version = animationVersion.value) {
 }
 
 function validateScene(loadedScene, sceneId) {
-  const nativeFormat = loadedScene?.schemaVersion === 1 &&
+  const nativeFormat = [1, 2].includes(loadedScene?.schemaVersion) &&
     loadedScene?.timeline && Array.isArray(loadedScene.nodes) &&
     loadedScene.nodes.some(node => Array.isArray(node.components))
   if (!nativeFormat || loadedScene.id !== `${sceneId}:cutscene:prototype`) {
@@ -133,7 +136,11 @@ async function createRuntimeForScene(loadedScene, time = 0, resumePlayback = tru
     createdRuntime.dispose()
     return null
   }
-  if (!deferMount) runtime.value = createdRuntime
+  if (!deferMount) {
+    runtime.value = createdRuntime
+    availableSkins.value = createdRuntime.skins || []
+    skinMenuOpen.value = false
+  }
   createdRuntime.setVolume?.(props.volume)
   createdRuntime.setLoop(looping.value)
   createdRuntime.setLayerPickMode?.(props.layerPickMode)
@@ -143,7 +150,7 @@ async function createRuntimeForScene(loadedScene, time = 0, resumePlayback = tru
   if (props.fatedGuestMode) {
     emit('animations', createdRuntime.animations || [])
     if (props.fatedGuestAnimation) {
-      createdRuntime.playAnimation(props.fatedGuestAnimation.name, props.fatedGuestAnimation.componentId, props.fatedGuestAnimation.idleName || '', props.fatedGuestAnimation.stageIdleName || '')
+      createdRuntime.playAnimation(props.fatedGuestAnimation.name, props.fatedGuestAnimation.componentIds || [props.fatedGuestAnimation.componentId], props.fatedGuestAnimation.idleNames || {}, props.fatedGuestAnimation.stageIdleNames || {}, props.fatedGuestAnimation.animationNames || {})
       fatedGuestInitialAnimationApplied = true
       duration.value = createdRuntime.duration
       currentTime.value = 0
@@ -170,7 +177,7 @@ async function loadCatalog() {
   const base = props.assetBaseUrl || import.meta.env.BASE_URL || '/'
 
   try {
-    const resolvedBase = new URL(resolvePublicFinalUrl(base, window.location.href))
+    const resolvedBase = new URL(base, window.location.origin)
     catalogBase = resolvedBase.href
     const sceneKey = props.sceneId || props.characterId
     const sceneId = props.sceneDocumentId || `CutScene${sceneKey}`
@@ -248,6 +255,8 @@ async function switchAnimationVersion(version) {
     previousRuntime?.dispose()
     nextRuntime.mount(canvasHost.value)
     runtime.value = nextRuntime
+    availableSkins.value = nextRuntime.skins || []
+    skinMenuOpen.value = false
     emit('layers', nextRuntime.layers || [])
     scene.value = loadedScene
     duration.value = props.fatedGuestMode ? 0 : (Number(loadedScene.timeline.durationSeconds) || 0)
@@ -275,6 +284,8 @@ async function switchAnimationVersion(version) {
 async function stopRuntime() {
   runtime.value?.dispose()
   runtime.value = null
+  availableSkins.value = []
+  skinMenuOpen.value = false
   playing.value = false
 }
 
@@ -285,6 +296,17 @@ async function setAudioLanguage(language) {
   await runtime.value.setAudioLanguage?.(language)
 }
 
+
+function chooseSkin(componentId, skinName) {
+  const instance = runtime.value
+  if (!instance?.setSkin?.(componentId, skinName)) return
+  availableSkins.value = (instance.skins || []).map(item => ({ ...item, skins: [...item.skins] }))
+  skinMenuOpen.value = false
+}
+
+function skinLabel(name) {
+  return String(name || '')
+}
 
 function togglePlayback() {
   if (playing.value) runtime.value?.pause()
@@ -306,6 +328,7 @@ function updateTimelineHover(event) {
   timelineHoverProgress.value = rect.width ? Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width)) : 0
 }
 function resetView() { runtime.value?.resetView() }
+function getExportCameraTransform() { return runtime.value?.getExportCameraTransform?.() || null }
 function setLayerVisible(name, visible) { runtime.value?.setLayerVisible(name, visible) }
 function setAllLayersVisible(visible, names = []) { runtime.value?.setAllLayersVisible(visible, names) }
 function setLayerVisibilitySnapshot(snapshot, names = []) { runtime.value?.setLayerVisibilitySnapshot(snapshot, names) }
@@ -317,7 +340,7 @@ async function applyFatedGuestAnimation() {
   const resume = playing.value || !fatedGuestInitialAnimationApplied
   fatedGuestInitialAnimationApplied = true
   if (props.fatedGuestAnimation) {
-    runtime.value.playAnimation(props.fatedGuestAnimation.name, props.fatedGuestAnimation.componentId, props.fatedGuestAnimation.idleName || '', props.fatedGuestAnimation.stageIdleName || '')
+    runtime.value.playAnimation(props.fatedGuestAnimation.name, props.fatedGuestAnimation.componentIds || [props.fatedGuestAnimation.componentId], props.fatedGuestAnimation.idleNames || {}, props.fatedGuestAnimation.stageIdleNames || {}, props.fatedGuestAnimation.animationNames || {})
   } else {
     runtime.value.resetToTimeline?.()
   }
@@ -325,7 +348,30 @@ async function applyFatedGuestAnimation() {
   currentTime.value = 0
   if (resume) await runtime.value.play()
 }
-defineExpose({ resetView, setLayerVisible, setAllLayersVisible, setLayerVisibilitySnapshot, setLayerPickMode, saveScreenshot })
+let exportPreviewWasPlaying = false
+function beginExportPreview() {
+  exportPreviewWasPlaying = Boolean(playing.value && runtime.value)
+  if (exportPreviewWasPlaying) {
+    runtime.value.pause()
+    playing.value = false
+  }
+}
+function endExportPreview() {
+  if (exportPreviewWasPlaying && runtime.value && !componentDisposed) {
+    playing.value = true
+    void runtime.value.play()
+  }
+  exportPreviewWasPlaying = false
+}
+function seekExportProgress(progress) {
+  if (!runtime.value || !duration.value) return
+  const normalized = Math.max(0, Math.min(1, Number(progress) || 0))
+  currentTime.value = normalized * duration.value
+  runtime.value.seek(currentTime.value)
+}
+function getExportDuration() { return duration.value }
+function getExportProgress() { return duration.value > 0 ? currentTime.value / duration.value : 0 }
+defineExpose({ resetView, renderExportPreview, getExportCameraTransform, setLayerVisible, setAllLayersVisible, setLayerVisibilitySnapshot, setLayerPickMode, saveScreenshot, exportAnimation, seek: seekExportProgress, getExportDuration, getExportProgress, beginExportPreview, endExportPreview })
 watch(() => props.volume, value => runtime.value?.setVolume?.(value))
 watch(() => props.layerPickMode, setLayerPickMode)
 watch(() => props.fatedGuestAnimation, () => { void applyFatedGuestAnimation() })
@@ -351,6 +397,56 @@ function toggleFullscreen() {
   else panel?.requestFullscreen?.()
 }
 function syncFullscreen() { isFullscreen.value = Boolean(document.fullscreenElement) }
+function renderExportPreview({ width = 1280, height = 720, useCurrentCamera = false } = {}) {
+  const instance = runtime.value
+  if (!instance || componentDisposed) throw new Error('The animation renderer is not ready for export preview.')
+  return instance.captureCanvas({
+    width: Math.max(1, Math.round(Number(width) || 1280)),
+    height: Math.max(1, Math.round(Number(height) || 720)),
+    useCurrentCamera: Boolean(useCurrentCamera)
+  })
+}
+
+async function exportAnimation(options = {}) {
+  const instance = runtime.value
+  if (!instance || !duration.value) throw new Error('The animation renderer is not ready for export.')
+  const wasPlaying = playing.value
+  const previousTime = currentTime.value
+  const width = Math.round(Number(options.width) || 1280)
+  const height = Math.round(Number(options.height) || 720)
+  const safe = value => String(value || '').trim().replace(/[^a-z0-9_-]+/gi, '_').replace(/^_+|_+$/g, '')
+  const animationName = props.fatedGuestAnimation?.name || props.sceneLabel || props.sceneId || props.characterId
+  const filename = 'BD2_Studio_' + (safe(props.characterId) || 'scene') + '_' + (safe(animationName) || 'animation')
+  instance.pause()
+  playing.value = false
+  let capture = null
+  try {
+    capture = instance.beginExportCapture({ width, height, useCurrentCamera: Boolean(options.useCurrentCamera) })
+    const format = options.format || 'webm'
+    const requestedStart = Number(options.startTime)
+    const requestedEnd = Number(options.endTime)
+    const exportStart = Math.max(0, Math.min(instance.duration, Number.isFinite(requestedStart) ? requestedStart : 0))
+    const exportEnd = Math.max(exportStart, Math.min(instance.duration, Number.isFinite(requestedEnd) ? requestedEnd : instance.duration))
+    const audioBuffer = format === 'webm'
+      ? await instance.createExportAudioBuffer(exportStart, exportEnd)
+      : null
+    await exportRenderedAnimation({
+      ...options, width, height, duration: instance.duration, filename, audioBuffer, directCanvas: format === 'webm',
+      onProgress: value => emit('export-progress', value),
+      renderFrame: time => {
+        if (runtime.value !== instance || componentDisposed) throw new Error('The selected scene changed during export.')
+        return capture.render(time)
+      }
+    })
+  } finally {
+    capture?.dispose()
+    if (runtime.value === instance && !componentDisposed) {
+      instance.seek(Math.min(previousTime, Math.max(0, instance.duration - 0.0001)))
+      if (wasPlaying) await instance.play()
+    }
+  }
+}
+
 async function saveScreenshot(options = {}) {
   const width = Math.round(Number(options.width) || 1600)
   const height = Math.round(Number(options.height) || 1600)
@@ -431,6 +527,16 @@ onBeforeUnmount(() => {
       <div v-else-if="!loading && !catalog.length && !props.fatedGuestMode" class="fu-overlay fu-message"><strong>No scene data installed</strong><span>{{ props.sceneLabel || 'Scene preview' }} data is not available.</span></div>
       <div v-if="missing.length" class="fu-missing" :title="missingDetails">{{ missing.length }} unavailable visual asset(s)</div>
     </div>
+    <Teleport to=".fated-guest-skin-toolbar-slot">
+      <div v-if="props.fatedGuestMode && availableSkins.some(item => item.skins.length > 1)" class="skin-menu-wrap skin-menu-wrap-toolbar">
+        <button type="button" class="icon-button skin-menu-trigger" :class="{ active: skinMenuOpen }" data-tooltip="Skin variants" aria-label="Skin variants" :aria-expanded="skinMenuOpen" @click="skinMenuOpen = !skinMenuOpen"><Palette :size="17" /></button>
+        <div v-if="skinMenuOpen" class="skin-menu-popover skin-menu-popover-toolbar">
+          <div v-for="entry in availableSkins.filter(item => item.skins.length > 1)" :key="entry.componentId" class="skin-menu-group">
+            <button v-for="skin in entry.skins" :key="skin" type="button" class="skin-menu-option" :class="{ selected: entry.selected === skin }" @click="chooseSkin(entry.componentId, skin)">{{ skinLabel(skin) }}<span v-if="entry.selected === skin">✓</span></button>
+          </div>
+        </div>
+      </div>
+    </Teleport>
     <div class="player-bar">
       <div class="player-controls">
         <button class="icon-button" :aria-label="'Previous animation'" title="Previous animation" :disabled="!props.animationNavigationEnabled || !props.previousAnimationAvailable" @click="emit('previous-animation')"><ChevronLeft :size="17" /></button>
@@ -448,7 +554,7 @@ onBeforeUnmount(() => {
         <button class="speed-button" data-tooltip="Playback speed" aria-label="Playback speed" :disabled="!runtime" @click="cycleSpeed">{{ speed }}×</button>
         <button class="icon-button export-icon-button screenshot-button" data-tooltip="Save screenshot" aria-label="Save screenshot" :disabled="!runtime" @click="emit('screenshot-request')"><Camera :size="17" /></button>
         <div class="export-menu-wrap">
-          <button class="icon-button export-icon-button animation-export-button" :class="{ active: exportMenuOpen }" data-tooltip="Export animation" aria-label="Export animation" :aria-expanded="exportMenuOpen" disabled><Download :size="16" /></button>
+          <button class="icon-button export-icon-button animation-export-button" data-tooltip="Export animation" aria-label="Export animation" :disabled="!runtime || (props.fatedGuestMode && !props.fatedGuestAnimation)" @click="emit('export-request')"><Download :size="16" /></button>
         </div>
         <button class="icon-button fullscreen-toggle-button" :data-tooltip="isFullscreen ? 'Exit Full Screen' : 'Full Screen'" :aria-label="isFullscreen ? 'Exit Full Screen' : 'Full Screen'" @click="toggleFullscreen"><Minimize2 v-if="isFullscreen" :size="16" /><Expand v-else :size="16" /></button>
       </div>
@@ -467,6 +573,7 @@ onBeforeUnmount(() => {
 .fu-inline .timeline-seek>.timeline-played{z-index:2;background:linear-gradient(90deg,#8f70c4,#c5a7ff);box-shadow:0 0 8px #a987e966}
 .fu-inline .timeline-seek>.timeline-hover{z-index:1;background:#c7b2e8;opacity:.5;transition:width .08s linear}
 .fu-inline .timeline-seek:hover>.timeline-hover{opacity:.8}
+.skin-menu-wrap{position:relative;display:inline-flex;flex:0 0 32px;width:32px;height:32px;align-items:center}.skin-menu-trigger.active{color:#d7c0ff;border-color:#9474c4}.skin-menu-popover{position:absolute;right:0;bottom:calc(100% + 8px);z-index:500;width:150px;min-width:150px;max-width:calc(100vw - 16px);max-height:min(55vh,360px);overflow:auto;padding:5px;border:1px solid #554b65;border-radius:7px;background:#211d29;box-shadow:0 10px 30px #0009}.skin-menu-popover-toolbar{top:calc(100% + 8px);bottom:auto}.skin-menu-group{display:flex;flex-direction:column;gap:0}.skin-menu-option{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:32px;padding:8px 10px;border:0;border-radius:5px;background:transparent;color:#d8d4e0;font:inherit;font-size:10px;text-align:left;cursor:pointer}.skin-menu-option:hover,.skin-menu-option.selected{background:#302b3d;color:#fff}.skin-menu-option span{color:#c9b2ed;font-size:9px}.skin-menu-option:focus-visible{outline:none}
 .fu-inline .player-options button:disabled,.fu-inline .player-controls button:disabled{opacity:.35;cursor:not-allowed}
 
 </style>

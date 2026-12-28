@@ -1,11 +1,10 @@
-![BrownDust2 L2D Viewer](./title.png)
+![BrownDust2 L2D Viewer](./header/header.png)
 
 # BrownDust2 L2D Viewer
 
 An interactive viewer for 2D character models and animations from Brown Dust 2, powered by Live2D and Spine.
 
 ## About the Project
-
 BrownDust2 L2D Viewer is a fan-made project dedicated to exploring and showcasing character and NPC models, animations, in-game illustrations, and cutscenes from Brown Dust 2.
 
 The project is developed and maintained by the administration of the [BrownDust2 Telegram Channel](https://t.me/browndust_2).

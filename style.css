@@ -4011,3 +4011,637 @@ body{min-width:320px;overscroll-behavior:none}
   .top-actions { gap: 6px !important; }
   .mobile-topbar-tools { gap: 6px !important; }
 }
+
+
+/* Keep the animation export preview clean: one image area, no nested cards. */
+.animation-export-modal .screenshot-preview-panel {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.animation-export-modal .screenshot-preview-heading {
+  margin-bottom: 10px;
+}
+.animation-export-modal .animation-export-summary {
+  gap: 10px;
+}
+.animation-export-modal .animation-export-preview {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: min(460px, 54vh);
+  min-height: 180px;
+  max-height: min(460px, 54vh);
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #111016;
+}
+.animation-export-modal .animation-export-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: min(460px, 54vh);
+  object-fit: contain;
+}
+@media (max-width: 700px) {
+  .animation-export-modal .animation-export-preview {
+    max-height: min(340px, 42vh);
+  }
+  .animation-export-modal .animation-export-preview img {
+    max-height: min(340px, 42vh);
+  }
+}
+
+
+/* Only add trim markers to the existing viewer timeline; its track and progress styling remain shared. */
+.animation-export-timeline{display:block;width:100%;min-width:0;align-self:stretch;box-sizing:border-box}
+.animation-export-timeline-group{display:flex;width:100%;min-width:0;gap:10px;box-sizing:border-box}
+.animation-export-timeline-group .timeline-seek{display:block;flex:1 1 0;width:100%;min-width:0}
+.export-timeline-outside{position:absolute;z-index:3;top:0;height:100%;background:rgba(12,10,17,.62);pointer-events:none}
+.export-timeline-before{left:0}
+.export-timeline-after{right:0}
+/* IN/OUT are the only range handles; keep them distinct from the preview playhead. */
+.export-timeline-handle{position:absolute;z-index:7;top:50%;width:5px;height:16px;border:1px solid #f1e7ff;border-radius:3px;background:#a98ae8;box-shadow:0 0 0 1px #6d5590,0 1px 5px #0009;transform:translate(-50%,-50%);cursor:ew-resize;touch-action:none}
+.export-timeline-handle:focus-visible{outline:2px solid #c5a7ff;outline-offset:3px}
+@media(max-width:640px){.export-timeline-handle{width:6px;height:15px}}
+.export-range-actions button:disabled { opacity: .35; cursor: default; }
+@media (max-width: 520px) {
+  .export-range-actions { gap: 6px; }
+  .export-range-actions button { font-size: 9px; }
+}
+
+.animation-export-modal .animation-export-preview canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: min(460px, 54vh);
+  object-fit: contain;
+}
+@media (max-width: 700px) {
+  .animation-export-modal .animation-export-preview canvas {
+    max-height: min(340px, 42vh);
+  }
+}
+
+
+
+.animation-export-trim {
+  display: flex;
+  width: min(100%, 560px);
+  flex-direction: column;
+  gap: 9px;
+  margin: 8px auto 4px;
+  padding: 11px 13px 9px;
+  border: 1px solid rgba(190,174,218,.15);
+  border-radius: 9px;
+  background: rgba(10,9,15,.34);
+}
+.animation-export-trim-head,
+.animation-export-trim-time,
+.animation-export-trim-actions,
+.animation-export-trim-footer {
+  display: flex;
+  align-items: center;
+}
+.animation-export-trim-head { justify-content: space-between; gap: 10px; }
+.animation-export-trim-time {
+  gap: 7px;
+  color: #e8e1ef;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.trim-in-dot,.trim-out-dot { width: 7px; height: 7px; border-radius: 2px; }
+.trim-in-dot { background: #8bd6b1; }
+.trim-out-dot { background: #e8b66f; }
+.trim-time-separator { color: #716b7a; }
+.animation-export-trim-actions { gap: 5px; }
+.trim-action-button {
+  min-height: 27px;
+  padding: 0 9px;
+  border: 1px solid rgba(190,174,218,.2);
+  border-radius: 6px;
+  background: rgba(255,255,255,.035);
+  color: #d8cde7;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .035em;
+  cursor: pointer;
+}
+.trim-action-button:hover:not(:disabled) { background: rgba(190,174,218,.13); border-color: rgba(190,174,218,.5); color: #fff; }
+.trim-action-button:disabled { opacity: .3; cursor: default; }
+.trim-reset-button { color: #aaa1b7; }
+.animation-export-trim-track {
+  position: relative;
+  height: 28px;
+  margin: 0 8px;
+  touch-action: pan-y;
+}
+.trim-track-base,.trim-track-selected {
+  position: absolute;
+  top: 11px;
+  height: 6px;
+  border-radius: 5px;
+  pointer-events: none;
+}
+.trim-track-base { left: 0; right: 0; background: rgba(255,255,255,.13); }
+.trim-track-selected {
+  left: var(--trim-start);
+  width: calc(var(--trim-end) - var(--trim-start));
+  background: linear-gradient(90deg,#79cba4,#d6b47c);
+  box-shadow: 0 0 8px rgba(139,214,177,.18);
+}
+.trim-range-input::-webkit-slider-thumb { transition: box-shadow .12s ease, transform .12s ease; }
+.trim-range-input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgba(182,155,233,.35),0 0 0 1px #fff; }
+.trim-playhead-input { z-index: 5; }
+.trim-playhead-input::-webkit-slider-thumb {
+  width: 3px;
+  height: 25px;
+  margin-top: 1px;
+  border: 0;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(20,18,26,.8),0 0 7px rgba(255,255,255,.55);
+  cursor: grab;
+}
+.trim-playhead-input::-moz-range-thumb {
+  width: 3px;
+  height: 25px;
+  border: 0;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(20,18,26,.8),0 0 7px rgba(255,255,255,.55);
+  cursor: grab;
+}
+.trim-range-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+.trim-range-input::-webkit-slider-runnable-track { height: 28px; background: transparent; }
+.trim-range-input::-moz-range-track { height: 28px; background: transparent; }
+.trim-range-input::-webkit-slider-thumb {
+  width: 12px;
+  height: 22px;
+  margin-top: 3px;
+  appearance: none;
+  border: 2px solid #17151e;
+  border-radius: 4px;
+  background: #e8e1ef;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.6),0 2px 5px rgba(0,0,0,.4);
+  pointer-events: auto;
+  cursor: ew-resize;
+}
+.trim-range-input::-moz-range-thumb {
+  width: 9px;
+  height: 18px;
+  border: 2px solid #17151e;
+  border-radius: 4px;
+  background: #e8e1ef;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.6),0 2px 5px rgba(0,0,0,.4);
+  pointer-events: auto;
+  cursor: ew-resize;
+}
+.trim-range-start { z-index: 4; }
+.trim-range-end { z-index: 3; }
+.animation-export-trim-footer {
+  justify-content: space-between;
+  color: #888191;
+  font-size: 9px;
+  letter-spacing: .08em;
+}
+.animation-export-trim-footer span:nth-child(2) {
+  color: #c9c1d2;
+  font-size: 10px;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 520px) {
+  .animation-export-trim { padding: 9px 9px 7px; }
+  .animation-export-trim-time { font-size: 10px; gap: 5px; }
+  .trim-action-button { min-height: 26px; padding: 0 7px; font-size: 9px; }
+}
+
+
+/* Export preview: fit the live canvas and show transparency with a checkerboard. */
+.animation-export-modal .animation-export-preview canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+.animation-export-modal .animation-export-preview.is-transparent {
+  background-color: #24212b;
+  background-image:
+    linear-gradient(45deg, #393440 25%, transparent 25%),
+    linear-gradient(-45deg, #393440 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #393440 75%),
+    linear-gradient(-45deg, transparent 75%, #393440 75%);
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  background-size: 16px 16px;
+}
+
+
+/* Export preview follows the exact output aspect ratio and keeps its timeline timecode visible. */
+.animation-export-modal .animation-export-preview {
+  height: auto;
+  min-height: 180px;
+  max-height: min(460px, 54vh);
+  aspect-ratio: 16 / 9;
+  background: transparent;
+}
+.animation-export-modal .animation-export-preview canvas {
+  width: 100%;
+  height: 100%;
+  max-height: inherit;
+}
+.animation-export-timecode {
+  flex: 0 0 auto;
+  min-width: 76px;
+  color: #bdb1cc;
+  font: 600 10px/1 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.animation-export-timeline-group .timeline-seek { flex: 1 1 0; min-width: 0; }
+
+/* Export Studio: compact, balanced layout based on Screenshot Studio dimensions. */
+.animation-export-modal.screenshot-modal.changelog-modal {
+  width: min(1120px, calc(100vw - 48px));
+  height: auto;
+  max-width: 1120px;
+  max-height: calc(100dvh - 48px);
+  min-height: 0;
+  padding: 24px 26px 20px;
+}
+.animation-export-modal .modal-heading {
+  margin-bottom: 18px;
+  padding-bottom: 15px;
+}
+.animation-export-modal .screenshot-workspace {
+  flex: 0 0 auto;
+  grid-template-columns: minmax(0, 1fr) 278px;
+  align-items: start;
+  gap: 18px;
+}
+.animation-export-modal .screenshot-preview-panel {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #393342;
+  border-radius: 12px;
+  background: #14121a;
+}
+.animation-export-modal .animation-export-summary {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 13px;
+}
+.animation-export-modal .animation-export-preview {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: min(56vh, 520px);
+  aspect-ratio: auto;
+  overflow: hidden;
+  border: 1px solid #494052;
+  border-radius: 9px;
+  background: #1c1923;
+}
+.animation-export-modal .animation-export-preview canvas {
+  width: 100%;
+  height: 100%;
+  max-height: min(56vh, 520px);
+}
+.animation-export-modal .animation-export-timeline {
+  margin-top: 1px;
+  padding: 0 2px 2px;
+}
+.animation-export-modal .animation-export-timeline-group {
+  gap: 12px;
+}
+.animation-export-modal .screenshot-settings-panel {
+  min-width: 0;
+  gap: 10px;
+}
+.animation-export-modal .screenshot-settings-panel .changelog-entry {
+  padding: 13px;
+}
+.animation-export-modal .screenshot-modal-footer {
+  flex: 0 0 auto;
+  margin-top: 18px;
+  padding-top: 15px;
+}
+.animation-export-modal .screenshot-error {
+  flex: 0 0 auto;
+}
+@media (max-width: 900px) {
+  .animation-export-modal.screenshot-modal.changelog-modal {
+    width: min(900px, calc(100vw - 32px));
+    height: auto;
+    max-height: calc(100dvh - 32px);
+    padding: 20px;
+  }
+  .animation-export-modal .screenshot-workspace {
+    grid-template-columns: minmax(0, 1fr) 258px;
+    gap: 14px;
+  }
+}
+@media (max-width: 680px) {
+  .animation-export-modal.screenshot-modal.changelog-modal {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: max(16px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+  }
+  .animation-export-modal .screenshot-workspace {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+  }
+  .animation-export-modal .animation-export-preview {
+    width: 100%;
+    max-height: min(42vh, 340px);
+  }
+  .animation-export-modal .animation-export-preview canvas {
+    max-height: min(42vh, 340px);
+  }
+}
+
+
+/* Export preview: keep the live viewer frame stable while scrubbing.
+   The preview itself has no nested card/frame; only the image and shared timeline remain. */
+.animation-export-modal .screenshot-preview-panel {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.animation-export-modal .animation-export-summary {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  gap: 14px;
+}
+.animation-export-modal .animation-export-preview {
+  align-self: center;
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: min(56vh, 520px);
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: #171720;
+  box-shadow: none;
+}
+.animation-export-modal .animation-export-preview canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: min(56vh, 520px);
+  object-fit: contain;
+  border: 0;
+  outline: 0;
+}
+.animation-export-modal .animation-export-timeline {
+  margin-top: 8px;
+  padding: 0;
+}
+.animation-export-modal .animation-export-timeline-group {
+  gap: 14px;
+}
+@media (max-width: 680px) {
+  .animation-export-modal .animation-export-preview {
+    max-height: min(42vh, 340px);
+  }
+  .animation-export-modal .animation-export-preview canvas {
+    max-height: min(42vh, 340px);
+  }
+}
+
+
+/* Keep Export Studio's modal geometry stable while the timeline is being scrubbed. */
+.animation-export-modal .animation-export-preview {
+  position: relative;
+}
+.animation-export-modal .animation-export-preview-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 24px;
+  pointer-events: none;
+}
+.animation-export-modal .animation-export-timeline-group .timeline-seek,
+.animation-export-modal .animation-export-timeline-group .timeline-seek:hover {
+  height: 6px !important;
+  min-height: 6px !important;
+  transition: none !important;
+}
+
+
+/* Screenshot Studio preview mirrors the clean framed preview used by Export Studio. */
+.screenshot-modal:not(.animation-export-modal) .screenshot-preview-panel {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.screenshot-modal:not(.animation-export-modal) .screenshot-preview-frame {
+  box-sizing: border-box;
+  flex: 0 1 auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: min(56vh, 520px);
+  overflow: hidden;
+  border: 1px solid #494052;
+  border-radius: 8px;
+  background: #171720;
+  box-shadow: none;
+}
+.screenshot-modal:not(.animation-export-modal) .screenshot-preview-frame.transparent {
+  background-color: #24212b;
+  background-image:
+    linear-gradient(45deg, #393440 25%, transparent 25%),
+    linear-gradient(-45deg, #393440 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #393440 75%),
+    linear-gradient(-45deg, transparent 75%, #393440 75%);
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  background-size: 16px 16px;
+}
+@media (max-width: 680px) {
+  .screenshot-modal:not(.animation-export-modal) .screenshot-preview-frame {
+    max-height: min(42vh, 340px);
+  }
+}
+
+
+/* Screenshot Studio: keep the footer directly beneath the preview column. */
+.screenshot-modal:not(.animation-export-modal) .screenshot-workspace {
+  flex: 0 0 auto;
+}
+.screenshot-modal:not(.animation-export-modal) .screenshot-modal-footer {
+  align-self: flex-start;
+  box-sizing: border-box;
+  width: calc(100% - 348px);
+  margin-top: 18px;
+}
+@media (max-width: 900px) {
+  .screenshot-modal:not(.animation-export-modal) .screenshot-modal-footer {
+    width: calc(100% - 284px);
+  }
+}
+@media (max-width: 680px) {
+  .screenshot-modal:not(.animation-export-modal) .screenshot-workspace {
+    flex: 1 1 auto;
+  }
+  .screenshot-modal:not(.animation-export-modal) .screenshot-modal-footer {
+    align-self: stretch;
+    width: 100%;
+  }
+}
+
+/* Export preview border is identical to Screenshot's inner preview frame.
+   Remove the old luminous wrapper treatment; keep one quiet 1px frame only. */
+.animation-export-modal .screenshot-preview-panel {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  filter: none !important;
+}
+.animation-export-modal .animation-export-preview,
+.animation-export-modal .animation-export-preview:hover,
+.animation-export-modal .animation-export-preview:focus,
+.animation-export-modal .animation-export-preview:focus-within {
+  box-sizing: border-box;
+  border: 1px solid #494052 !important;
+  border-radius: 8px !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+.animation-export-modal .animation-export-preview::before,
+.animation-export-modal .animation-export-preview::after {
+  content: none !important;
+  display: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+.animation-export-modal .animation-export-preview canvas {
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+
+
+/* Restore Screenshot Studio's compact dialog sizing; keep the footer within its content height. */
+.screenshot-modal:not(.animation-export-modal).changelog-modal {
+  height: auto;
+  min-height: 0;
+  max-height: min(820px, calc(100dvh - 48px));
+}
+.screenshot-modal:not(.animation-export-modal) .screenshot-workspace {
+  flex: 0 0 auto;
+}
+@media (max-width: 900px) {
+  .screenshot-modal:not(.animation-export-modal).changelog-modal {
+    height: auto;
+    min-height: 0;
+    max-height: calc(100dvh - 32px);
+  }
+}
+
+
+/* Hard-match the actual animated preview element to Screenshot's frame.
+   High-specificity selector overrides every earlier Export Studio theme rule. */
+section.screenshot-modal.animation-export-modal
+.screenshot-workspace > .screenshot-preview-panel {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  filter: none !important;
+}
+section.screenshot-modal.animation-export-modal
+.screenshot-workspace > .screenshot-preview-panel
+> .animation-export-summary {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  filter: none !important;
+}
+section.screenshot-modal.animation-export-modal
+.screenshot-workspace > .screenshot-preview-panel
+> .animation-export-summary > .animation-export-preview,
+section.screenshot-modal.animation-export-modal
+.screenshot-workspace > .screenshot-preview-panel
+> .animation-export-summary > .animation-export-preview:hover,
+section.screenshot-modal.animation-export-modal
+.screenshot-workspace > .screenshot-preview-panel
+> .animation-export-summary > .animation-export-preview:focus,
+section.screenshot-modal.animation-export-modal
+.screenshot-workspace > .screenshot-preview-panel
+> .animation-export-summary > .animation-export-preview:focus-within {
+  box-sizing: border-box !important;
+  border: 1px solid #494052 !important;
+  border-radius: 8px !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: #171720 !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+section.screenshot-modal.animation-export-modal
+.screenshot-workspace > .screenshot-preview-panel
+> .animation-export-summary > .animation-export-preview::before,
+section.screenshot-modal.animation-export-modal
+.screenshot-workspace > .screenshot-preview-panel
+> .animation-export-summary > .animation-export-preview::after {
+  content: none !important;
+  display: none !important;
+}
+section.screenshot-modal.animation-export-modal
+.screenshot-workspace > .screenshot-preview-panel
+> .animation-export-summary > .animation-export-preview > canvas {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+/* Teleport target must not reserve toolbar space when no Fated Guest skin selector is rendered. */
+.fated-guest-skin-toolbar-slot{display:contents}

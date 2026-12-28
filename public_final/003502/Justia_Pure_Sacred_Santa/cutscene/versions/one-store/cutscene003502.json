@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "a5a641aac2b3398e",
+  "revision": "768a6fdba48c6d29",
   "id": "CutScene003502:cutscene:prototype",
   "variant": "cutscene-prototype",
   "layout": {
@@ -1090,7 +1090,7 @@
         "default": {
           "state": "ready",
           "file": {
-            "url": "003502/Justia_Pure_Sacred_Santa/cutscene/audio/effect-01-2d92fe51.wav",
+            "url": "003502/Justia_Pure_Sacred_Santa/cutscene/audio/effect-01-default-2d92fe51.wav",
             "bytes": 1630840,
             "sha256": "2d92fe51f9c01e861fa7d2bf81178acdad7740e34db7f2e3bd2b7fb93e1d251b"
           },

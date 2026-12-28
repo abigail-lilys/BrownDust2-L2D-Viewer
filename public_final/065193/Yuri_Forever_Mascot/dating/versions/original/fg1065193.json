@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "revision": "c2072a9502da74e1",
+  "schemaVersion": 2,
+  "revision": "3f719f1e0452a240",
   "id": "FG1065193_complete:cutscene:prototype",
   "variant": "cutscene-prototype",
   "layout": {
@@ -135,20 +135,20 @@
         "JP": {
           "state": "ready",
           "file": {
-            "url": "065193/Yuri_Forever_Mascot/dating/versions/assets/audio/shared/49ee7baf4da5efe28afcba4d835330c18c6184d194ce3a92032cac7e41e810cc.wav",
-            "sha256": "49ee7baf4da5efe28afcba4d835330c18c6184d194ce3a92032cac7e41e810cc",
-            "bytes": 230636
+            "url": "065193/Yuri_Forever_Mascot/dating/versions/assets/audio/shared/46b095378da62bfd73a189570d9d4d878e655dacbcb5f6fb240cc5e81048d350.wav",
+            "sha256": "46b095378da62bfd73a189570d9d4d878e655dacbcb5f6fb240cc5e81048d350",
+            "bytes": 922412
           },
-          "durationSeconds": 1.201
+          "durationSeconds": 4.804
         },
         "JP_R18": {
           "state": "ready",
           "file": {
-            "url": "065193/Yuri_Forever_Mascot/dating/versions/assets/audio/shared/49ee7baf4da5efe28afcba4d835330c18c6184d194ce3a92032cac7e41e810cc.wav",
-            "sha256": "49ee7baf4da5efe28afcba4d835330c18c6184d194ce3a92032cac7e41e810cc",
-            "bytes": 230636
+            "url": "065193/Yuri_Forever_Mascot/dating/versions/assets/audio/shared/46b095378da62bfd73a189570d9d4d878e655dacbcb5f6fb240cc5e81048d350.wav",
+            "sha256": "46b095378da62bfd73a189570d9d4d878e655dacbcb5f6fb240cc5e81048d350",
+            "bytes": 922412
           },
-          "durationSeconds": 1.201
+          "durationSeconds": 4.804
         },
         "KR": {
           "state": "unavailable",
@@ -209,11 +209,11 @@
         "KR": {
           "state": "ready",
           "file": {
-            "url": "065193/Yuri_Forever_Mascot/dating/versions/assets/audio/shared/7b2cd22f7958b61644c128b653d02690f3a35691e2464a4e8f346925d35c0b16.wav",
-            "sha256": "7b2cd22f7958b61644c128b653d02690f3a35691e2464a4e8f346925d35c0b16",
-            "bytes": 230636
+            "url": "065193/Yuri_Forever_Mascot/dating/versions/assets/audio/shared/4304d34e7b043e88ddf6f03ad59dafad7fb66d10dbc80a3553ee9ae0cde9796d.wav",
+            "sha256": "4304d34e7b043e88ddf6f03ad59dafad7fb66d10dbc80a3553ee9ae0cde9796d",
+            "bytes": 923216
           },
-          "durationSeconds": 1.201
+          "durationSeconds": 4.8081875
         }
       }
     },
@@ -589,18 +589,54 @@
         "gain": 1,
         "clipEndPolicy": {
           "mode": "let-finish"
-        }
+        },
+        "choices": [
+          {
+            "offsetSeconds": 0,
+            "durationSeconds": 1.201
+          },
+          {
+            "offsetSeconds": 1.201,
+            "durationSeconds": 1.201
+          },
+          {
+            "offsetSeconds": 2.402,
+            "durationSeconds": 1.201
+          },
+          {
+            "offsetSeconds": 3.603,
+            "durationSeconds": 1.201
+          }
+        ]
       },
       {
         "id": "fg-cue:KR:4",
         "mediaId": "fg-audio:KR:aee3536b-ea41-4c15-995e-302d7346effa",
         "start": 14.266666889190674,
-        "sourceWindowSeconds": 1.2010000000000005,
+        "sourceWindowSeconds": 1.205187500000001,
         "offsetSeconds": 0,
         "gain": 1,
         "clipEndPolicy": {
           "mode": "let-finish"
-        }
+        },
+        "choices": [
+          {
+            "offsetSeconds": 0,
+            "durationSeconds": 1.201
+          },
+          {
+            "offsetSeconds": 1.201,
+            "durationSeconds": 1.201
+          },
+          {
+            "offsetSeconds": 2.402,
+            "durationSeconds": 1.201
+          },
+          {
+            "offsetSeconds": 3.603,
+            "durationSeconds": 1.2051875
+          }
+        ]
       },
       {
         "id": "fg-cue:KR:5",

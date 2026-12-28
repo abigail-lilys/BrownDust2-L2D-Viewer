@@ -288,7 +288,7 @@ export async function createNativeFullUltimateRuntime(host, scene, options = {})
   let audioLanguageToken = 0
   let audioLanguageLoadPromise = Promise.resolve()
   let currentTime = 0, playing = false, disposed = false, speed = 1, volume = 1, looping = false, playbackToken = 0
-  let frame = 0, last = 0, zoom = 1, panX = 0, panY = 0, observer
+  let frame = 0, last = 0, zoom = 1, panX = 0, panY = 0, observer, exportCaptureActive = false
   const activeClip = new Map()
   const activeClipData = new Map()
   const activeLayouts = new Map()
@@ -895,6 +895,57 @@ export async function createNativeFullUltimateRuntime(host, scene, options = {})
       updateCamera()
     }
 
+
+    async function createExportAudioBuffer(startTime = 0, endTime = duration) {
+      if (!audio || options.audioEnabled === false) return null
+      await audioLanguageLoadPromise
+      const OfflineContext = window.OfflineAudioContext || window.webkitOfflineAudioContext
+      if (!OfflineContext) throw new Error('This browser does not support audio rendering for WebM export.')
+      const totalDuration = Math.max(0, Number(duration) || 0)
+      const start = clamp(Number(startTime) || 0, 0, totalDuration)
+      const requestedEnd = Number(endTime)
+      const end = clamp(Number.isFinite(requestedEnd) ? requestedEnd : totalDuration, start, totalDuration)
+      const sampleRate = audio.sampleRate || 48000
+      const frameCount = Math.max(1, Math.ceil((end - start) * sampleRate))
+      const offline = new OfflineContext(2, frameCount, sampleRate)
+      for (const cue of audioCues) {
+        const buffer = audioBuffers.get(cue.mediaId)
+        if (!buffer) continue
+        const period = Number(cue.repeatEverySeconds) > 0 ? Number(cue.repeatEverySeconds) : 0
+        const first = period ? Math.max(0, Math.floor((start - cue.start) / period)) : 0
+        for (let occurrence = first; occurrence < 512; occurrence++) {
+          const cueStart = cue.start + occurrence * period
+          if (cueStart >= end) break
+          const windowSeconds = cue.sourceWindowSeconds || buffer.duration
+          const cueEnd = cueStart + windowSeconds
+          if (cueEnd <= start) { if (!period) break; continue }
+          const elapsed = Math.max(0, start - cueStart)
+          const offset = Math.max(0, cue.offsetSeconds || 0) + elapsed
+          if (offset >= buffer.duration) { if (!period) break; continue }
+          const startAt = Math.max(0, cueStart - start)
+          const windowRemaining = Math.min(buffer.duration - offset, cueEnd - Math.max(start, cueStart))
+          const endMode = cue.clipEndPolicy?.mode || 'stop'
+          const remaining = endMode === 'let-finish' ? buffer.duration - offset : windowRemaining
+          if (remaining <= 0) { if (!period) break; continue }
+          const source = offline.createBufferSource()
+          const gain = offline.createGain()
+          source.buffer = buffer
+          source.playbackRate.value = 1
+          const baseGain = clamp((cue.gain ?? 1) * volume, 0, 2)
+          gain.gain.setValueAtTime(baseGain, startAt)
+          const fade = endMode === 'fade' ? Math.min(Number(cue.clipEndPolicy.seconds) || 0, windowRemaining) : 0
+          if (fade > 0) {
+            gain.gain.setValueAtTime(baseGain, Math.max(startAt, startAt + (remaining - fade)))
+            gain.gain.linearRampToValueAtTime(0, startAt + remaining)
+          }
+          source.connect(gain).connect(offline.destination)
+          source.start(startAt, offset, remaining)
+          if (!period) break
+        }
+      }
+      return await offline.startRendering()
+    }
+
     function stopAudio() {
       for (const voice of audioSources) {
         audioSources.delete(voice)
@@ -1034,6 +1085,7 @@ export async function createNativeFullUltimateRuntime(host, scene, options = {})
 
     function tick() {
       if (disposed) return
+      if (exportCaptureActive) { frame = requestAnimationFrame(tick); return }
       const now = performance.now()
       const delta = last ? Math.min(.1, (now - last) / 1000) * speed : 0
       last = now
@@ -1086,6 +1138,72 @@ export async function createNativeFullUltimateRuntime(host, scene, options = {})
         runtimeHost.replaceChildren(app.view)
         observer?.observe(runtimeHost)
         resize()
+      },
+      beginExportCapture({ width, height, useCurrentCamera = false } = {}) {
+        if (disposed) throw new Error('The scene renderer has been disposed.')
+        if (exportCaptureActive) throw new Error('An export capture is already active.')
+        const renderer = app.renderer
+        const outputWidth = Math.round(Number(width) || renderer.width)
+        const outputHeight = Math.round(Number(height) || renderer.height)
+        if (!Number.isInteger(outputWidth) || !Number.isInteger(outputHeight) ||
+            outputWidth < 1 || outputHeight < 1 || outputWidth > 12000 || outputHeight > 12000 ||
+            outputWidth * outputHeight > 40000000) {
+          throw new Error('Animation resolution must not exceed 12000 px per side or 40 megapixels.')
+        }
+        const gl = renderer.gl
+        const viewportLimit = gl.getParameter(gl.MAX_VIEWPORT_DIMS)
+        const limit = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), gl.getParameter(gl.MAX_RENDERBUFFER_SIZE), viewportLimit[0], viewportLimit[1])
+        if (outputWidth > limit || outputHeight > limit) throw new Error(`This device supports exports up to ${limit} pixels per side.`)
+        const previous = { width: renderer.width, height: renderer.height, resolution: renderer.resolution, zoom, panX, panY, visibility: app.view.style.visibility }
+        exportCaptureActive = true
+        try {
+          app.view.style.visibility = 'hidden'
+          renderer.resolution = 1
+          renderer.resize(outputWidth, outputHeight)
+          refreshActiveLayouts()
+          applyProperties(currentTime)
+          evaluateActivation(currentTime)
+          evaluateSpine(currentTime)
+          for (const item of rendered) if (item.component.kind === 'spine') {
+            item.display.update(0)
+            applyHiddenLayers(item)
+          }
+          updateLayout()
+          if (!useCurrentCamera) { zoom = 1; panX = 0; panY = 0 }
+          updateCamera()
+          app.render()
+        } catch (error) {
+          renderer.resolution = previous.resolution
+          renderer.resize(previous.width, previous.height)
+          zoom = previous.zoom; panX = previous.panX; panY = previous.panY
+          refreshActiveLayouts()
+          applyProperties(currentTime); updateLayout(); updateCamera(); app.render()
+          app.view.style.visibility = previous.visibility
+          exportCaptureActive = false
+          throw error
+        }
+        let ended = false
+        return {
+          canvas: app.view,
+          render(time) {
+            if (ended || disposed) throw new Error('The export capture session is no longer active.')
+            seek(time)
+            return app.view
+          },
+          dispose() {
+            if (ended) return
+            ended = true
+            if (!disposed) {
+              renderer.resolution = previous.resolution
+              renderer.resize(previous.width, previous.height)
+              zoom = previous.zoom; panX = previous.panX; panY = previous.panY
+              refreshActiveLayouts()
+              applyProperties(currentTime); updateLayout(); updateCamera(); app.render()
+              app.view.style.visibility = previous.visibility
+            }
+            exportCaptureActive = false
+          }
+        }
       },
       captureCanvas({ width, height, useCurrentCamera = false } = {}) {
         if (disposed) throw new Error('The scene renderer has been disposed.')
@@ -1141,6 +1259,7 @@ export async function createNativeFullUltimateRuntime(host, scene, options = {})
           app.render()
         }
       },
+      createExportAudioBuffer,
       get time() { return currentTime },
       get duration() { return duration ?? 0 },
       get playing() { return playing },
@@ -1202,6 +1321,17 @@ export async function createNativeFullUltimateRuntime(host, scene, options = {})
       setVolume(v) { volume = clamp(Number(v) || 0, 0, 1); for (const voice of audioSources) voice.gain.gain.value = clamp(voice.baseGain * volume, 0, 2) },
       zoomBy(v) { zoom = clamp(zoom * v, .25, 4); updateCamera() },
       resetView() { zoom = 1; panX = 0; panY = 0; updateCamera() },
+      getExportCameraTransform() {
+        const width = app.renderer.width
+        const height = app.renderer.height
+        const scale = 1 / zoom
+        return {
+          scale,
+          pixelRatio: app.renderer.resolution || 1,
+          translateX: (1 - scale) * width / 2 - panX * scale,
+          translateY: (1 - scale) * height / 2 - panY * scale,
+        }
+      },
       get layers() { return getLayerNames() },
       setLayerPickMode(enabled) { layerPickMode = !!enabled; layerPickPointer = null; drag = null; app.view.style.cursor = layerPickMode ? 'default' : ''; if (!layerPickMode) { hoverPointer = null; clearLayerHover() } },
       setLayerVisible(name, visible) {

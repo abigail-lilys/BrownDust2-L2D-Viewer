@@ -17,6 +17,32 @@ class RawAssetCache(
     private fun emit(kind: String, path: String) {
         runCatching { onEvent(kind, path) }
     }
+
+    private fun sha256(file: File): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        file.inputStream().buffered().use { input ->
+            val buffer = ByteArray(64 * 1024)
+            while (true) {
+                val count = input.read(buffer)
+                if (count < 0) break
+                digest.update(buffer, 0, count)
+            }
+        }
+        return digest.digest().joinToString("") { "%02x".format(it) }
+    }
+
+    private fun isVerified(file: File, checksumFile: File): Boolean {
+        if (!file.isFile || file.length() <= 0 || file.length() > MAX_FILE) {
+            return false
+        }
+        if (!checksumFile.isFile) return false
+
+        return runCatching {
+            val expected = checksumFile.readText().trim()
+            expected.matches(Regex("[0-9a-f]{64}")) &&
+                sha256(file) == expected
+        }.getOrDefault(false)
+    }
     companion object {
         private const val PREFIX =
             "https://raw.githubusercontent.com/mirasaveher/BrownDust2-L2D-Viewer/88e617473f41d9134fbb449f6ae538d6d297038e/public_final/"
@@ -53,14 +79,30 @@ class RawAssetCache(
         return synchronized(lock) {
             val file = File(root, "$key.bin")
 
-            if (file.isFile && file.length() > 0) {
+            val checksumFile = File(root, "$key.bin.sha256")
+
+            if (isVerified(file, checksumFile)) {
                 file.setLastModified(System.currentTimeMillis())
-                android.util.Log.d("RawAssetCache", "HIT $ext $path")
+                val size = file.length()
+                android.util.Log.d(
+                    "RawAssetCache",
+                    "HIT VERIFIED $ext $size bytes $path"
+                )
                 emit("HIT", path)
                 return@synchronized response(file, ext)
             }
 
+            if (file.exists() || checksumFile.exists()) {
+                android.util.Log.w(
+                    "RawAssetCache",
+                    "CACHE INVALID; removing unverified entry $ext $path"
+                )
+                file.delete()
+                checksumFile.delete()
+            }
+
             val temp = File(root, "$key.part")
+            val checksumTemp = File(root, "$key.sha256.part")
             var connection: HttpURLConnection? = null
 
             try {
@@ -103,24 +145,53 @@ class RawAssetCache(
                     return@synchronized null
                 }
 
-                // Atomic rename: never expose a partially downloaded file.
+                val digest = sha256(temp)
+                checksumTemp.writeText(digest)
+
+                // Publish the data first, then its checksum. A crash between
+                // the two renames leaves an unverified entry that will be refetched.
                 if (!temp.renameTo(file)) {
                     temp.delete()
+                    checksumTemp.delete()
                     android.util.Log.w("RawAssetCache", "Cache rename failed $path")
                     emit("FAIL", path)
                     return@synchronized null
                 }
 
-                android.util.Log.d("RawAssetCache", "MISS+SAVED $ext $path ($actualSize bytes)")
+                if (!checksumTemp.renameTo(checksumFile)) {
+                    file.delete()
+                    checksumTemp.delete()
+                    android.util.Log.w("RawAssetCache", "Checksum rename failed $path")
+                    emit("FAIL", path)
+                    return@synchronized null
+                }
+
+                if (!isVerified(file, checksumFile)) {
+                    file.delete()
+                    checksumFile.delete()
+                    android.util.Log.w("RawAssetCache", "Post-save checksum failed $path")
+                    emit("FAIL", path)
+                    return@synchronized null
+                }
+
+                android.util.Log.d(
+                    "RawAssetCache",
+                    "SAVED VERIFIED $ext $actualSize bytes sha256=$digest $path"
+                )
                 emit("SAVED", path)
                 prune(file)
                 response(file, ext)
             } catch (error: Exception) {
                 temp.delete()
+                checksumTemp.delete()
                 android.util.Log.w("RawAssetCache", "Download failed $path", error)
                 emit("FAIL", path)
 
-                if (file.isFile && file.length() > 0) {
+                if (isVerified(file, checksumFile)) {
+                    android.util.Log.w(
+                        "RawAssetCache",
+                        "Using previously verified cache after download failure: $path"
+                    )
                     response(file, ext)
                 } else {
                     null

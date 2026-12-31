@@ -220,7 +220,10 @@ class RawAssetCache(
             encoding,
             200,
             "OK",
-            mapOf("Cache-Control" to "public, max-age=31536000, immutable"),
+            mapOf(
+                "Cache-Control" to "public, max-age=31536000, immutable",
+                "Access-Control-Allow-Origin" to "*"
+            ),
             FileInputStream(file)
         )
     }

@@ -41,7 +41,7 @@ import java.util.concurrent.ConcurrentHashMap
 
 class MainActivity : ComponentActivity() {
     private val rawAssetCache by lazy {
-        RawAssetCache(File(cacheDir, "raw-assets"))
+        RawAssetCache(File(cacheDir, "raw-assets-v2"))
     }
 
     private lateinit var webView: WebView

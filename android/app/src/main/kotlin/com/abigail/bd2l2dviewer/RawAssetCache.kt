@@ -10,7 +10,13 @@ import java.security.MessageDigest
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
-class RawAssetCache(private val root: File) {
+class RawAssetCache(
+    private val root: File,
+    private val onEvent: (kind: String, path: String) -> Unit = { _, _ -> }
+) {
+    private fun emit(kind: String, path: String) {
+        runCatching { onEvent(kind, path) }
+    }
     companion object {
         private const val PREFIX =
             "https://raw.githubusercontent.com/mirasaveher/BrownDust2-L2D-Viewer/88e617473f41d9134fbb449f6ae538d6d297038e/public_final/"
@@ -50,6 +56,7 @@ class RawAssetCache(private val root: File) {
             if (file.isFile && file.length() > 0) {
                 file.setLastModified(System.currentTimeMillis())
                 android.util.Log.d("RawAssetCache", "HIT $ext $path")
+                emit("HIT", path)
                 return@synchronized response(file, ext)
             }
 
@@ -70,11 +77,15 @@ class RawAssetCache(private val root: File) {
                 val code = connection.responseCode
                 if (code != 200) {
                     android.util.Log.w("RawAssetCache", "HTTP $code $path")
+                    emit("FAIL", path)
                     return@synchronized null
                 }
 
                 val expectedSize = connection.contentLengthLong
-                if (expectedSize > MAX_FILE) return@synchronized null
+                if (expectedSize > MAX_FILE) {
+                    emit("FAIL", path)
+                    return@synchronized null
+                }
 
                 connection.inputStream.use { input ->
                     temp.outputStream().buffered().use { output ->
@@ -88,6 +99,7 @@ class RawAssetCache(private val root: File) {
                     (expectedSize >= 0 && actualSize != expectedSize)) {
                     temp.delete()
                     android.util.Log.w("RawAssetCache", "Invalid download $path")
+                    emit("FAIL", path)
                     return@synchronized null
                 }
 
@@ -95,15 +107,18 @@ class RawAssetCache(private val root: File) {
                 if (!temp.renameTo(file)) {
                     temp.delete()
                     android.util.Log.w("RawAssetCache", "Cache rename failed $path")
+                    emit("FAIL", path)
                     return@synchronized null
                 }
 
                 android.util.Log.d("RawAssetCache", "MISS+SAVED $ext $path ($actualSize bytes)")
+                emit("SAVED", path)
                 prune(file)
                 response(file, ext)
             } catch (error: Exception) {
                 temp.delete()
                 android.util.Log.w("RawAssetCache", "Download failed $path", error)
+                emit("FAIL", path)
 
                 if (file.isFile && file.length() > 0) {
                     response(file, ext)

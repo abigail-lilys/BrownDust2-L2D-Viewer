@@ -6,6 +6,10 @@ import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
+import android.widget.TextView
+import android.view.Gravity
+import android.graphics.drawable.GradientDrawable
+import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -41,13 +45,33 @@ import java.util.concurrent.ConcurrentHashMap
 
 class MainActivity : ComponentActivity() {
     private val rawAssetCache by lazy {
-        RawAssetCache(File(cacheDir, "raw-assets-v2"))
+        RawAssetCache(File(cacheDir, "raw-assets-v2")) { kind, path ->
+            runOnUiThread {
+                when (kind) {
+                    "HIT" -> cacheHits++
+                    "SAVED" -> cacheSaved++
+                    "FAIL" -> cacheFails++
+                }
+                lastCacheEvent = "$kind · ${path.substringAfterLast('/').take(42)}"
+                if (::cacheStatus.isInitialized) {
+                    cacheStatus.text =
+                        "CACHE  HIT $cacheHits  SAVED $cacheSaved  FAIL $cacheFails\n$lastCacheEvent"
+                }
+            }
+        }
     }
 
     private lateinit var webView: WebView
     private lateinit var pageProgress: ProgressBar
     private lateinit var fileBridge: AndroidFileBridge
     private var pendingFileCallback: ValueCallback<Array<Uri>>? = null
+
+    private lateinit var cacheStatus: TextView
+    private var cacheHits = 0
+    private var cacheSaved = 0
+    private var cacheFails = 0
+    private var lastCacheEvent = "等待资源请求"
+
 
     private val assetLoader by lazy {
         WebViewAssetLoader.Builder()
@@ -99,6 +123,34 @@ class MainActivity : ComponentActivity() {
             FrameLayout.LayoutParams.MATCH_PARENT,
             dp(3)
         ))
+
+        cacheStatus = TextView(this).apply {
+            text = "CACHE  HIT 0  SAVED 0  FAIL 0\n等待资源请求"
+            textSize = 11f
+            setTextColor(Color.WHITE)
+            typeface = Typeface.DEFAULT_BOLD
+            setPadding(dp(11), dp(8), dp(11), dp(8))
+            maxLines = 2
+            background = GradientDrawable().apply {
+                setColor(Color.argb(220, 28, 30, 42))
+                cornerRadius = dp(12).toFloat()
+                setStroke(dp(1), Color.argb(100, 255, 255, 255))
+            }
+            elevation = dp(6).toFloat()
+        }
+
+        root.addView(
+            cacheStatus,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.TOP or Gravity.END
+            ).apply {
+                topMargin = dp(12)
+                marginEnd = dp(12)
+            }
+        )
+
         setContentView(root)
 
         fileBridge = AndroidFileBridge(this)

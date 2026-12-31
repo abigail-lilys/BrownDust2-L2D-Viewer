@@ -40,6 +40,10 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
 class MainActivity : ComponentActivity() {
+    private val rawAssetCache by lazy {
+        RawAssetCache(File(cacheDir, "raw-assets"))
+    }
+
     private lateinit var webView: WebView
     private lateinit var pageProgress: ProgressBar
     private lateinit var fileBridge: AndroidFileBridge
@@ -124,7 +128,8 @@ class MainActivity : ComponentActivity() {
                 view: WebView?,
                 request: WebResourceRequest
             ): WebResourceResponse? {
-                return assetLoader.shouldInterceptRequest(request.url)
+                return rawAssetCache.intercept(request)
+                    ?: assetLoader.shouldInterceptRequest(request.url)
             }
 
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest): Boolean {

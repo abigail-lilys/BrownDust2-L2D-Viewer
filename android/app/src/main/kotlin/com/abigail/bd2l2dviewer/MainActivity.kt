@@ -85,7 +85,7 @@ class MainActivity : ComponentActivity() {
             max = 100
             progress = 0
             visibility = View.VISIBLE
-            indeterminate = false
+            isIndeterminate = false
         }
         root.addView(webView, FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT,

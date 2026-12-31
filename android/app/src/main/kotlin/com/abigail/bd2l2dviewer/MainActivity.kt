@@ -128,8 +128,8 @@ class MainActivity : ComponentActivity() {
                 view: WebView?,
                 request: WebResourceRequest
             ): WebResourceResponse? {
-                return rawAssetCache.intercept(request)
-                    ?: assetLoader.shouldInterceptRequest(request.url)
+                // Temporarily bypass RawAssetCache while diagnosing Spine lifecycle.
+                return assetLoader.shouldInterceptRequest(request.url)
             }
 
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest): Boolean {

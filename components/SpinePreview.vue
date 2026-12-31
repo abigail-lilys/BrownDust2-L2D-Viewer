@@ -326,9 +326,23 @@ function release() {
   pinchState = null
   camera = null
   defaultCameraPosition = null
-  if (player) {
-    player.dispose()
-    player = null
+  // Detach the old instance first so its callbacks cannot affect a new player.
+  const oldPlayer = player
+  player = null
+
+  if (oldPlayer) {
+    // Stop its animation frame loop before releasing WebGL resources.
+    try {
+      oldPlayer.stopRendering?.()
+    } catch (error) {
+      console.warn('[SpinePreview] stopRendering failed:', error)
+    }
+
+    try {
+      oldPlayer.dispose()
+    } catch (error) {
+      console.warn('[SpinePreview] dispose failed:', error)
+    }
   }
   objectUrls.forEach((url) => URL.revokeObjectURL(url))
   objectUrls = []
@@ -1129,6 +1143,8 @@ function createPlayer(config, token) {
       transitionTime: 0,
     },
     update: (instance) => {
+      if (token !== loadToken || player !== instance) return
+
       // Spine applies animation timelines before this callback. Re-apply hidden
       // slot alpha here so animated color keys cannot make hidden layers visible.
       applyHiddenLayers(instance)
@@ -1136,6 +1152,8 @@ function createPlayer(config, token) {
       if (camera && cameraViewReady) syncCameraToRenderer()
     },
     loading: (instance) => {
+      if (token !== loadToken || player !== instance) return
+
       const manager = instance?.assetManager
       const total = manager?.getToLoad?.() || 0
       const loadedCount = manager?.getLoaded?.() || 0
@@ -1147,6 +1165,7 @@ function createPlayer(config, token) {
 
     },
     draw: (instance, delta) => {
+      if (token !== loadToken || player !== instance) return
       if (typeof config.draw === 'function') config.draw(instance, delta)
     },
     error: (_instance, reason) => handleError(token, reason),

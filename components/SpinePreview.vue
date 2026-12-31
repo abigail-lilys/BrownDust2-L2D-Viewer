@@ -280,7 +280,7 @@ function onClickCancel(e) {
 }
 
 function onCharacterPointerDown(e) {
-  if (e.button !== 0 || !e.isPrimary || !isReadyForMotion()) return
+  if (props.layerPickMode || e.button !== 0 || !e.isPrimary || !isReadyForMotion()) return
   dropClickTracker()
   clickTracker = {
     id: e.pointerId,
@@ -491,34 +491,75 @@ function setLayerPickMode(enabled) {
 }
 
 function onLayerPickPointerDown(event) {
-  if (!props.layerPickMode || event.pointerType === 'touch' || event.button !== 0 || !event.isPrimary) return
+  if (!props.layerPickMode) return
+
+  if (event.pointerType === 'touch') {
+    // A second finger means this gesture belongs to the canvas pinch handler,
+    // not a layer tap. Keep the first pointer marked as non-clickable.
+    if (layerPickPointer?.touch && layerPickPointer.id !== event.pointerId) {
+      layerPickPointer.moved = true
+      layerPickPointer.multiTouch = true
+      return
+    }
+    if (!event.isPrimary) return
+    layerPickPointer = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      moved: false,
+      multiTouch: false,
+      touch: true,
+    }
+    return
+  }
+
+  if (event.button !== 0 || !event.isPrimary) return
   event.preventDefault()
   event.stopImmediatePropagation()
   try { hostEl.value?.setPointerCapture?.(event.pointerId) } catch {}
-  layerPickPointer = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false }
+  layerPickPointer = {
+    id: event.pointerId,
+    x: event.clientX,
+    y: event.clientY,
+    moved: false,
+    multiTouch: false,
+    touch: false,
+  }
 }
 
 function onLayerPickPointerMove(event) {
-  if (!props.layerPickMode || event.pointerType === 'touch') return
-  if (layerPickPointer?.id === event.pointerId &&
-      Math.hypot(event.clientX - layerPickPointer.x, event.clientY - layerPickPointer.y) > CLICK_MOVE_LIMIT) {
-    layerPickPointer.moved = true
+  const pointer = layerPickPointer
+  if (!props.layerPickMode || !pointer || pointer.id !== event.pointerId) return
+  if (Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y) > CLICK_MOVE_LIMIT) {
+    pointer.moved = true
   }
+  // The canvas owns touch drags/pinches; do not run hover hit-testing for them.
+  if (pointer.touch) return
   updateLayerHover(event)
 }
 
 function onLayerPickPointerUp(event) {
-  if (!props.layerPickMode || event.pointerType === 'touch') return
   const pointer = layerPickPointer
-  if (!pointer || pointer.id !== event.pointerId) return
-  event.preventDefault()
-  event.stopImmediatePropagation()
+  if (!props.layerPickMode || !pointer || pointer.id !== event.pointerId) return
+  if (!pointer.touch) {
+    event.preventDefault()
+    event.stopImmediatePropagation()
+  }
   layerPickPointer = null
-  if (pointer.moved) return
+  if (pointer.moved || pointer.multiTouch) return
   const hit = getLayerSlotAtPoint(event.clientX, event.clientY)
   if (hit?.name) {
     emit('pick-layer', hit.name)
-    updateLayerHover(event)
+    if (!pointer.touch) updateLayerHover(event)
+  }
+}
+
+function onLayerPickPointerCancel(event) {
+  if (layerPickPointer?.id === event.pointerId) {
+    layerPickPointer = null
+  } else if (layerPickPointer?.touch) {
+    layerPickPointer.moved = true
+    layerPickPointer.multiTouch = true
   }
 }
 
@@ -2165,6 +2206,7 @@ onMounted(() => {
   hostEl.value?.addEventListener('pointerdown', onLayerPickPointerDown, true)
   hostEl.value?.addEventListener('pointermove', onLayerPickPointerMove, true)
   hostEl.value?.addEventListener('pointerup', onLayerPickPointerUp, true)
+  hostEl.value?.addEventListener('pointercancel', onLayerPickPointerCancel, true)
   hostEl.value?.addEventListener('pointerleave', clearLayerHover)
   hostEl.value?.addEventListener('contextmenu', onLayerPickContextMenu)
   hostEl.value?.addEventListener('pointerdown', onCharacterPointerDown, true)
@@ -2180,6 +2222,7 @@ onBeforeUnmount(() => {
   hostEl.value?.removeEventListener('pointerdown', onLayerPickPointerDown, true)
   hostEl.value?.removeEventListener('pointermove', onLayerPickPointerMove, true)
   hostEl.value?.removeEventListener('pointerup', onLayerPickPointerUp, true)
+  hostEl.value?.removeEventListener('pointercancel', onLayerPickPointerCancel, true)
   hostEl.value?.removeEventListener('pointerleave', clearLayerHover)
   hostEl.value?.removeEventListener('contextmenu', onLayerPickContextMenu)
   hostEl.value?.removeEventListener('pointerdown', onCharacterPointerDown, true)

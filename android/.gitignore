@@ -1,0 +1,10 @@
+.gradle/
+build/
+app/build/
+app/src/main/assets/www/
+local.properties
+*.jks
+*.keystore
+
+# Local source backups
+*.bak

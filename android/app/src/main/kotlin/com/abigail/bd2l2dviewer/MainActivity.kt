@@ -84,6 +84,7 @@ class MainActivity : ComponentActivity() {
     private var pendingFileCallback: ValueCallback<Array<Uri>>? = null
 
     private lateinit var cacheStatus: TextView
+    private lateinit var cacheToggle: TextView
     private var cacheHits = 0
     private var cacheSaved = 0
     private var cacheFails = 0
@@ -163,6 +164,45 @@ class MainActivity : ComponentActivity() {
 
         root.addView(
             cacheStatus,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.TOP or Gravity.END
+            ).apply {
+                topMargin = dp(48)
+                marginEnd = dp(12)
+            }
+        )
+
+        cacheToggle = TextView(this).apply {
+            text = "×"
+            textSize = 16f
+            setTextColor(Color.WHITE)
+            gravity = Gravity.CENTER
+            typeface = Typeface.DEFAULT_BOLD
+            setPadding(dp(12), dp(5), dp(12), dp(5))
+            background = GradientDrawable().apply {
+                setColor(Color.argb(225, 28, 30, 42))
+                cornerRadius = dp(10).toFloat()
+                setStroke(dp(1), Color.argb(100, 255, 255, 255))
+            }
+            elevation = dp(6).toFloat()
+
+            setOnClickListener {
+                if (cacheStatus.visibility == android.view.View.VISIBLE) {
+                    cacheStatus.visibility = android.view.View.GONE
+                    text = "CACHE"
+                    textSize = 11f
+                } else {
+                    cacheStatus.visibility = android.view.View.VISIBLE
+                    text = "×"
+                    textSize = 16f
+                }
+            }
+        }
+
+        root.addView(
+            cacheToggle,
             FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.WRAP_CONTENT,
                 FrameLayout.LayoutParams.WRAP_CONTENT,

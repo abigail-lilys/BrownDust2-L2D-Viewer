@@ -12,9 +12,15 @@ function validateRelativeAssetPath(value) {
     throw new Error('External or unsafe asset URL blocked: ' + value)
   }
 
+  // Accept Vite's harmless leading './' while retaining traversal protection.
+  const normalizedValue = value.replace(/^(?:\.\/)+/, '')
+  if (!normalizedValue.trim()) {
+    throw new Error('A public_final asset path is required.')
+  }
+
   let decodedPath
   try {
-    decodedPath = decodeURIComponent(value)
+    decodedPath = decodeURIComponent(normalizedValue)
   } catch {
     throw new Error('Invalid encoded public_final asset path: ' + value)
   }
@@ -22,7 +28,7 @@ function validateRelativeAssetPath(value) {
     throw new Error('Path traversal blocked for public_final asset: ' + value)
   }
 
-  let relativePath = value.replace(/^\/+/, '')
+  let relativePath = normalizedValue.replace(/^\/+/, '')
   const deploymentPrefix = appBasePath.replace(/^\/+|\/+$/g, '')
   if (deploymentPrefix &&
       (relativePath === deploymentPrefix || relativePath.startsWith(deploymentPrefix + '/'))) {

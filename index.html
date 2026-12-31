@@ -10,6 +10,96 @@
   </head>
   <body>
     <div id="app"></div>
+
+    <script>
+    (() => {
+      const records = [];
+      let panel;
+
+      function report(type, message, detail = '') {
+        const time = new Date().toLocaleTimeString();
+        const entry = `[${time}] ${type}: ${message}${detail ? '\n' + detail : ''}`;
+        records.push(entry);
+        if (records.length > 80) records.shift();
+
+        if (!panel) {
+          panel = document.createElement('div');
+          panel.id = 'bd2-diagnostic-panel';
+          panel.style.cssText =
+            'position:fixed;z-index:2147483647;left:8px;right:8px;bottom:8px;' +
+            'max-height:48vh;overflow:auto;background:#21151b;color:#ffdce5;' +
+            'border:1px solid #e76b91;border-radius:10px;padding:12px;' +
+            'font:12px/1.5 monospace;white-space:pre-wrap;word-break:break-all;' +
+            'box-shadow:0 4px 24px #000a;';
+          document.body.appendChild(panel);
+        }
+
+        panel.replaceChildren();
+
+        const heading = document.createElement('div');
+        heading.textContent = '应用诊断：发现错误';
+        heading.style.cssText = 'font-weight:bold;margin-bottom:8px;color:#ff91b4';
+        panel.appendChild(heading);
+
+        const actions = document.createElement('div');
+        actions.style.cssText = 'display:flex;gap:8px;margin-bottom:8px';
+
+        function addButton(label, action) {
+          const button = document.createElement('button');
+          button.textContent = label;
+          button.style.cssText =
+            'padding:6px 12px;border:0;border-radius:6px;background:#633047;color:white';
+          button.onclick = action;
+          actions.appendChild(button);
+        }
+
+        addButton('复制诊断日志', async () => {
+          const text = records.join('\n\n');
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (_) {
+            const area = document.createElement('textarea');
+            area.value = text;
+            panel.appendChild(area);
+            area.select();
+            document.execCommand('copy');
+            area.remove();
+          }
+        });
+
+        addButton('关闭', () => {
+          panel.remove();
+          panel = null;
+        });
+        panel.appendChild(actions);
+
+        const content = document.createElement('div');
+        content.textContent = records.slice(-12).join('\n\n');
+        panel.appendChild(content);
+      }
+
+      window.__BD2_DIAG__ = records;
+
+      window.addEventListener('error', event => {
+        if (event.target && event.target !== window) {
+          const target = event.target;
+          report('RESOURCE', target.src || target.href || target.tagName || 'unknown');
+        } else {
+          report('JS ERROR', event.message || 'Unknown error',
+            `${event.filename || ''}:${event.lineno || 0}:${event.colno || 0}\n${event.error?.stack || ''}`);
+        }
+      }, true);
+
+      window.addEventListener('unhandledrejection', event => {
+        const reason = event.reason;
+        report('PROMISE', reason?.message || String(reason),
+          reason?.stack || '');
+      });
+
+      console.info('[BD2] Diagnostic capture installed');
+    })();
+    </script>
+
     <script type="module" src="/main.js"></script>
   </body>
 </html>

@@ -3938,6 +3938,17 @@ body{min-width:320px;overscroll-behavior:none}
 .volume-control{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px}
 .volume-slider-popover{position:absolute;left:50%;bottom:calc(100% + 8px);z-index:150;box-sizing:border-box;width:44px;height:118px;padding:12px 0;display:flex;align-items:center;justify-content:center;border:1px solid #51445f;border-radius:9px;background:linear-gradient(180deg,#292433 0%,#211e29 100%);box-shadow:0 10px 26px rgba(0,0,0,.42),0 0 0 1px rgba(169,138,232,.06) inset;opacity:0;visibility:hidden;transform:translate(-50%,7px);transition:opacity .16s ease,transform .16s ease,visibility .16s ease}
 .volume-control:hover .volume-slider-popover,.volume-slider-popover.visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* Touch devices: close the volume popover when Vue clears its visible state.
+   Do not let a sticky WebView :hover state keep it open. */
+@media (hover: none) {
+  .volume-control:hover .volume-slider-popover:not(.visible) {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 7px);
+  }
+}
+
 .volume-slider-popover input{appearance:none;-webkit-appearance:none;writing-mode:vertical-lr;direction:rtl;width:5px;height:82px;margin:0;padding:0;border:0;border-radius:99px;outline:none;background:linear-gradient(to bottom,#a78bfa 0%,#6f5a91 100%);cursor:pointer;touch-action:pan-y}
 .volume-slider-popover input::-webkit-slider-runnable-track{width:5px;height:82px;border:0;border-radius:99px;background:linear-gradient(to bottom,#a78bfa 0%,#6f5a91 100%)}
 .volume-slider-popover input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;margin-left:-4px;border:2px solid #eee6ff;border-radius:50%;background:#a78bfa;box-shadow:0 1px 5px rgba(0,0,0,.48),0 0 0 2px rgba(167,139,250,.18)}

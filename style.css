@@ -734,6 +734,7 @@ button:focus-visible {
 .catalog-tags .tag-fg { background: #3d3157; color: #d7baff; border: 1px solid #8b6ac2; }
 .catalog-tags .tag-ultimate { background: #583b2b; color: #ffd0a1; border: 1px solid #b87943; }
 .catalog-tags .tag-npc { background: #263d4b; color: #a9dcf2; border: 1px solid #4f829b; }
+.catalog-tags .tag-gluring { background: #482b3d; color: #f3c4dc; border: 1px solid #c36d9a; box-shadow: 0 0 7px #d98ab533; }
 .category-option.set-standard { --set-accent: #80b8a0; --set-bg: #263d35; }
 .category-option.set-ultimate { --set-accent: #e0a46b; --set-bg: #493426; }
 .category-option.set-fg { --set-accent: #c3a0f0; --set-bg: #3c2d52; }
@@ -4645,3 +4646,10 @@ section.screenshot-modal.animation-export-modal
 }
 /* Teleport target must not reserve toolbar space when no Fated Guest skin selector is rendered. */
 .fated-guest-skin-toolbar-slot{display:contents}
+
+/* Gluring animation set */
+.category-option.set-gluring { --set-accent: #d98ab5; --set-bg: #482b3d; }
+.catalog-category-row .category-option.set-gluring:hover, .catalog-category-row .category-option.set-gluring.selected { border-color: var(--set-accent); background: var(--set-bg); color: #ffe8f3; }
+.catalog-category-row .category-option.set-gluring > svg { color: var(--set-accent); }
+.panel-label .muted-tag.tag-gluring { color: #f3c4dc; border-color: #9c5e7d; background: #482b3d; }
+.gluring-scene-list { margin-bottom: 8px; }

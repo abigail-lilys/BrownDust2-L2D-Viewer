@@ -278,7 +278,7 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
   function getLayerAtPoint(event) {
     const rect = app.view.getBoundingClientRect()
     if (!rect.width || !rect.height) return null
-    const global = new PIXI.Point((event.clientX - rect.left) * app.renderer.width / rect.width, (event.clientY - rect.top) * app.renderer.height / rect.height)
+    const global = new PIXI.Point((event.clientX - rect.left) * app.screen.width / rect.width, (event.clientY - rect.top) * app.screen.height / rect.height)
     for (let itemIndex = rendered.length - 1; itemIndex >= 0; itemIndex--) {
       const item = rendered[itemIndex]
       if (item.component.kind !== 'spine' || !item.display.visible || item.node.active === false || item.component.enabled === false) continue
@@ -325,7 +325,7 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
       if (indices.some(index => index * 2 + 1 >= vertices.length)) continue
       const points = indices.map(index => {
         const world = skeletonPointToPixiWorld(hit.item.display, vertices[index * 2], vertices[index * 2 + 1])
-        return world ? `${(world.x / app.renderer.width * rect.width).toFixed(1)},${(world.y / app.renderer.height * rect.height).toFixed(1)}` : null
+        return world ? `${(world.x / app.screen.width * rect.width).toFixed(1)},${(world.y / app.screen.height * rect.height).toFixed(1)}` : null
       })
       if (points.every(Boolean)) polygons.push(points.join(' '))
     }
@@ -397,7 +397,7 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
   }
 
   const getFitScale = () => {
-    const w = app.renderer.width, h = app.renderer.height
+    const w = app.screen.width, h = app.screen.height
     // Square screenshot exports must retain the scene's selected layout
     // orientation. Treating every square render as landscape can apply the
     // wrong reference dimensions and move portrait-scene content out of frame.
@@ -412,10 +412,10 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
   }
   const rootSize = () => {
     const fit = getFitScale()
-    return { x: app.renderer.width / fit, y: app.renderer.height / fit }
+    return { x: app.screen.width / fit, y: app.screen.height / fit }
   }
   function updateCamera() {
-    const w = app.renderer.width, h = app.renderer.height
+    const w = app.screen.width, h = app.screen.height
     const fit = getFitScale()
     camera.position.set(w / 2 + panX, h / 2 + panY)
     camera.scale.set(fit * zoom)
@@ -1102,7 +1102,7 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
           (renderer.width >= renderer.height ? 'landscape' : 'portrait')
         const captureOrientation = outputWidth === outputHeight ? previousOrientation :
           outputWidth > outputHeight ? 'landscape' : 'portrait'
-        const previous = { width: renderer.width, height: renderer.height, resolution: renderer.resolution, zoom, panX, panY, orientation: previousOrientation, visibility: app.view.style.visibility }
+        const previous = { width: renderer.screen.width, height: renderer.screen.height, resolution: renderer.resolution, zoom, panX, panY, orientation: previousOrientation, visibility: app.view.style.visibility }
         exportCaptureActive = true
         try {
           app.view.style.visibility = 'hidden'
@@ -1177,7 +1177,7 @@ export async function createNativeFatedGuestRuntime(host, scene, options = {}) {
         const captureOrientation = outputWidth === outputHeight
           ? previousOrientation
           : outputWidth > outputHeight ? 'landscape' : 'portrait'
-        const previous = { width: renderer.width, height: renderer.height, zoom, panX, panY, orientation: previousOrientation }
+        const previous = { width: renderer.screen.width, height: renderer.screen.height, zoom, panX, panY, orientation: previousOrientation }
         let target
         try {
           renderer.resize(outputWidth, outputHeight)

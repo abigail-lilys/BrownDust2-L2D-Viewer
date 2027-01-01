@@ -6,8 +6,8 @@ import { createNativeFatedGuestRuntime } from '../src/animation-runtime/fated-gu
 import { resolvePublicFinalUrl } from '../src/utils/public-final-url.js'
 import { exportRenderedAnimation } from '../src/utils/animation-export.js'
 
-const props = defineProps({ characterId: { type: String, default: '' }, cutsceneId: { type: String, default: '' }, sceneId: { type: String, default: '' }, scenePath: { type: String, default: '' }, sceneDocumentId: { type: String, default: '' }, sceneLabel: { type: String, default: '' }, versionScenePaths: { type: Object, default: () => ({}) }, assetBaseUrl: { type: String, default: '' }, supportsAnimationVersions: { type: Boolean, default: false }, animationVersion: { type: String, default: 'uncensored' }, initialAudioLanguage: { type: String, default: 'JP' }, volume: { type: Number, default: 1 }, fatedGuestMode: { type: Boolean, default: false }, fatedGuestAnimation: { type: Object, default: null }, animationNavigationEnabled: { type: Boolean, default: false }, previousAnimationAvailable: { type: Boolean, default: false }, nextAnimationAvailable: { type: Boolean, default: false }, layerPickMode: { type: Boolean, default: false } })
-const emit = defineEmits(['layers', 'animations', 'audio-language', 'zoom', 'pick-layer', 'screenshot-request', 'export-request', 'export-progress', 'volume-change', 'mute-toggle', 'previous-animation', 'next-animation', 'loading', 'loading-progress', 'ready', 'error'])
+const props = defineProps({ fullscreen: Boolean, characterId: { type: String, default: '' }, cutsceneId: { type: String, default: '' }, sceneId: { type: String, default: '' }, scenePath: { type: String, default: '' }, sceneDocumentId: { type: String, default: '' }, sceneLabel: { type: String, default: '' }, versionScenePaths: { type: Object, default: () => ({}) }, assetBaseUrl: { type: String, default: '' }, supportsAnimationVersions: { type: Boolean, default: false }, animationVersion: { type: String, default: 'uncensored' }, initialAudioLanguage: { type: String, default: 'JP' }, volume: { type: Number, default: 1 }, fatedGuestMode: { type: Boolean, default: false }, fatedGuestAnimation: { type: Object, default: null }, animationNavigationEnabled: { type: Boolean, default: false }, previousAnimationAvailable: { type: Boolean, default: false }, nextAnimationAvailable: { type: Boolean, default: false }, layerPickMode: { type: Boolean, default: false } })
+const emit = defineEmits(['layers', 'animations', 'audio-language', 'zoom', 'pick-layer', 'screenshot-request', 'export-request', 'export-progress', 'volume-change', 'mute-toggle', 'toggle-fullscreen', 'previous-animation', 'next-animation', 'loading', 'loading-progress', 'ready', 'error'])
 const catalog = ref([])
 const selectedId = ref('')
 const scene = ref(null)
@@ -32,7 +32,7 @@ const cameraMenuOpen = ref(false)
 const exportMenuOpen = ref(false)
 const transparentScreenshot = ref(false)
 const useCurrentCameraForExport = ref(false)
-const isFullscreen = ref(false)
+const isFullscreen = computed(() => props.fullscreen)
 const isScreenshotting = ref(false)
 const playbackSpeeds = [0.5, 1, 1.5, 2]
 const missing = ref([])
@@ -391,12 +391,7 @@ function formatTime(seconds) {
   const minutes = Math.floor(seconds / 60)
   return `${minutes}:${Math.floor(seconds % 60).toString().padStart(2, '0')}`
 }
-function toggleFullscreen() {
-  const panel = canvasHost.value?.closest('.stage-panel')
-  if (document.fullscreenElement) document.exitFullscreen?.()
-  else panel?.requestFullscreen?.()
-}
-function syncFullscreen() { isFullscreen.value = Boolean(document.fullscreenElement) }
+function toggleFullscreen() { emit('toggle-fullscreen') }
 function renderExportPreview({ width = 1280, height = 720, useCurrentCamera = false } = {}) {
   const instance = runtime.value
   if (!instance || componentDisposed) throw new Error('The animation renderer is not ready for export preview.')
@@ -506,11 +501,10 @@ async function saveScreenshot(options = {}) {
     }, 'image/png')
   })
 }
-onMounted(() => { loadCatalog(); document.addEventListener('fullscreenchange', syncFullscreen) })
+onMounted(() => { loadCatalog() })
 onBeforeUnmount(() => {
   componentDisposed = true
   ++runtimeOperationToken
-  document.removeEventListener('fullscreenchange', syncFullscreen)
   stopRuntime()
   emit('ready')
 })
